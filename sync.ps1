@@ -5,9 +5,9 @@ $normalGit = Join-Path $repoRoot ".git"
 $codexGit = Join-Path $repoRoot ".codex-git"
 
 if (Test-Path (Join-Path $normalGit "config")) {
-    $gitArgs = @("-C", $repoRoot)
+    $gitArgs = @("-c", "http.sslBackend=openssl", "-C", $repoRoot)
 } else {
-    $gitArgs = @("--git-dir", $codexGit, "--work-tree", $repoRoot)
+    $gitArgs = @("-c", "http.sslBackend=openssl", "--git-dir", $codexGit, "--work-tree", $repoRoot)
 }
 
 git @gitArgs status
