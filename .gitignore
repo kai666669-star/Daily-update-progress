@@ -1,0 +1,32 @@
+# Secrets and local environment
+.env
+.env.*
+*.key
+*.pem
+
+# Dependencies and virtual environments
+node_modules/
+.venv/
+venv/
+env/
+
+# Build and cache output
+dist/
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Codex scratch space
+work/
+
+# Alternate Git metadata used when this Codex workspace blocks .git writes
+.codex-git/
+.git/
