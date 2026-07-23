@@ -1,0 +1,37 @@
+name: 功能工作
+description: 建立一項可開發、可驗收的工作
+title: "[Feature] "
+labels: []
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目標
+      description: 說明要完成什麼，以及為什麼需要。
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: 負責組員
+      placeholder: 例如 A－姓名
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 驗收條件
+      description: 使用可檢查的條件逐項列出。
+      placeholder: |
+        - [ ] 條件一
+        - [ ] 條件二
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 可能影響的組員或模組
+      description: 若沒有，請填「無」。
+    validations:
+      required: true
+

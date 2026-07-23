@@ -1,3 +1,4 @@
+# 簡報檢查與暫存產物
 *.inspect.ndjson
 ~$*
 *.tmp
@@ -8,3 +9,21 @@ work/presentations/**/tmp/layout/
 work/presentations/**/tmp/*layout/
 work/presentations/**/tmp/qa-deck.pptx
 
+# 環境與敏感設定
+.env
+.env.*
+!.env.example
+*.secret
+*.key
+
+# 系統與編輯器檔案
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.suo
+
+# 暫存資料夾
+tmp/
+temp/
