@@ -1,0 +1,170 @@
+林敬凱 - 賣家中心 Coupon 資料表設計與報告說明
+
+一、設計結論
+
+賣家中心的優惠券功能，建議先以「主要功能可完成」為目標，不要把資料表設計得過度複雜。
+
+我的建議是保留 Coupon 作為優惠券主表，另外搭配 CouponMember 記錄會員領券與使用狀態。至於優惠券要套用在全店、指定分類或指定商品，可以先用 Coupon 表中的 ScopeType 欄位來判斷，不一定一開始就拆出很多對應表。
+
+簡化後的 Coupon 設計可以支援三種情境：
+
+1. 全店優惠券
+   例如滿 1000 折 100，適用於該賣家的所有商品。
+
+2. 分類優惠券
+   例如只適用於「3C 商品」或「服飾分類」。
+
+3. 指定商品優惠券
+   例如只適用於某一個主打商品。
+
+這樣做的好處是資料表數量不會太多，但仍然能表現出電商優惠券的核心邏輯。
+
+
+二、建議資料表架構
+
+1. Coupon 優惠券主表
+
+用途：
+儲存賣家建立的優惠券基本資料，例如折扣方式、折扣金額、使用門檻、有效期限、適用範圍與狀態。
+
+主要欄位建議：
+
+- CouponID：優惠券編號，主鍵
+- SellerID：賣家編號，表示這張優惠券由哪位賣家建立
+- Code：優惠券代碼，例如 SELLER100
+- Name：優惠券名稱，例如 滿千折百優惠券
+- DiscountType：折扣類型，例如金額折扣或百分比折扣
+- Value：折扣數值，例如 100 或 10%
+- MinPurchase：最低消費門檻
+- StartTime：優惠券開始時間
+- EndTime：優惠券結束時間
+- LimitCount：可領取或可使用總數
+- UsedCount：目前已使用數量
+- ScopeType：適用範圍，例如 ALL、CATEGORY、PRODUCT
+- CategoryID：當 ScopeType 是 CATEGORY 時，記錄適用分類
+- ProductID：當 ScopeType 是 PRODUCT 時，記錄適用商品
+- Status：優惠券狀態，例如啟用、停用、過期
+
+說明：
+這張表是優惠券功能的核心。每張優惠券都屬於一位賣家，賣家可以設定優惠內容、有效時間、數量限制，以及優惠券要套用的範圍。
+
+
+2. CouponMember 會員優惠券表
+
+用途：
+記錄會員是否已領取優惠券，以及是否已經使用。
+
+主要欄位建議：
+
+- CouponMemberID：會員優惠券編號，主鍵
+- CouponID：優惠券編號，對應 Coupon
+- MemberID：會員編號，對應 Member
+- IsUsed：是否已使用
+- UsedTime：使用時間
+
+說明：
+這張表主要用來處理「會員領券」與「結帳使用優惠券」的紀錄。因為同一張優惠券可能被很多會員領取，而一位會員也可能領取很多張優惠券，所以需要用 CouponMember 來記錄會員與優惠券之間的關係。
+
+
+三、為什麼先不拆 CouponProduct 和 CouponCategory
+
+如果是正式大型電商，優惠券可能會套用到多個商品或多個分類，這時候會建議額外建立 CouponProduct 和 CouponCategory 這類關聯表。
+
+但以目前專題階段來說，我們先求主要功能完整即可。若一張優惠券只需要支援一個分類或一個商品，可以先把 CategoryID 和 ProductID 放在 Coupon 表中，再用 ScopeType 判斷適用範圍。
+
+這樣的設計比較簡單，前後端也比較容易完成：
+
+- 資料表少，ERD 更清楚
+- API 邏輯比較單純
+- 前端表單可以直接選擇優惠券適用範圍
+- 後端 CouponService 比較容易判斷優惠券是否可用
+
+未來若功能要擴充成「一張優惠券可指定多個商品」或「多個分類共用一張優惠券」，再拆出 CouponProduct 和 CouponCategory 即可。
+
+
+四、ERD 關係說明
+
+Seller 與 Coupon：
+一位賣家可以建立多張優惠券，所以 Seller 對 Coupon 是一對多關係。
+
+Coupon 與 CouponMember：
+一張優惠券可以被多位會員領取，所以 Coupon 對 CouponMember 是一對多關係。
+
+Member 與 CouponMember：
+一位會員可以領取多張優惠券，所以 Member 對 CouponMember 是一對多關係。
+
+Coupon 與 Category：
+當優惠券適用於某個商品分類時，Coupon 的 CategoryID 會對應 Category。
+
+Coupon 與 Product：
+當優惠券適用於某個指定商品時，Coupon 的 ProductID 會對應 Product。
+
+整體來說，Coupon 是賣家建立優惠活動的主資料，CouponMember 則負責記錄會員領取與使用狀態。
+
+
+五、報告時可以這樣說
+
+這一頁主要說明賣家中心的優惠券資料表設計。
+
+在賣家中心中，賣家需要能夠建立優惠券，並設定折扣方式、折扣金額、最低消費門檻、有效期限、數量限制，以及優惠券的適用範圍。
+
+因此我將 Coupon 設計成優惠券主表，用來儲存優惠券的基本規則。每一張優惠券都會對應到一位賣家，也就是說，一位賣家可以建立多張不同的優惠券。
+
+另外，我使用 CouponMember 來記錄會員領取優惠券與使用優惠券的狀態。因為一張優惠券可能會被多位會員領取，而一位會員也可能領取多張優惠券，所以需要透過 CouponMember 這張表來保存會員與優惠券之間的關係。
+
+針對優惠券會對應不同商品或分類的情況，這裡我先採用簡化設計。也就是在 Coupon 表中加入 ScopeType 欄位，判斷這張優惠券是全店適用、分類適用，還是指定商品適用。
+
+如果 ScopeType 是 ALL，就代表這張優惠券適用於該賣家的所有商品。如果 ScopeType 是 CATEGORY，就會搭配 CategoryID，表示優惠券只適用於某個商品分類。如果 ScopeType 是 PRODUCT，就會搭配 ProductID，表示優惠券只適用於指定商品。
+
+這樣的設計可以讓我們先完成專題中的主要功能，包括賣家建立優惠券、會員領取優惠券、結帳時套用優惠券，以及後台查看優惠券使用狀態。
+
+未來如果系統要擴充成大型電商，例如一張優惠券可以同時指定多個商品或多個分類，就可以再新增 CouponProduct 或 CouponCategory 關聯表。也就是說，目前的設計先保持簡單可行，但也保留未來擴充的方向。
+
+
+六、簡短版口頭說明
+
+我的優惠券資料表主要分成 Coupon 和 CouponMember。
+
+Coupon 負責記錄賣家建立的優惠券規則，例如折扣金額、使用門檻、有效時間、數量限制和適用範圍。
+
+CouponMember 則記錄會員是否有領取這張優惠券，以及是否已經使用。
+
+為了讓設計不要太複雜，我先用 ScopeType 區分優惠券適用範圍，包含全店、分類和指定商品三種。這樣可以滿足專題主要功能，也能讓 ERD 和 API 設計保持清楚。
+
+如果未來要支援一張優惠券套用多個商品或多個分類，再額外拆出關聯表即可。
+
+
+七、簡化 DBML 參考
+
+Table Coupon {
+  CouponID int [pk, increment]
+  SellerID int [not null]
+  Code varchar(100) [not null]
+  Name varchar(100) [not null]
+  DiscountType varchar(30) [not null]
+  Value decimal(18,2) [not null]
+  MinPurchase decimal(18,2)
+  StartTime datetime [not null]
+  EndTime datetime [not null]
+  LimitCount int
+  UsedCount int
+  ScopeType varchar(30) [not null]
+  CategoryID int
+  ProductID int
+  Status varchar(30) [not null]
+}
+
+Table CouponMember {
+  CouponMemberID int [pk, increment]
+  CouponID int [not null]
+  MemberID int [not null]
+  IsUsed bit [not null]
+  UsedTime datetime
+}
+
+Ref: Seller.SellerID < Coupon.SellerID
+Ref: Coupon.CouponID < CouponMember.CouponID
+Ref: Member.MemberID < CouponMember.MemberID
+Ref: Category.CategoryID < Coupon.CategoryID
+Ref: Product.ProductID < Coupon.ProductID
+

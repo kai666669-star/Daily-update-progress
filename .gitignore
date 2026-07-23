@@ -1,0 +1,10 @@
+*.inspect.ndjson
+~$*
+*.tmp
+*.log
+work/presentations/**/tmp/preview/
+work/presentations/**/tmp/*preview/
+work/presentations/**/tmp/layout/
+work/presentations/**/tmp/*layout/
+work/presentations/**/tmp/qa-deck.pptx
+
