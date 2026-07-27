@@ -1,29 +1,47 @@
-# 簡報檢查與暫存產物
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.secret
+*.key
+*.pem
+
+# Dependencies and virtual environments
+node_modules/
+.venv/
+venv/
+env/
+
+# Build and cache output
+dist/
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+
+# Office and temporary files
 *.inspect.ndjson
 ~$*
 *.tmp
 *.log
+tmp/
+temp/
+
+# Presentation scratch output
 work/presentations/**/tmp/preview/
 work/presentations/**/tmp/*preview/
 work/presentations/**/tmp/layout/
 work/presentations/**/tmp/*layout/
 work/presentations/**/tmp/qa-deck.pptx
 
-# 環境與敏感設定
-.env
-.env.*
-!.env.example
-*.secret
-*.key
-
-# 系統與編輯器檔案
+# OS/editor noise
 .DS_Store
 Thumbs.db
-.idea/
 .vscode/
+.idea/
 *.swp
 *.suo
 
-# 暫存資料夾
-tmp/
-temp/
+# Alternate Git metadata used when a Codex workspace blocks .git writes
+.codex-git/
