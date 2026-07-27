@@ -190,7 +190,7 @@ def build_document():
     run.bold = True
     run.font.color.rgb = RGBColor(11, 37, 69)
 
-    subtitle = doc.add_paragraph("範圍：只整理 Seller、Coupon、CouponMember 三張要建置的資料表；其他資料庫只保留 ID 欄位作為未來串接依據。")
+    subtitle = doc.add_paragraph("範圍：整理 Seller、Coupon、CouponMember 三張核心資料表，並新增 SellerAnalytics 作為 Dashboard / 銷售分析頁的統計資料表；其他資料庫只保留 ID 欄位作為未來串接依據。")
     subtitle.paragraph_format.space_after = Pt(10)
     for run in subtitle.runs:
         run.font.name = "Microsoft JhengHei"
@@ -206,6 +206,7 @@ def build_document():
             ["Seller", "SellerID", "儲存賣家店鋪基本資料", "賣家中心核心識別來源"],
             ["Coupon", "CouponID", "儲存賣家建立的優惠券規則", "優惠券管理的主資料表"],
             ["CouponMember", "CouponMemberID", "儲存會員領取與使用優惠券紀錄", "優惠券使用狀態追蹤表"],
+            ["SellerAnalytics", "AnalyticsID", "儲存賣家 Dashboard 與銷售分析統計", "Dashboard / 銷售分析頁資料來源"],
         ],
         [1800, 1700, 2850, 3010],
     )
@@ -271,8 +272,28 @@ def build_document():
         [1600, 1650, 1150, 4960],
     )
 
+    add_heading(doc, "五、SellerAnalytics 銷售分析統計表", 1)
+    add_body(doc, "SellerAnalytics 用來保存賣家中心 Dashboard 與銷售分析頁需要顯示的統計數字，例如營收、訂單數、商品數、待出貨數與優惠券使用數。這張表可以視為可選但建議建立的統計表，讓 Dashboard 查詢時不必每次重新計算所有訂單與商品資料。")
+    add_table(
+        doc,
+        ["欄位", "型別建議", "鍵值", "說明"],
+        [
+            ["AnalyticsID", "int", "PK", "統計資料編號，主鍵，自動遞增。"],
+            ["SellerID", "int", "FK 欄位", "對應 Seller.SellerID，表示這筆統計資料屬於哪一位賣家。"],
+            ["TotalRevenue", "decimal(18,2)", "-", "統計期間內的總營收，可顯示在 Dashboard 或銷售分析頁。"],
+            ["OrderCount", "int", "-", "統計期間內的訂單數。"],
+            ["ProductCount", "int", "-", "目前該賣家的商品數，可由商品資料統計後寫入。"],
+            ["PendingShipmentCount", "int", "-", "待出貨訂單數，可提供賣家快速掌握出貨壓力。"],
+            ["CouponUsedCount", "int", "-", "優惠券使用次數，可由 CouponMember 或訂單結帳紀錄統計後寫入。"],
+            ["StatDate", "date", "-", "統計日期，例如每日一筆統計資料。"],
+            ["CreatedAt", "datetime", "-", "資料建立時間。"],
+            ["UpdatedAt", "datetime", "-", "資料最後更新時間。"],
+        ],
+        [1600, 1650, 1150, 4960],
+    )
+
     doc.add_section(WD_SECTION.NEW_PAGE)
-    add_heading(doc, "五、外鍵關係對照表", 1)
+    add_heading(doc, "六、外鍵關係對照表", 1)
     add_body(doc, "以下是日後最需要對照的外鍵關係。注意：本文件只整理關係方向，不展開其他資料表的完整欄位。")
     add_table(
         doc,
@@ -284,11 +305,12 @@ def build_document():
             ["Coupon", "ProductID", "Product.ProductID", "當 ScopeType = Product 時，優惠券只適用於指定商品。", "否，只保留 ID"],
             ["CouponMember", "CouponID", "Coupon.CouponID", "一張優惠券可以被多位會員領取，因此會產生多筆 CouponMember 紀錄。", "是，Coupon 有整理"],
             ["CouponMember", "MemberID", "Member.MemberID", "一位會員可以領取多張優惠券；用於記錄誰領了券、是否已使用。", "否，只保留 ID"],
+            ["SellerAnalytics", "SellerID", "Seller.SellerID", "一位賣家可以有多筆不同日期或期間的 Dashboard 統計資料。", "是，Seller 有整理"],
         ],
         [1350, 1500, 1850, 3500, 1160],
     )
 
-    add_heading(doc, "六、關係方向簡圖", 1)
+    add_heading(doc, "七、關係方向簡圖", 1)
     add_body(doc, "用文字來看，可以把三張表的核心關係理解成下面這樣：")
     add_table(
         doc,
@@ -298,22 +320,24 @@ def build_document():
             ["Coupon 1 -> 多 CouponMember", "一張優惠券可以被多位會員領取，因此會產生多筆領取紀錄。"],
             ["Member 1 -> 多 CouponMember", "一位會員可以領取多張優惠券，但 Member 表不在本次文件中展開。"],
             ["Coupon.ScopeType -> CategoryID / ProductID", "ScopeType 決定優惠券適用範圍。若是分類券才看 CategoryID；若是商品券才看 ProductID。"],
+            ["Seller 1 -> 多 SellerAnalytics", "一位賣家可以依日期或統計期間產生多筆 Dashboard / 銷售分析資料。"],
         ],
         [2600, 6760],
     )
 
-    add_heading(doc, "七、欄位設計重點", 1)
+    add_heading(doc, "八、欄位設計重點", 1)
     add_bullet(doc, "SellerID 是賣家中心最重要的核心 ID，用來判斷資料屬於哪一位賣家。")
     add_bullet(doc, "CouponID 是優惠券本身的主鍵，代表一張優惠券規則。")
     add_bullet(doc, "CouponMemberID 是會員領券紀錄的主鍵，代表某位會員和某張優惠券之間的一筆紀錄。")
     add_bullet(doc, "MemberID、CategoryID、ProductID 目前先只當欄位，不在本文件展開其他資料表。")
     add_bullet(doc, "ScopeType 可以讓 Coupon 同時支援全店、分類、商品三種優惠券，不必先新增 CouponProduct 或 CouponCategory 中介表。")
+    add_bullet(doc, "SellerAnalytics 是 Dashboard / 銷售分析頁的統計表，可用 SellerID 區分不同賣家的營運數據。")
 
-    add_heading(doc, "八、報告說法", 1)
+    add_heading(doc, "九、報告說法", 1)
     add_body(
         doc,
-        "我的賣家中心資料庫主要建置 Seller、Coupon、CouponMember 三張表。Seller 負責賣家店鋪資料，Coupon 負責賣家建立的優惠券規則，CouponMember 負責記錄會員領取與使用優惠券的狀態。"
-        "在外鍵設計上，Coupon 透過 SellerID 連到 Seller，表示優惠券是由哪位賣家建立；CouponMember 透過 CouponID 連到 Coupon，表示會員領取的是哪張優惠券。"
+        "我的賣家中心資料庫主要建置 Seller、Coupon、CouponMember 三張核心表，另外新增 SellerAnalytics 作為 Dashboard 與銷售分析頁的統計資料表。Seller 負責賣家店鋪資料，Coupon 負責賣家建立的優惠券規則，CouponMember 負責記錄會員領取與使用優惠券的狀態，SellerAnalytics 則保存營收、訂單數、商品數、待出貨數與優惠券使用數等統計資料。"
+        "在外鍵設計上，Coupon 透過 SellerID 連到 Seller，表示優惠券是由哪位賣家建立；CouponMember 透過 CouponID 連到 Coupon，表示會員領取的是哪張優惠券；SellerAnalytics 透過 SellerID 連到 Seller，表示統計資料屬於哪位賣家。"
         "其他像 MemberID、CategoryID、ProductID 先只保留欄位，未來需要串接會員、分類或商品資料時再接上其他組的資料表。"
     )
 
