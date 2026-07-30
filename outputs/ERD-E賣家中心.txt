@@ -1,41 +1,41 @@
 ERD-E賣家中心
 
-Table Seller {
-  SellerID int [pk, increment]
-  MemberID int
-  StoreName varchar(100)
-  StoreDescription varchar(500)
-  StoreLogo varchar(255)
-  Status varchar(30)
-  CreatedAt datetime
-  UpdatedAt datetime
+Table seller {
+  seller_id int [pk, increment]
+  member_id int
+  store_name varchar(100)
+  store_description varchar(500)
+  store_logo varchar(255)
+  status varchar(30)
+  created_at datetime
+  updated_at datetime
 }
 
-Table Coupon {
-  CouponID int [pk, increment]
-  SellerID int
-  Code varchar(100)
-  Name varchar(100)
-  DiscountType varchar(30)
-  Value decimal(18,2)
-  MinPurchase decimal(18,2)
-  StartTime datetime
-  EndTime datetime
-  LimitCount int
-  UsedCount int
-  ScopeType varchar(30)
-  CategoryID int
-  ProductID int
-  Status varchar(30)
-  CreatedAt datetime
-  UpdatedAt datetime
+Table coupon {
+  coupon_id int [pk, increment]
+  seller_id int
+  code varchar(100)
+  name varchar(100)
+  discount_type varchar(30)
+  value decimal(18,2)
+  min_purchase decimal(18,2)
+  start_time datetime
+  end_time datetime
+  limit_count int
+  used_count int
+  scope_type varchar(30)
+  category_id int
+  product_id int
+  status varchar(30)
+  created_at datetime
+  updated_at datetime
 }
 
-Table CouponMember {
-  CouponMemberID int [pk, increment]
-  CouponID int
-  MemberID int
-  IsUsed bit
-  UsedTime datetime
-  ReceivedTime datetime
+Table coupon_member {
+  coupon_member_id int [pk, increment]
+  coupon_id int
+  member_id int
+  is_used bit
+  used_time datetime
+  received_time datetime
 }
