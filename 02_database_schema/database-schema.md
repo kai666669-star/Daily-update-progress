@@ -13,10 +13,10 @@
 
 本文件主要有三個程式碼區塊，請依用途使用：
 
-| 區塊 | 中文標題 | 用途 | 是否可直接在 MSSQL 執行 |
-| --- | --- | --- | --- |
-| DBML | ER Diagram（DBML） | 給 dbdiagram.io 產生 ERD 圖，可貼到 <https://dbdiagram.io/d>。 | 不可，DBML 是畫 ERD 的描述語法，不是 T-SQL |
-| Seed Data | Seed Data（範例資料） | 建表完成後使用的開發測試資料。 | 可以，但要先建立資料表 |
+| 區塊      | 中文標題                 | 用途                                                                                                       | 是否可直接在 MSSQL 執行                                       |
+| --------- | ------------------------ | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| DBML      | ER Diagram（DBML）       | 給 dbdiagram.io 產生 ERD 圖，可貼到 <https://dbdiagram.io/d>。                                             | 不可，DBML 是畫 ERD 的描述語法，不是 T-SQL                    |
+| Seed Data | Seed Data（範例資料）    | 建表完成後使用的開發測試資料。                                                                             | 可以，但要先建立資料表                                        |
 | T-SQL DDL | MSSQL 建表腳本（完整版） | MSSQL 正式建表腳本，包含 `CREATE TABLE`、`CREATE SCHEMA`、`CREATE INDEX`、PK、FK、UNIQUE、CHECK、DEFAULT。 | 可以，建議貼到 SSMS / Azure Data Studio，先選好空資料庫再執行 |
 
 注意：DBML 是 ERD 繪圖用語法；MSSQL 建表請使用後面的「MSSQL 建表腳本（完整版）」區塊。
@@ -150,10 +150,10 @@ Table product {
 Table product_sku {
   sku_id int [pk, increment]
   product_id int [not null, ref: > product.product_id]
-  color_name nvarchar(30)
-  color_value nvarchar(50)
-  size_name nvarchar(30)
-  size_value nvarchar(50)
+  spec1_name nvarchar(30)
+  spec1_value nvarchar(50)
+  spec2_name nvarchar(30)
+  spec2_value nvarchar(50)
   price decimal(10,2) [not null]
   stock int [not null]
   status tinyint [not null, default: 1]
@@ -197,103 +197,438 @@ Table favorite {
   }
 }
 
+// ======================================================
 // D：訂單、付款與物流模組
+// 用途：貼至 dbdiagram.io 產生 ER Diagram
+//
+// 外部關聯資料表：
+// member
+// seller
+// address
+// product
+// product_sku
+// ======================================================
+
+
+// ------------------------------------------------------
+// 訂單主表
+// ------------------------------------------------------
 Table orders {
   order_id int [pk, increment]
-  order_no varchar(30) [not null, unique]
-  buyer_id int [not null, ref: > member.member_id]
-  seller_id int [not null, ref: > seller.seller_id]
-  address_id int [ref: > address.address_id]
-  status varchar(30) [not null, default: 'PENDING_PAYMENT']
-  subtotal_amount decimal(12,2) [not null]
-  shipping_fee decimal(12,2) [not null, default: 0]
-  discount_amount decimal(12,2) [not null, default: 0]
-  total_amount decimal(12,2) [not null]
-  buyer_remark nvarchar(500)
-  cancel_reason nvarchar(500)
-  cancelled_by varchar(20)
-  cancelled_at datetime2
-  completed_at datetime2
-  created_at datetime2 [not null, default: `SYSDATETIME()`]
-  updated_at datetime2 [not null, default: `SYSDATETIME()`]
+
+  order_no varchar(30) [
+    not null,
+    unique,
+    note: '訂單編號，由後端產生，例如 ORD202608020001'
+  ]
+
+  buyer_id int [
+    not null,
+    ref: > member.member_id,
+    note: '下單會員 ID'
+  ]
+
+  seller_id int [
+    not null,
+    ref: > seller.seller_id,
+    note: '此訂單所屬賣家；MVP 一張訂單只屬於一個賣家'
+  ]
+
+  address_id int [
+    ref: > address.address_id,
+    note: '下單時選擇的地址 ID；歷史訂單顯示應以地址快照欄位為準'
+  ]
+
+  // 收件資料快照
+  receiver_name nvarchar(100) [
+    not null,
+    note: '下單當下的收件人姓名快照'
+  ]
+
+  receiver_phone varchar(20) [
+    not null,
+    note: '下單當下的收件人電話快照'
+  ]
+
+  shipping_postal_code varchar(10) [
+    note: '下單當下的郵遞區號快照'
+  ]
+
+  shipping_city nvarchar(50) [
+    not null,
+    note: '下單當下的縣市快照'
+  ]
+
+  shipping_district nvarchar(50) [
+    not null,
+    note: '下單當下的行政區快照'
+  ]
+
+  shipping_detail_address nvarchar(255) [
+    not null,
+    note: '下單當下的詳細地址快照'
+  ]
+
+  status varchar(30) [
+    not null,
+    default: 'PENDING_PAYMENT',
+    note: '合法值：PENDING_PAYMENT、PAID、PROCESSING、SHIPPED、COMPLETED、CANCELLED'
+  ]
+
+  subtotal_amount decimal(12,2) [
+    not null,
+    note: '商品小計，由後端重新計算；必須 >= 0'
+  ]
+
+  shipping_fee decimal(12,2) [
+    not null,
+    default: 0,
+    note: '運費；必須 >= 0'
+  ]
+
+  discount_amount decimal(12,2) [
+    not null,
+    default: 0,
+    note: '折扣金額；必須 >= 0'
+  ]
+
+  total_amount decimal(12,2) [
+    not null,
+    note: '訂單總額，由後端計算；必須 >= 0'
+  ]
+
+  buyer_remark nvarchar(500) [
+    note: '買家訂單備註'
+  ]
+
+  cancel_reason nvarchar(500) [
+    note: '取消原因'
+  ]
+
+  cancelled_by varchar(20) [
+    note: '取消者類型，建議合法值：BUYER、SELLER、SYSTEM'
+  ]
+
+  cancelled_at datetime2 [
+    note: '訂單取消時間'
+  ]
+
+  completed_at datetime2 [
+    note: '訂單完成時間'
+  ]
+
+  created_at datetime2 [
+    not null,
+    default: `SYSDATETIME()`
+  ]
+
+  updated_at datetime2 [
+    not null,
+    default: `SYSDATETIME()`
+  ]
 
   indexes {
-    buyer_id
-    seller_id
-    status
-    created_at
+    buyer_id [name: 'ix_orders_buyer_id']
+    seller_id [name: 'ix_orders_seller_id']
+    status [name: 'ix_orders_status']
+
+    (buyer_id, created_at) [
+      name: 'ix_orders_buyer_created_at'
+    ]
+
+    (seller_id, status, created_at) [
+      name: 'ix_orders_seller_status_created_at'
+    ]
   }
+
+  Note: '''
+  訂單狀態合法值：
+  PENDING_PAYMENT、PAID、PROCESSING、SHIPPED、COMPLETED、CANCELLED。
+
+  狀態轉換由後端 Service 控制：
+  PENDING_PAYMENT → PAID
+  PENDING_PAYMENT → CANCELLED
+  PAID → PROCESSING
+  PROCESSING → SHIPPED
+  SHIPPED → COMPLETED
+
+  正式 MSSQL DDL 需建立狀態及金額 CHECK CONSTRAINT。
+  '''
 }
 
-// D：訂單、付款與物流模組
+
+// ------------------------------------------------------
+// 訂單商品明細
+// ------------------------------------------------------
 Table order_item {
   order_item_id int [pk, increment]
-  order_id int [not null, ref: > orders.order_id]
-  product_id int [not null, ref: > product.product_id]
-  sku_id int [not null, ref: > product_sku.sku_id]
-  unit_price decimal(12,2) [not null]
-  quantity int [not null]
-  subtotal decimal(12,2) [not null]
-  is_reviewed bit [not null, default: 0]
-  created_at datetime2 [not null, default: `SYSDATETIME()`]
+
+  order_id int [
+    not null,
+    ref: > orders.order_id,
+    note: '所屬訂單'
+  ]
+
+  product_id int [
+    not null,
+    ref: > product.product_id,
+    note: '原始商品 ID；商品顯示仍應使用快照'
+  ]
+
+  sku_id int [
+    not null,
+    ref: > product_sku.sku_id,
+    note: '原始 SKU ID；SKU 顯示仍應使用快照'
+  ]
+
+  // 商品資料快照
+  product_name nvarchar(100) [
+    not null,
+    note: '下單當下的商品名稱快照'
+  ]
+
+  sku_spec nvarchar(200) [
+    note: '下單當下的 SKU 規格快照，例如：黑色 / XL'
+  ]
+
+  product_image_url nvarchar(500) [
+    note: '下單當下的商品主圖網址快照'
+  ]
+
+  unit_price decimal(12,2) [
+    not null,
+    note: '下單當下的商品單價；由後端取得 SKU 價格；必須 >= 0'
+  ]
+
+  quantity int [
+    not null,
+    note: '購買數量；必須 > 0'
+  ]
+
+  subtotal decimal(12,2) [
+    not null,
+    note: '商品明細小計，unit_price × quantity；必須 >= 0'
+  ]
+
+  is_reviewed bit [
+    not null,
+    default: 0,
+    note: '是否已建立商品評價；實際評價內容存於 F 模組'
+  ]
+
+  created_at datetime2 [
+    not null,
+    default: `SYSDATETIME()`
+  ]
 
   indexes {
-    order_id
-    product_id
-    sku_id
-    is_reviewed
+    order_id [name: 'ix_order_item_order_id']
+    product_id [name: 'ix_order_item_product_id']
+    sku_id [name: 'ix_order_item_sku_id']
+    is_reviewed [name: 'ix_order_item_is_reviewed']
   }
+
+  Note: '''
+  product_name、sku_spec、product_image_url、unit_price 為下單快照。
+  商品之後改名、改規格、改價格或下架，不應影響歷史訂單內容。
+
+  正式 MSSQL DDL 需限制：
+  unit_price >= 0
+  quantity > 0
+  subtotal >= 0
+  '''
 }
 
-// D：訂單、付款與物流模組
+
+// ------------------------------------------------------
+// 付款方式
+// ------------------------------------------------------
 Table payment_method {
   payment_method_id int [pk, increment]
-  method_code varchar(30) [not null, unique]
-  method_name nvarchar(50) [not null]
-  created_at datetime2 [not null, default: `SYSDATETIME()`]
-  updated_at datetime2 [not null, default: `SYSDATETIME()`]
+
+  method_code varchar(30) [
+    not null,
+    unique,
+    note: '付款方式代碼，例如 CREDIT_CARD、BANK_TRANSFER、CASH_ON_DELIVERY'
+  ]
+
+  method_name nvarchar(50) [
+    not null,
+    note: '付款方式顯示名稱，例如信用卡、銀行轉帳、貨到付款'
+  ]
+
+  created_at datetime2 [
+    not null,
+    default: `SYSDATETIME()`
+  ]
+
+  updated_at datetime2 [
+    not null,
+    default: `SYSDATETIME()`
+  ]
+
+  Note: '''
+  payment_method 為共用付款方式主檔。
+  method_code 必須保持 UNIQUE。
+  MVP 若不需要啟用或停用付款方式，可不加入 is_active。
+  '''
 }
 
-// D：訂單、付款與物流模組
+
+// ------------------------------------------------------
+// 付款紀錄
+// ------------------------------------------------------
 Table payment {
   payment_id int [pk, increment]
-  payment_no varchar(40) [not null, unique]
-  order_id int [not null, ref: > orders.order_id]
-  payment_method_id int [not null, ref: > payment_method.payment_method_id]
-  amount decimal(12,2) [not null]
-  status varchar(20) [not null, default: 'PENDING']
-  transaction_no varchar(100)
-  failure_reason nvarchar(255)
-  paid_at datetime2
-  created_at datetime2 [not null, default: `SYSDATETIME()`]
-  updated_at datetime2 [not null, default: `SYSDATETIME()`]
+
+  payment_no varchar(40) [
+    not null,
+    unique,
+    note: '付款編號，由後端產生'
+  ]
+
+  order_id int [
+    not null,
+    ref: > orders.order_id,
+    note: '付款所屬訂單；不可設定 UNIQUE，一張訂單可有多次付款嘗試'
+  ]
+
+  payment_method_id int [
+    not null,
+    ref: > payment_method.payment_method_id,
+    note: '付款方式'
+  ]
+
+  amount decimal(12,2) [
+    not null,
+    note: '付款金額，由 orders.total_amount 帶入；必須 >= 0'
+  ]
+
+  status varchar(20) [
+    not null,
+    default: 'PENDING',
+    note: '合法值：PENDING、SUCCESS、FAILED、CANCELLED'
+  ]
+
+  transaction_no varchar(100) [
+    note: '第三方交易編號或模擬付款交易編號'
+  ]
+
+  failure_reason nvarchar(255) [
+    note: '付款失敗原因'
+  ]
+
+  paid_at datetime2 [
+    note: '付款成功時間'
+  ]
+
+  created_at datetime2 [
+    not null,
+    default: `SYSDATETIME()`
+  ]
+
+  updated_at datetime2 [
+    not null,
+    default: `SYSDATETIME()`
+  ]
 
   indexes {
-    order_id
-    payment_method_id
-    status
+    order_id [name: 'ix_payment_order_id']
+    payment_method_id [name: 'ix_payment_payment_method_id']
+    status [name: 'ix_payment_status']
+
+    (order_id, status) [
+      name: 'ix_payment_order_status'
+    ]
   }
+
+  Note: '''
+  payment.order_id 不可加入 UNIQUE。
+
+  一張訂單可以有多筆付款紀錄，例如：
+  第一次付款 FAILED
+  第二次付款 SUCCESS
+
+  同一張訂單最多只能有一筆 SUCCESS，
+  此規則由後端 Service 驗證。
+
+  正式 MSSQL DDL 需限制：
+  amount >= 0
+  status IN ('PENDING', 'SUCCESS', 'FAILED', 'CANCELLED')
+  '''
 }
 
-// D：訂單、付款與物流模組
+
+// ------------------------------------------------------
+// 物流資料
+// ------------------------------------------------------
 Table shipment {
   shipment_id int [pk, increment]
-  order_id int [not null, unique, ref: - orders.order_id]
-  carrier_name nvarchar(100)
-  tracking_no varchar(100)
-  status varchar(30) [not null, default: 'PREPARING']
-  shipped_at datetime2
-  available_pickup_at datetime2
-  delivered_at datetime2
-  delivery_photo_url nvarchar(500)
-  created_at datetime2 [not null, default: `SYSDATETIME()`]
-  updated_at datetime2 [not null, default: `SYSDATETIME()`]
+
+  order_id int [
+    not null,
+    unique,
+    ref: - orders.order_id,
+    note: 'MVP 一張訂單只建立一筆物流資料'
+  ]
+
+  carrier_name nvarchar(100) [
+    note: '物流商名稱'
+  ]
+
+  tracking_no varchar(100) [
+    note: '物流追蹤編號'
+  ]
+
+  status varchar(30) [
+    not null,
+    default: 'PREPARING',
+    note: '合法值：PREPARING、SHIPPED、AVAILABLE_FOR_PICKUP、DELIVERED'
+  ]
+
+  shipped_at datetime2 [
+    note: '賣家出貨時間'
+  ]
+
+  available_pickup_at datetime2 [
+    note: '商品可取貨時間'
+  ]
+
+  delivered_at datetime2 [
+    note: '商品送達或取貨完成時間'
+  ]
+
+  delivery_photo_url nvarchar(500) [
+    note: '送達證明或配送照片網址'
+  ]
+
+  created_at datetime2 [
+    not null,
+    default: `SYSDATETIME()`
+  ]
+
+  updated_at datetime2 [
+    not null,
+    default: `SYSDATETIME()`
+  ]
 
   indexes {
-    order_id
-    status
-    tracking_no
+    status [name: 'ix_shipment_status']
+    tracking_no [name: 'ix_shipment_tracking_no']
   }
+
+  Note: '''
+  shipment.order_id 保持 UNIQUE，
+  代表目前 MVP 為 orders 與 shipment 一對一。
+
+  正式 MSSQL DDL 需限制：
+  status IN (
+    'PREPARING',
+    'SHIPPED',
+    'AVAILABLE_FOR_PICKUP',
+    'DELIVERED'
+  )
+  '''
 }
 
 // F：評價模組
@@ -467,18 +802,17 @@ Table service.reply {
 
 ```
 
-
 ## 模組責任對照表
 
-| 組員 | 負責資料表 | 說明 |
-| --- | --- | --- |
-| A | `member`, `address`, `role`, `member_role`, `member_oauth_account` | 會員與帳號模組，負責會員資料、地址、角色、權限關聯與第三方登入對照 |
-| B | `seller`, `category`, `subcategory`, `brand`, `product`, `product_sku`, `product_image` | 商家與商品目錄模組，負責店家資訊、商品分類與商品 SKU 管理 |
-| C | `cart`, `cart_item`, `favorite` | 購物車與收藏模組，負責購物車內容與會員收藏清單 |
-| D | `orders`, `order_item`, `payment_method`, `payment`, `shipment` | 訂單、付款與物流模組，負責訂單流轉、付款紀錄與物流狀態 |
-| E | `coupon`, `member_coupon` | 優惠券模組，負責優惠券發放與會員領取使用紀錄 |
-| F | `msg_template`, `msg_sample`, `msg`, `msg_recipient`, `product_record`, `member_record`, `service.role`, `service.topic`, `service.subtheme`, `service.demand`, `service.reply` | 通知、評價與客服模組，負責正式訊息、收件狀態、商品/會員評價、客服分類與系統回覆 |
-| 全體組員（暫定） | `ai_conversation` | AI 對話對照模組，暫定由全體組員共同負責 |
+| 組員             | 負責資料表                                                                                                                                                                      | 說明                                                                            |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| A                | `member`, `address`, `role`, `member_role`, `member_oauth_account`                                                                                                              | 會員與帳號模組，負責會員資料、地址、角色、權限關聯與第三方登入對照              |
+| B                | `seller`, `category`, `subcategory`, `brand`, `product`, `product_sku`, `product_image`                                                                                         | 商家與商品目錄模組，負責店家資訊、商品分類與商品 SKU 管理                       |
+| C                | `cart`, `cart_item`, `favorite`                                                                                                                                                 | 購物車與收藏模組，負責購物車內容與會員收藏清單                                  |
+| D                | `orders`, `order_item`, `payment_method`, `payment`, `shipment`                                                                                                                 | 訂單、付款與物流模組，負責訂單流轉、付款紀錄與物流狀態                          |
+| E                | `coupon`, `member_coupon`                                                                                                                                                       | 優惠券模組，負責優惠券發放與會員領取使用紀錄                                    |
+| F                | `msg_template`, `msg_sample`, `msg`, `msg_recipient`, `product_record`, `member_record`, `service.role`, `service.topic`, `service.subtheme`, `service.demand`, `service.reply` | 通知、評價與客服模組，負責正式訊息、收件狀態、商品/會員評價、客服分類與系統回覆 |
+| 全體組員（暫定） | `ai_conversation`                                                                                                                                                               | AI 對話對照模組，暫定由全體組員共同負責                                         |
 
 ## 建表順序（MSSQL）
 
@@ -516,6 +850,7 @@ Table service.reply {
 這一段是測試用範例資料，不是建表語法。請先執行「MSSQL 建表腳本（完整版）」建立資料表，再依外鍵順序執行 Seed Data。
 
 > 責任對應：
+>
 > - A：會員、角色與身分資料
 > - B：商家、分類、品牌、商品與 SKU 資料
 > - D：付款方式與訂單相關資料
@@ -628,10 +963,10 @@ SET IDENTITY_INSERT dbo.product_sku ON;
 INSERT INTO dbo.product_sku (
     sku_id,
     product_id,
-    color_name,
-    color_value,
-    size_name,
-    size_value,
+    spec1_name,
+    spec1_value,
+    spec2_name,
+    spec2_value,
     price,
     stock,
     status
@@ -685,8 +1020,8 @@ SET IDENTITY_INSERT dbo.coupon OFF;
 
 - 將資料表命名統一為單數、小寫 snake_case。
 - 將識別碼統一改為 `int`，符合 MSSQL 與後端 JPA 的使用習慣。
-- 把 `product_sku` 的 `spec1_name`、`spec1_value`、`spec2_name`、`spec2_value` 改為可讀性更好的 `color_name`、`color_value`、`size_name`、`size_value`。
-- 移除 `order_item` 與 `orders` 中多餘的產品與收件快照欄位，避免 3NF 的傳遞依賴。
+- 將 `product_sku` 使用通用規格欄位 `spec1_name`、`spec1_value`、`spec2_name`、`spec2_value`。
+- D 模組改為保留必要快照欄位，`orders` 保存收件資料快照，`order_item` 保存商品、SKU 與主圖快照。
 - 將原本重複型態的訊息結構整理成 `msg_template`、`msg_sample`、`msg` 與 `msg_recipient`，讓訊息樣本、模板與實際收件狀態分離。
 - 新增評價模組 `product_record`、`member_record`，歸類到 F 組員；`review` 僅作為模組名稱，不建立 SQL Schema。
 - 新增 `member_oauth_account` 保存 Google 等第三方登入帳號對照。
@@ -711,8 +1046,8 @@ SET IDENTITY_INSERT dbo.coupon OFF;
 - `category.category_name` 必須為 `NOT NULL + UNIQUE`。
 - `subcategory` 必須有 `UNIQUE(category_id, subcategory_name)`。
 - `product.seller_id` 必須為 `NOT NULL`。
-- `orders` 不保留 `receiver_name`、`receiver_phone`、`shipping_address`；收件資料來源改由 `address_id` 關聯。
-- `order_item` 不保留 `product_name`、`sku_name`、`sku_code` 等產品快照欄位。
+- `orders` 應保留 `receiver_name`、`receiver_phone`、`shipping_postal_code`、`shipping_city`、`shipping_district`、`shipping_detail_address` 作為下單快照。
+- `order_item` 應保留 `product_name`、`sku_spec`、`product_image_url` 作為下單快照。
 - `review` 只作模組名稱，不建立 SQL Schema；正式表名為 `dbo.product_record`、`dbo.member_record`。
 - MSSQL 建表腳本在空資料庫執行時，應可建立 29 張 `dbo` 資料表與 5 張 `service` Schema 資料表，總計 34 張表。
 - Seed Data 應在建表完成後執行，且至少能建立角色、會員、商家、分類、品牌、商品、SKU、付款方式與優惠券基本測試資料。
@@ -734,9 +1069,7 @@ SET IDENTITY_INSERT dbo.coupon OFF;
 ### 3NF（第三正規化）
 
 - 已大幅接近並符合 3NF 的核心精神。
-- 已移除典型的傳遞相依欄位，例如：
-  - `order_item` 不再保存 `product_name`、`sku_name`、`sku_code`
-  - `orders` 不再保存 `receiver_name`、`receiver_phone`、`shipping_address`
+- D 模組保留訂單快照欄位，確保商品或地址資料異動後，歷史訂單仍能顯示下單當下內容。
 - 目前資料關聯皆透過外鍵連結，資料只保留本表應有的屬性。
 - `msg_template`、`msg_sample`、`msg` 與 `msg_recipient` 取代原本重複型別訊息表，避免相同資訊分散在多張表，並保留會員收件狀態。
 - `product_record` 以 `order_item_id` 對應商品評價來源，避免重複保存可由訂單明細取得的商品資料。
@@ -855,10 +1188,10 @@ CREATE TABLE dbo.product (
 CREATE TABLE dbo.product_sku (
     sku_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_product_sku PRIMARY KEY,
     product_id int NOT NULL CONSTRAINT fk_product_sku_product FOREIGN KEY REFERENCES dbo.product(product_id),
-    color_name nvarchar(30) NULL,
-    color_value nvarchar(50) NULL,
-    size_name nvarchar(30) NULL,
-    size_value nvarchar(50) NULL,
+    spec1_name nvarchar(30) NULL,
+    spec1_value nvarchar(50) NULL,
+    spec2_name nvarchar(30) NULL,
+    spec2_value nvarchar(50) NULL,
     price decimal(10,2) NOT NULL,
     stock int NOT NULL CONSTRAINT ck_product_sku_stock CHECK (stock >= 0),
     status tinyint NOT NULL CONSTRAINT df_product_sku_status DEFAULT 1
@@ -898,6 +1231,12 @@ CREATE TABLE dbo.orders (
     buyer_id int NOT NULL CONSTRAINT fk_orders_buyer FOREIGN KEY REFERENCES dbo.member(member_id),
     seller_id int NOT NULL CONSTRAINT fk_orders_seller FOREIGN KEY REFERENCES dbo.seller(seller_id),
     address_id int NULL CONSTRAINT fk_orders_address FOREIGN KEY REFERENCES dbo.address(address_id),
+    receiver_name nvarchar(100) NOT NULL,
+    receiver_phone varchar(20) NOT NULL,
+    shipping_postal_code varchar(10) NULL,
+    shipping_city nvarchar(50) NOT NULL,
+    shipping_district nvarchar(50) NOT NULL,
+    shipping_detail_address nvarchar(255) NOT NULL,
     status varchar(30) NOT NULL CONSTRAINT df_orders_status DEFAULT 'PENDING_PAYMENT',
     subtotal_amount decimal(12,2) NOT NULL,
     shipping_fee decimal(12,2) NOT NULL CONSTRAINT df_orders_shipping_fee DEFAULT 0,
@@ -917,6 +1256,9 @@ CREATE TABLE dbo.order_item (
     order_id int NOT NULL CONSTRAINT fk_order_item_orders FOREIGN KEY REFERENCES dbo.orders(order_id),
     product_id int NOT NULL CONSTRAINT fk_order_item_product FOREIGN KEY REFERENCES dbo.product(product_id),
     sku_id int NOT NULL CONSTRAINT fk_order_item_sku FOREIGN KEY REFERENCES dbo.product_sku(sku_id),
+    product_name nvarchar(100) NOT NULL,
+    sku_spec nvarchar(200) NULL,
+    product_image_url nvarchar(500) NULL,
     unit_price decimal(12,2) NOT NULL,
     quantity int NOT NULL CONSTRAINT ck_order_item_quantity CHECK (quantity > 0),
     subtotal decimal(12,2) NOT NULL,
@@ -1122,7 +1464,8 @@ CREATE INDEX ix_favorite_product_id ON dbo.favorite(product_id);
 CREATE INDEX ix_orders_buyer_id ON dbo.orders(buyer_id);
 CREATE INDEX ix_orders_seller_id ON dbo.orders(seller_id);
 CREATE INDEX ix_orders_status ON dbo.orders(status);
-CREATE INDEX ix_orders_created_at ON dbo.orders(created_at);
+CREATE INDEX ix_orders_buyer_created_at ON dbo.orders(buyer_id, created_at);
+CREATE INDEX ix_orders_seller_status_created_at ON dbo.orders(seller_id, status, created_at);
 CREATE INDEX ix_order_item_order_id ON dbo.order_item(order_id);
 CREATE INDEX ix_order_item_product_id ON dbo.order_item(product_id);
 CREATE INDEX ix_order_item_sku_id ON dbo.order_item(sku_id);
@@ -1130,7 +1473,7 @@ CREATE INDEX ix_order_item_is_reviewed ON dbo.order_item(is_reviewed);
 CREATE INDEX ix_payment_order_id ON dbo.payment(order_id);
 CREATE INDEX ix_payment_payment_method_id ON dbo.payment(payment_method_id);
 CREATE INDEX ix_payment_status ON dbo.payment(status);
-CREATE INDEX ix_shipment_order_id ON dbo.shipment(order_id);
+CREATE INDEX ix_payment_order_status ON dbo.payment(order_id, status);
 CREATE INDEX ix_shipment_status ON dbo.shipment(status);
 CREATE INDEX ix_shipment_tracking_no ON dbo.shipment(tracking_no);
 CREATE INDEX ix_product_record_reviewer_id ON dbo.product_record(reviewer_id);
@@ -1156,17 +1499,13 @@ CREATE INDEX ix_ai_conversation_member_id ON dbo.ai_conversation(member_id);
 
 目前這份資料模型總共有 34 張表。A-F 組員負責 33 張，AI 模組 1 張暫定由全體組員共同負責。
 
-| 模組 / 組員 | 資料表 | 小計 |
-| --- | --- | --- |
-| A：會員與帳號模組 | `member`, `address`, `role`, `member_role`, `member_oauth_account` | 5 |
-| B：商家與商品目錄模組 | `seller`, `category`, `subcategory`, `brand`, `product`, `product_sku`, `product_image` | 7 |
-| C：購物車與收藏模組 | `cart`, `cart_item`, `favorite` | 3 |
-| D：訂單、付款與物流模組 | `orders`, `order_item`, `payment_method`, `payment`, `shipment` | 5 |
-| E：優惠券模組 | `coupon`, `member_coupon` | 2 |
-| F：通知、評價與客服模組 | `msg_template`, `msg_sample`, `msg`, `msg_recipient`, `product_record`, `member_record`, `service.role`, `service.topic`, `service.subtheme`, `service.demand`, `service.reply` | 11 |
-| 全體組員（暫定）：AI 對話對照模組 | `ai_conversation` | 1 |
-| 總計 | A-F 小計 33 張，AI 全體暫定負責 1 張 | 34 |
-
-
-
-
+| 模組 / 組員                       | 資料表                                                                                                                                                                          | 小計 |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| A：會員與帳號模組                 | `member`, `address`, `role`, `member_role`, `member_oauth_account`                                                                                                              | 5    |
+| B：商家與商品目錄模組             | `seller`, `category`, `subcategory`, `brand`, `product`, `product_sku`, `product_image`                                                                                         | 7    |
+| C：購物車與收藏模組               | `cart`, `cart_item`, `favorite`                                                                                                                                                 | 3    |
+| D：訂單、付款與物流模組           | `orders`, `order_item`, `payment_method`, `payment`, `shipment`                                                                                                                 | 5    |
+| E：優惠券模組                     | `coupon`, `member_coupon`                                                                                                                                                       | 2    |
+| F：通知、評價與客服模組           | `msg_template`, `msg_sample`, `msg`, `msg_recipient`, `product_record`, `member_record`, `service.role`, `service.topic`, `service.subtheme`, `service.demand`, `service.reply` | 11   |
+| 全體組員（暫定）：AI 對話對照模組 | `ai_conversation`                                                                                                                                                               | 1    |
+| 總計                              | A-F 小計 33 張，AI 全體暫定負責 1 張                                                                                                                                            | 34   |
