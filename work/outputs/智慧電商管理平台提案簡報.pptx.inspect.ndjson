@@ -1,0 +1,476 @@
+{"kind":"deck","id":"pr/zlbt8v","name":"Deck"}
+{"kind":"layout","layoutId":"68c3e7c8-4705-4b86-b07d-a0e1d6b36224","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"7f33c8fc-79c8-46d9-8722-4c9be73759b7","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/a8tx1l","slide":1,"title":"AI","textShapes":9}
+{"kind":"shape","id":"sh/etgbe58n","slide":1,"bbox":[0,0,1280,720]}
+{"kind":"shape","id":"sh/1w7ap0re","slide":1,"bbox":[770,0,510,720]}
+{"kind":"shape","id":"sh/0vytgvqt","slide":1,"bbox":[820,96,320,150]}
+{"kind":"textbox","id":"sh/ni9sra9k","slide":1,"text":"AI","textPreview":"AI","textChars":2,"textLines":1,"bbox":[856,124,90,68]}
+{"kind":"textbox","id":"sh/mx0bi58z","slide":1,"text":"導購\n商品問答\n快速上架","textPreview":"導購 | 商品問答 | 快速上架","textChars":12,"textLines":3,"bbox":[956,120,150,90]}
+{"kind":"shape","id":"sh/9krutkra","slide":1,"bbox":[890,310,300,70]}
+{"kind":"textbox","id":"sh/ojitkfq5","slide":1,"text":"Vue.js SPA","textPreview":"Vue.js SPA","textChars":10,"textLines":1,"bbox":[918,330,130,28]}
+{"kind":"textbox","id":"sh/325sf690","slide":1,"text":"RESTful API","textPreview":"RESTful API","textChars":11,"textLines":1,"bbox":[1056,330,110,28]}
+{"kind":"shape","id":"sh/21wb6l8v","slide":1,"bbox":[930,450,220,70]}
+{"kind":"textbox","id":"sh/gfe9wv65","slide":1,"text":"Spring Boot + SQL Server","textPreview":"Spring Boot + SQL Server","textChars":24,"textLines":1,"bbox":[962,473,170,28]}
+{"kind":"shape","id":"sh/10nq50nq","slide":1,"bbox":[1040,246,0,64]}
+{"kind":"shape","id":"sh/edcru5of","slide":1,"bbox":[1040,380,0,70]}
+{"kind":"textbox","id":"sh/fel83a50","slide":1,"text":"Software Project Proposal","textPreview":"Software Project Proposal","textChars":25,"textLines":1,"bbox":[54,52,520,34]}
+{"kind":"textbox","id":"sh/o3e90f6h","slide":1,"text":"智慧電商管理平台","textPreview":"智慧電商管理平台","textChars":8,"textLines":1,"bbox":[54,150,640,168]}
+{"kind":"textbox","id":"sh/p4na9kn2","slide":1,"text":"結合 Spring Boot、Vue.js 與 AI 導購的全端電商系統","textPreview":"結合 Spring Boot、Vue.js 與 AI 導購的全端電商系統","textChars":36,"textLines":1,"bbox":[58,358,620,90]}
+{"kind":"textbox","id":"sh/21wry5ob","slide":1,"text":"期末專題構想提案簡報｜2026/07/31\n小組成員：成員 A、B、C、D、E、F","textPreview":"期末專題構想提案簡報｜2026/07/31 | 小組成員：成員 A、B、C、D、E、F","textChars":41,"textLines":2,"bbox":[58,560,620,58]}
+{"kind":"notes","id":"nt/a8tx1l","slide":1,"text":""}
+{"kind":"slide","id":"sl/tpdibl","slide":2,"title":"簡報目錄","textShapes":16}
+{"kind":"textbox","id":"sh/tsfahsfe","slide":2,"text":"簡報目錄","textPreview":"簡報目錄","textChars":4,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/mpob6dgn","slide":2,"text":"依 0731 簡報規範，完整呈現動機、功能、架構、技術、AI、分工時程與風險。","textPreview":"依 0731 簡報規範，完整呈現動機、功能、架構、技術、AI、分工時程與風險。","textChars":39,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/7qxsfix8","slide":2,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/gvqtc7y5","slide":2,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/hgzalsfa","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"textbox","id":"sh/ut8baxgz","slide":2,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[86,194,58,36]}
+{"kind":"textbox","id":"sh/vuhsj2xk","slide":2,"text":"專題發想與動機","textPreview":"專題發想與動機","textChars":7,"textLines":1,"bbox":[168,194,760,36]}
+{"kind":"shape","id":"sh/czm903yl","slide":2,"bbox":[82,242,1088,0]}
+{"kind":"textbox","id":"sh/xkva98z6","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[86,260,58,36]}
+{"kind":"textbox","id":"sh/9cf6tcvi","slide":2,"text":"系統功能與需求規劃","textPreview":"系統功能與需求規劃","textChars":9,"textLines":1,"bbox":[168,260,760,36]}
+{"kind":"shape","id":"sh/8b65k7ex","slide":2,"bbox":[82,308,1088,0]}
+{"kind":"textbox","id":"sh/nador2dc","slide":2,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[86,326,58,36]}
+{"kind":"textbox","id":"sh/m94nixw7","slide":2,"text":"系統架構與資料庫設計","textPreview":"系統架構與資料庫設計","textChars":10,"textLines":1,"bbox":[168,326,760,36]}
+{"kind":"shape","id":"sh/x0f6xcvu","slide":2,"bbox":[82,374,1088,0]}
+{"kind":"textbox","id":"sh/wz6po7e9","slide":2,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[86,392,58,36]}
+{"kind":"textbox","id":"sh/vyxov2do","slide":2,"text":"AI 功能與創新應用","textPreview":"AI 功能與創新應用","textChars":10,"textLines":1,"bbox":[168,392,760,36]}
+{"kind":"shape","id":"sh/axonmxw3","slide":2,"bbox":[82,440,1088,0]}
+{"kind":"textbox","id":"sh/54z61wvq","slide":2,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[86,458,58,36]}
+{"kind":"textbox","id":"sh/k3qpsre5","slide":2,"text":"技術應用與開發方法","textPreview":"技術應用與開發方法","textChars":9,"textLines":1,"bbox":[168,458,760,36]}
+{"kind":"shape","id":"sh/47y9ovmh","slide":2,"bbox":[82,506,1088,0]}
+{"kind":"textbox","id":"sh/p87qx032","slide":2,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[86,524,58,36]}
+{"kind":"textbox","id":"sh/25wrml4b","slide":2,"text":"工作分工、時程與風險","textPreview":"工作分工、時程與風險","textChars":10,"textLines":1,"bbox":[168,524,760,36]}
+{"kind":"shape","id":"sh/3658vqlw","slide":2,"bbox":[82,572,1088,0]}
+{"kind":"notes","id":"nt/tpdibl","slide":2,"text":""}
+{"kind":"slide","id":"sl/80z3xd","slide":3,"title":"電商使用者需要更快的上架與更準的搜尋","textShapes":10}
+{"kind":"textbox","id":"sh/vmtcvidc","slide":3,"text":"電商使用者需要更快的上架與更準的搜尋","textPreview":"電商使用者需要更快的上架與更準的搜尋","textChars":18,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/gn2d43ux","slide":3,"text":"平台同時面向買家與賣家，因此規劃必須兼顧交易流程、營運效率與使用體驗。","textPreview":"平台同時面向買家與賣家，因此規劃必須兼顧交易流程、營運效率與使用體驗。","textChars":35,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/hobux8v2","slide":3,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/6x0vytwf","slide":3,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/7ytcryd0","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/8j2d03ul","slide":3,"bbox":[70,210,340,260]}
+{"kind":"shape","id":"sh/tkbut8v6","slide":3,"bbox":[70,210,7,260]}
+{"kind":"textbox","id":"sh/qt4vaxcz","slide":3,"text":"賣家痛點","textPreview":"賣家痛點","textChars":4,"textLines":1,"bbox":[92,230,296,32]}
+{"kind":"textbox","id":"sh/rudw32dk","slide":3,"text":"商品文案撰寫耗時、圖片與分類處理不易、促銷期客服回覆容易延遲。","textPreview":"商品文案撰寫耗時、圖片與分類處理不易、促銷期客服回覆容易延遲。","textChars":31,"textLines":1,"bbox":[92,276,296,176]}
+{"kind":"shape","id":"sh/3q903qdg","slide":3,"bbox":[470,210,340,260]}
+{"kind":"shape","id":"sh/2p0jalcv","slide":3,"bbox":[470,210,7,260]}
+{"kind":"textbox","id":"sh/pcri5gv6","slide":3,"text":"買家痛點","textPreview":"買家痛點","textChars":4,"textLines":1,"bbox":[492,230,296,32]}
+{"kind":"textbox","id":"sh/ori1cvul","slide":3,"text":"關鍵字搜尋不精準、商品資訊分散、非營業時間詢問無法即時得到回覆。","textPreview":"關鍵字搜尋不精準、商品資訊分散、非營業時間詢問無法即時得到回覆。","textChars":32,"textLines":1,"bbox":[492,276,296,176]}
+{"kind":"shape","id":"sh/bet07qdc","slide":3,"bbox":[870,210,340,260]}
+{"kind":"shape","id":"sh/qd0jelcr","slide":3,"bbox":[870,210,7,260]}
+{"kind":"textbox","id":"sh/dgbi90vi","slide":3,"text":"專題機會","textPreview":"專題機會","textChars":4,"textLines":1,"bbox":[892,230,296,32]}
+{"kind":"textbox","id":"sh/cf21gvux","slide":3,"text":"以 AI 輔助上架與導購，搭配完整購物流程，形成可展示的全端整合專題。","textPreview":"以 AI 輔助上架與導購，搭配完整購物流程，形成可展示的全端整合專題。","textChars":35,"textLines":1,"bbox":[892,276,296,176]}
+{"kind":"notes","id":"nt/80z3xd","slide":3,"text":""}
+{"kind":"slide","id":"sl/lfm9jg","slide":4,"title":"專題目標是建立可完成、可整合、可展示的平台","textShapes":8}
+{"kind":"textbox","id":"sh/zmxsfy1w","slide":4,"text":"專題目標是建立可完成、可整合、可展示的平台","textPreview":"專題目標是建立可完成、可整合、可展示的平台","textChars":21,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/0n6983i1","slide":4,"text":"以核心交易流程為主軸，AI 功能作為加值亮點，不讓範圍失控。","textPreview":"以核心交易流程為主軸，AI 功能作為加值亮點，不讓範圍失控。","textChars":30,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/1ofah8jm","slide":4,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/qx4r2t0z","slide":4,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/rydsby1k","slide":4,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/cz6943i5","slide":4,"bbox":[80,218,10,10]}
+{"kind":"textbox","id":"sh/d0fad8jq","slide":4,"text":"買家端提供高響應 SPA，完成瀏覽、搜尋、購物車、訂單與評價流程。","textPreview":"買家端提供高響應 SPA，完成瀏覽、搜尋、購物車、訂單與評價流程。","textChars":33,"textLines":1,"bbox":[104,210,1016,68]}
+{"kind":"shape","id":"sh/2t4ry9k3","slide":4,"bbox":[80,290,10,10]}
+{"kind":"textbox","id":"sh/3uds7e1o","slide":4,"text":"賣家端提供商家中心，支援商品管理、訂單出貨、優惠券與銷售分析。","textPreview":"賣家端提供商家中心，支援商品管理、訂單出貨、優惠券與銷售分析。","textChars":31,"textLines":1,"bbox":[104,282,1016,68]}
+{"kind":"shape","id":"sh/7i5o72p0","slide":4,"bbox":[80,362,10,10]}
+{"kind":"textbox","id":"sh/mhc7ex8f","slide":4,"text":"系統端採 Spring Boot、JWT、JPA、SQL Server，強調交易資料一致性。","textPreview":"系統端採 Spring Boot、JWT、JPA、SQL Server，強調交易資料一致性。","textChars":46,"textLines":1,"bbox":[104,354,1016,68]}
+{"kind":"shape","id":"sh/9kn69c76","slide":4,"bbox":[80,434,10,10]}
+{"kind":"textbox","id":"sh/8jepg7ql","slide":4,"text":"AI 端使用 Gemini API，讓聊天室具備商品問答與自然語言導購能力。","textPreview":"AI 端使用 Gemini API，讓聊天室具備商品問答與自然語言導購能力。","textChars":38,"textLines":1,"bbox":[104,426,1016,68]}
+{"kind":"notes","id":"nt/lfm9jg","slide":4,"text":""}
+{"kind":"slide","id":"sl/6cn19h","slide":5,"title":"三種角色共同形成完整電商情境","textShapes":10}
+{"kind":"textbox","id":"sh/3mho72l0","slide":5,"text":"三種角色共同形成完整電商情境","textPreview":"三種角色共同形成完整電商情境","textChars":14,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/4nqp07ml","slide":5,"text":"簡報可用此頁說明系統邊界與 Demo 流程。","textPreview":"簡報可用此頁說明系統邊界與 Demo 流程。","textChars":22,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/poz69c36","slide":5,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/uho7ux4j","slide":5,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/fixo32lo","slide":5,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/gj6pwnm9","slide":5,"bbox":[78,210,300,250]}
+{"kind":"textbox","id":"sh/hkz65s3u","slide":5,"text":"一般買家","textPreview":"一般買家","textChars":4,"textLines":1,"bbox":[96,228,264,28]}
+{"kind":"textbox","id":"sh/eds76hkn","slide":5,"text":"註冊登入\n瀏覽與搜尋商品\n加入購物車與結帳\n追蹤訂單與評價","textPreview":"註冊登入 | 瀏覽與搜尋商品 | 加入購物車與結帳 | 追蹤訂單與評價","textChars":29,"textLines":4,"bbox":[96,268,264,174]}
+{"kind":"shape","id":"sh/ze18fml8","slide":5,"bbox":[490,210,300,250]}
+{"kind":"textbox","id":"sh/rexk7y50","slide":5,"text":"平台賣家","textPreview":"平台賣家","textChars":4,"textLines":1,"bbox":[508,228,264,28]}
+{"kind":"textbox","id":"sh/qdo3ytof","slide":5,"text":"商品上架與 SKU 管理\n訂單出貨與客服回覆\n優惠券與銷售分析","textPreview":"商品上架與 SKU 管理 | 訂單出貨與客服回覆 | 優惠券與銷售分析","textChars":31,"textLines":3,"bbox":[508,268,264,174]}
+{"kind":"shape","id":"sh/dgf298n6","slide":5,"bbox":[902,210,300,250]}
+{"kind":"textbox","id":"sh/sf6l036l","slide":5,"text":"系統管理","textPreview":"系統管理","textChars":4,"textLines":1,"bbox":[920,228,264,28]}
+{"kind":"textbox","id":"sh/fixkbi5c","slide":5,"text":"角色權限控管\nAPI 與資料庫維護\n部署、測試與版本控管","textPreview":"角色權限控管 | API 與資料庫維護 | 部署、測試與版本控管","textChars":28,"textLines":3,"bbox":[920,268,264,174]}
+{"kind":"shape","id":"sh/eho32dor","slide":5,"bbox":[378,335,112,0]}
+{"kind":"shape","id":"sh/1kzmdsn2","slide":5,"bbox":[790,335,112,0]}
+{"kind":"notes","id":"nt/6cn19h","slide":5,"text":""}
+{"kind":"slide","id":"sl/doyeo8","slide":6,"title":"系統拆成六大模組，對應六位成員分工","textShapes":16}
+{"kind":"textbox","id":"sh/epc7eps7","slide":6,"text":"系統拆成六大模組，對應六位成員分工","textPreview":"系統拆成六大模組，對應六位成員分工","textChars":17,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/1s36p4by","slide":6,"text":"每位成員負責前端畫面、後端 API 與資料表，報告內容彼此區隔又能串接。","textPreview":"每位成員負責前端畫面、後端 API 與資料表，報告內容彼此區隔又能串接。","textChars":36,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/0rupgzad","slide":6,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/nu5oreto","slide":6,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/mtc7i9sj","slide":6,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/9wn6tobu","slide":6,"bbox":[78,194,320,110]}
+{"kind":"textbox","id":"sh/ovepkja9","slide":6,"text":"A","textPreview":"A","textChars":1,"textLines":1,"bbox":[100,216,48,48]}
+{"kind":"textbox","id":"sh/by5ovet0","slide":6,"text":"會員與權限","textPreview":"會員與權限","textChars":5,"textLines":1,"bbox":[162,224,200,34]}
+{"kind":"shape","id":"sh/axw7m9sf","slide":6,"bbox":[470,194,320,110]}
+{"kind":"textbox","id":"sh/4balwj25","slide":6,"text":"B","textPreview":"B","textChars":1,"textLines":1,"bbox":[492,216,48,48]}
+{"kind":"textbox","id":"sh/5cj2pojq","slide":6,"text":"商品與搜尋","textPreview":"商品與搜尋","textChars":5,"textLines":1,"bbox":[554,224,200,34]}
+{"kind":"shape","id":"sh/i9s3utkf","slide":6,"bbox":[862,194,320,110]}
+{"kind":"textbox","id":"sh/3a1knelk","slide":6,"text":"C","textPreview":"C","textChars":1,"textLines":1,"bbox":[884,216,48,48]}
+{"kind":"textbox","id":"sh/sfal032h","slide":6,"text":"購物流程","textPreview":"購物流程","textChars":4,"textLines":1,"bbox":[946,224,200,34]}
+{"kind":"shape","id":"sh/dg32t8j2","slide":6,"bbox":[78,360,320,110]}
+{"kind":"textbox","id":"sh/qds3ytkb","slide":6,"text":"D","textPreview":"D","textChars":1,"textLines":1,"bbox":[100,382,48,48]}
+{"kind":"textbox","id":"sh/re1kry1w","slide":6,"text":"訂單與付款","textPreview":"訂單與付款","textChars":5,"textLines":1,"bbox":[162,390,200,34]}
+{"kind":"shape","id":"sh/03ul432d","slide":6,"bbox":[470,360,320,110]}
+{"kind":"textbox","id":"sh/143mx8jy","slide":6,"text":"E","textPreview":"E","textChars":1,"textLines":1,"bbox":[492,382,48,48]}
+{"kind":"textbox","id":"sh/90z2h8b2","slide":6,"text":"商家中心","textPreview":"商家中心","textChars":4,"textLines":1,"bbox":[554,390,200,34]}
+{"kind":"shape","id":"sh/ozqlo3uh","slide":6,"bbox":[862,360,320,110]}
+{"kind":"textbox","id":"sh/nyhkfytw","slide":6,"text":"F","textPreview":"F","textChars":1,"textLines":1,"bbox":[884,382,48,48]}
+{"kind":"textbox","id":"sh/mx83mtcr","slide":6,"text":"評價通知與 AI","textPreview":"評價通知與 AI","textChars":8,"textLines":1,"bbox":[946,390,200,34]}
+{"kind":"notes","id":"nt/doyeo8","slide":6,"text":""}
+{"kind":"slide","id":"sl/2xfxil","slide":7,"title":"成員 A：會員與權限系統","textShapes":11}
+{"kind":"textbox","id":"sh/lkvmh4v2","slide":7,"text":"成員 A：會員與權限系統","textPreview":"成員 A：會員與權限系統","textChars":12,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/yhk3m9wb","slide":7,"text":"每位成員至少 3 頁的報告規範中，可將此頁作為個人負責模組說明。","textPreview":"每位成員至少 3 頁的報告規範中，可將此頁作為個人負責模組說明。","textChars":32,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/zit4fedw","slide":7,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/cf2lkzel","slide":7,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/dgbmd4vq","slide":7,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/qdk3ipwf","slide":7,"bbox":[66,190,340,330]}
+{"kind":"shape","id":"sh/betkbud0","slide":7,"bbox":[66,190,7,330]}
+{"kind":"textbox","id":"sh/wb6lg3ep","slide":7,"text":"前端畫面","textPreview":"前端畫面","textChars":4,"textLines":1,"bbox":[88,210,296,32]}
+{"kind":"textbox","id":"sh/xcfmpova","slide":7,"text":"登入、註冊、忘記密碼、會員資料修改、收件地址管理。","textPreview":"登入、註冊、忘記密碼、會員資料修改、收件地址管理。","textChars":25,"textLines":1,"bbox":[88,256,296,246]}
+{"kind":"shape","id":"sh/pgbi9obe","slide":7,"bbox":[470,190,340,330]}
+{"kind":"shape","id":"sh/of2hgjut","slide":7,"bbox":[470,190,7,330]}
+{"kind":"textbox","id":"sh/3utg7et8","slide":7,"text":"後端 API","textPreview":"後端 API","textChars":6,"textLines":1,"bbox":[492,210,296,32]}
+{"kind":"textbox","id":"sh/2t0ze9cn","slide":7,"text":"Login API、Register API、Member API、Address API、JWT 驗證過濾器。","textPreview":"Login API、Register API、Member API、Address API、JWT 驗證過濾器。","textChars":56,"textLines":1,"bbox":[492,256,296,246]}
+{"kind":"shape","id":"sh/1sry54b2","slide":7,"bbox":[874,190,340,330]}
+{"kind":"shape","id":"sh/grihcjuh","slide":7,"bbox":[874,190,7,330]}
+{"kind":"textbox","id":"sh/fq9g3etw","slide":7,"text":"資料表維護","textPreview":"資料表維護","textChars":5,"textLines":1,"bbox":[896,210,296,32]}
+{"kind":"textbox","id":"sh/ep0za9cr","slide":7,"text":"Member、Address、Role、MemberRole","textPreview":"Member、Address、Role、MemberRole","textChars":30,"textLines":1,"bbox":[896,256,296,246]}
+{"kind":"textbox","id":"sh/lovih8b6","slide":7,"text":"報告重點：說明自己負責的功能、輸入輸出，以及會如何和其他模組串接。","textPreview":"報告重點：說明自己負責的功能、輸入輸出，以及會如何和其他模組串接。","textChars":33,"textLines":1,"bbox":[76,560,1040,34]}
+{"kind":"notes","id":"nt/2xfxil","slide":7,"text":""}
+{"kind":"slide","id":"sl/56ubmj","slide":8,"title":"成員 B：商品與搜尋系統","textShapes":11}
+{"kind":"textbox","id":"sh/b2dcvyxo","slide":8,"text":"成員 B：商品與搜尋系統","textPreview":"成員 B：商品與搜尋系統","textChars":12,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/c36to3e9","slide":8,"text":"每位成員至少 3 頁的報告規範中，可將此頁作為個人負責模組說明。","textPreview":"每位成員至少 3 頁的報告規範中，可將此頁作為個人負責模組說明。","textChars":32,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/x4fux8fu","slide":8,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/y5ovqdwf","slide":8,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/z6xczix0","slide":8,"text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/k76ds3e5","slide":8,"bbox":[66,190,340,330]}
+{"kind":"shape","id":"sh/l8fu18fq","slide":8,"bbox":[66,190,7,330]}
+{"kind":"textbox","id":"sh/m9ovudwb","slide":8,"text":"前端畫面","textPreview":"前端畫面","textChars":4,"textLines":1,"bbox":[88,210,296,32]}
+{"kind":"textbox","id":"sh/7axc3ixw","slide":8,"text":"首頁、商品列表、商品詳情、搜尋與分類篩選。","textPreview":"首頁、商品列表、商品詳情、搜尋與分類篩選。","textChars":21,"textLines":1,"bbox":[88,256,296,246]}
+{"kind":"shape","id":"sh/zax8zidg","slide":8,"bbox":[470,190,340,330]}
+{"kind":"shape","id":"sh/y947qdwv","slide":8,"bbox":[470,190,7,330]}
+{"kind":"textbox","id":"sh/lcfq18vm","slide":8,"text":"後端 API","textPreview":"後端 API","textChars":6,"textLines":1,"bbox":[492,210,296,32]}
+{"kind":"textbox","id":"sh/kb6ps3e1","slide":8,"text":"Product CRUD、Search API、Category API、Brand API。","textPreview":"Product CRUD、Search API、Category API、Brand API。","textChars":47,"textLines":1,"bbox":[492,256,296,246]}
+{"kind":"shape","id":"sh/b6d8vydk","slide":8,"bbox":[874,190,340,330]}
+{"kind":"shape","id":"sh/al47mtwz","slide":8,"bbox":[874,190,7,330]}
+{"kind":"textbox","id":"sh/x8vqx8vq","slide":8,"text":"資料表維護","textPreview":"資料表維護","textChars":5,"textLines":1,"bbox":[896,210,296,32]}
+{"kind":"textbox","id":"sh/c7mpo3e5","slide":8,"text":"Product、Category、Brand、ProductSku、ProductImage","textPreview":"Product、Category、Brand、ProductSku、ProductImage","textChars":46,"textLines":1,"bbox":[896,256,296,246]}
+{"kind":"textbox","id":"sh/v2h872do","slide":8,"text":"報告重點：說明自己負責的功能、輸入輸出，以及會如何和其他模組串接。","textPreview":"報告重點：說明自己負責的功能、輸入輸出，以及會如何和其他模組串接。","textChars":33,"textLines":1,"bbox":[76,560,1040,34]}
+{"kind":"notes","id":"nt/56ubmj","slide":8,"text":""}
+{"kind":"slide","id":"sl/yr2ycp","slide":9,"title":"成員 C：購物流程","textShapes":11}
+{"kind":"textbox","id":"sh/d8vyl0fa","slide":9,"text":"成員 C：購物流程","textPreview":"成員 C：購物流程","textChars":9,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/q54falgj","slide":9,"text":"每位成員至少 3 頁的報告規範中，可將此頁作為個人負責模組說明。","textPreview":"每位成員至少 3 頁的報告規範中，可將此頁作為個人負責模組說明。","textChars":32,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/b6dgjqx4","slide":9,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/0vmxgfy1","slide":9,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/lwvypkf6","slide":9,"text":"09","textPreview":"09","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/yt4fe5gv","slide":9,"bbox":[66,190,340,330]}
+{"kind":"shape","id":"sh/zudgnaxg","slide":9,"bbox":[66,190,7,330]}
+{"kind":"textbox","id":"sh/gz2x4byh","slide":9,"text":"前端畫面","textPreview":"前端畫面","textChars":4,"textLines":1,"bbox":[88,210,296,32]}
+{"kind":"textbox","id":"sh/10bydgf2","slide":9,"text":"購物車、收藏、結帳確認、優惠券與收件地址選擇。","textPreview":"購物車、收藏、結帳確認、優惠券與收件地址選擇。","textChars":23,"textLines":1,"bbox":[88,256,296,246]}
+{"kind":"shape","id":"sh/9wvut0vy","slide":9,"bbox":[470,190,340,330]}
+{"kind":"shape","id":"sh/8v2d0ved","slide":9,"bbox":[470,190,7,330]}
+{"kind":"textbox","id":"sh/7utcrqd8","slide":9,"text":"後端 API","textPreview":"後端 API","textChars":6,"textLines":1,"bbox":[492,210,296,32]}
+{"kind":"textbox","id":"sh/mtkvylwn","slide":9,"text":"Cart API、Favorite API、Checkout API、Coupon Validation API、Shipping Fee API。","textPreview":"Cart API、Favorite API、Checkout API、Coupon Validation API、Shipping Fee API。","textChars":74,"textLines":1,"bbox":[492,256,296,246]}
+{"kind":"shape","id":"sh/hkvux0va","slide":9,"bbox":[874,190,340,330]}
+{"kind":"shape","id":"sh/wjmd4vup","slide":9,"bbox":[874,190,7,330]}
+{"kind":"textbox","id":"sh/vidcvqd4","slide":9,"text":"資料表維護","textPreview":"資料表維護","textChars":5,"textLines":1,"bbox":[896,210,296,32]}
+{"kind":"textbox","id":"sh/ux4v2lwj","slide":9,"text":"Cart、CartItem、Favorite","textPreview":"Cart、CartItem、Favorite","textChars":22,"textLines":1,"bbox":[896,256,296,246]}
+{"kind":"textbox","id":"sh/5ofe1kv6","slide":9,"text":"報告重點：說明自己負責的功能、輸入輸出，以及會如何和其他模組串接。","textPreview":"報告重點：說明自己負責的功能、輸入輸出，以及會如何和其他模組串接。","textChars":33,"textLines":1,"bbox":[76,560,1040,34]}
+{"kind":"notes","id":"nt/yr2ycp","slide":9,"text":""}
+{"kind":"slide","id":"sl/txsefv","slide":10,"title":"成員 D：訂單與付款","textShapes":11}
+{"kind":"textbox","id":"sh/290v65gv","slide":10,"text":"成員 D：訂單與付款","textPreview":"成員 D：訂單與付款","textChars":10,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/pcre1kf6","slide":10,"text":"每位成員至少 3 頁的報告規範中，可將此頁作為個人負責模組說明。","textPreview":"每位成員至少 3 頁的報告規範中，可將此頁作為個人負責模組說明。","textChars":32,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/4bix8fyl","slide":10,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/fmpwvqx4","slide":10,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/ulgv2lgj","slide":10,"text":"10","textPreview":"10","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/h87ex0fa","slide":10,"bbox":[66,190,340,330]}
+{"kind":"shape","id":"sh/g7yd4vyp","slide":10,"bbox":[66,190,7,330]}
+{"kind":"textbox","id":"sh/zitw7ux8","slide":10,"text":"前端畫面","textPreview":"前端畫面","textChars":4,"textLines":1,"bbox":[88,210,296,32]}
+{"kind":"textbox","id":"sh/ehkfepwn","slide":10,"text":"訂單列表、訂單詳情、模擬付款、物流狀態追蹤。","textPreview":"訂單列表、訂單詳情、模擬付款、物流狀態追蹤。","textChars":22,"textLines":1,"bbox":[88,256,296,246]}
+{"kind":"shape","id":"sh/w7m9grm1","slide":10,"bbox":[470,190,340,330]}
+{"kind":"shape","id":"sh/h8vapw3m","slide":10,"bbox":[470,190,7,330]}
+{"kind":"textbox","id":"sh/u5kreh4v","slide":10,"text":"後端 API","textPreview":"後端 API","textChars":6,"textLines":1,"bbox":[492,210,296,32]}
+{"kind":"textbox","id":"sh/v6tsnmlg","slide":10,"text":"Order API、Payment API、Shipment API、Order Status API。","textPreview":"Order API、Payment API、Shipment API、Order Status API。","textChars":52,"textLines":1,"bbox":[492,256,296,246]}
+{"kind":"shape","id":"sh/8329crmp","slide":10,"bbox":[874,190,340,330]}
+{"kind":"shape","id":"sh/94balc3a","slide":10,"bbox":[874,190,7,330]}
+{"kind":"textbox","id":"sh/mhkrah4z","slide":10,"text":"資料表維護","textPreview":"資料表維護","textChars":5,"textLines":1,"bbox":[896,210,296,32]}
+{"kind":"textbox","id":"sh/72tsjml4","slide":10,"text":"Order、OrderItem、Payment、Shipment","textPreview":"Order、OrderItem、Payment、Shipment","textChars":32,"textLines":1,"bbox":[896,256,296,246]}
+{"kind":"textbox","id":"sh/kf2987mt","slide":10,"text":"報告重點：說明自己負責的功能、輸入輸出，以及會如何和其他模組串接。","textPreview":"報告重點：說明自己負責的功能、輸入輸出，以及會如何和其他模組串接。","textChars":33,"textLines":1,"bbox":[76,560,1040,34]}
+{"kind":"notes","id":"nt/txsefv","slide":10,"text":""}
+{"kind":"slide","id":"sl/ij0iyr","slide":11,"title":"成員 E：商家中心","textShapes":11}
+{"kind":"textbox","id":"sh/nq9o7q90","slide":11,"text":"成員 E：商家中心","textPreview":"成員 E：商家中心","textChars":9,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/8bi50val","slide":11,"text":"每位成員至少 3 頁的報告規範中，可將此頁作為個人負責模組說明。","textPreview":"每位成員至少 3 頁的報告規範中，可將此頁作為個人負責模組說明。","textChars":32,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/9cr690r6","slide":11,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/ylgnu1sj","slide":11,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/zmpo3694","slide":11,"text":"11","textPreview":"11","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/0ny5wbap","slide":11,"bbox":[66,190,340,330]}
+{"kind":"shape","id":"sh/lo765gru","slide":11,"bbox":[66,190,7,330]}
+{"kind":"textbox","id":"sh/ihk765sn","slide":11,"text":"前端畫面","textPreview":"前端畫面","textChars":4,"textLines":1,"bbox":[88,210,296,32]}
+{"kind":"textbox","id":"sh/jitofa98","slide":11,"text":"商家 Dashboard、商品管理、訂單出貨、優惠券、銷售分析。","textPreview":"商家 Dashboard、商品管理、訂單出貨、優惠券、銷售分析。","textChars":32,"textLines":1,"bbox":[88,256,296,246]}
+{"kind":"shape","id":"sh/725ozupw","slide":11,"bbox":[470,190,340,330]}
+{"kind":"shape","id":"sh/m1w76p8b","slide":11,"bbox":[470,190,7,330]}
+{"kind":"textbox","id":"sh/94761472","slide":11,"text":"後端 API","textPreview":"後端 API","textChars":6,"textLines":1,"bbox":[492,210,296,32]}
+{"kind":"textbox","id":"sh/83ep8zqh","slide":11,"text":"Seller API、Coupon API、Dashboard API，並串接商品、訂單與評價資料。","textPreview":"Seller API、Coupon API、Dashboard API，並串接商品、訂單與評價資料。","textChars":50,"textLines":1,"bbox":[492,256,296,246]}
+{"kind":"shape","id":"sh/vqpo3up8","slide":11,"bbox":[874,190,340,330]}
+{"kind":"shape","id":"sh/upg7ap8n","slide":11,"bbox":[874,190,7,330]}
+{"kind":"textbox","id":"sh/hs76547y","slide":11,"text":"資料表維護","textPreview":"資料表維護","textChars":5,"textLines":1,"bbox":[896,210,296,32]}
+{"kind":"textbox","id":"sh/wrypczqt","slide":11,"text":"Seller、Coupon、CouponMember","textPreview":"Seller、Coupon、CouponMember","textChars":26,"textLines":1,"bbox":[896,256,296,246]}
+{"kind":"textbox","id":"sh/jupo7ep4","slide":11,"text":"報告重點：說明自己負責的功能、輸入輸出，以及會如何和其他模組串接。","textPreview":"報告重點：說明自己負責的功能、輸入輸出，以及會如何和其他模組串接。","textChars":33,"textLines":1,"bbox":[76,560,1040,34]}
+{"kind":"notes","id":"nt/ij0iyr","slide":11,"text":""}
+{"kind":"slide","id":"sl/4dmx78","slide":12,"title":"成員 F：評價通知與 AI 聊天","textShapes":11}
+{"kind":"textbox","id":"sh/knmd4ni9","slide":12,"text":"成員 F：評價通知與 AI 聊天","textPreview":"成員 F：評價通知與 AI 聊天","textChars":16,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/zmdwbiho","slide":12,"text":"每位成員至少 3 頁的報告規範中，可將此頁作為個人負責模組說明。","textPreview":"每位成員至少 3 頁的報告規範中，可將此頁作為個人負責模組說明。","textChars":32,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/ylkv2d0j","slide":12,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/xkbe98zy","slide":12,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/cj2d03id","slide":12,"text":"12","textPreview":"12","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/bitw7yhs","slide":12,"bbox":[66,190,340,330]}
+{"kind":"shape","id":"sh/ahkvyt07","slide":12,"bbox":[66,190,7,330]}
+{"kind":"textbox","id":"sh/hgfelsz2","slide":12,"text":"前端畫面","textPreview":"前端畫面","textChars":4,"textLines":1,"bbox":[88,210,296,32]}
+{"kind":"textbox","id":"sh/wf6dc7ih","slide":12,"text":"商品評價、通知中心、買賣家聊天室與 AI 導購畫面。","textPreview":"商品評價、通知中心、買賣家聊天室與 AI 導購畫面。","textChars":26,"textLines":1,"bbox":[88,256,296,246]}
+{"kind":"shape","id":"sh/ydon2tgz","slide":12,"bbox":[470,190,340,330]}
+{"kind":"shape","id":"sh/jex4byhk","slide":12,"bbox":[470,190,7,330]}
+{"kind":"textbox","id":"sh/kf6543yp","slide":12,"text":"後端 API","textPreview":"後端 API","textChars":6,"textLines":1,"bbox":[492,210,296,32]}
+{"kind":"textbox","id":"sh/lgfmd8za","slide":12,"text":"Review API、Notification API、Message API、ChatRoom API、Gemini AI Service。","textPreview":"Review API、Notification API、Message API、ChatRoom API、Gemini AI Service。","textChars":71,"textLines":1,"bbox":[492,256,296,246]}
+{"kind":"shape","id":"sh/a94nytgn","slide":12,"bbox":[874,190,340,330]}
+{"kind":"shape","id":"sh/bad47yh8","slide":12,"bbox":[874,190,7,330]}
+{"kind":"textbox","id":"sh/wbm50jyt","slide":12,"text":"資料表維護","textPreview":"資料表維護","textChars":5,"textLines":1,"bbox":[896,210,296,32]}
+{"kind":"textbox","id":"sh/xcfm9oze","slide":12,"text":"Review、Notification、Message、ChatRoom","textPreview":"Review、Notification、Message、ChatRoom","textChars":36,"textLines":1,"bbox":[896,256,296,246]}
+{"kind":"textbox","id":"sh/u58nadg7","slide":12,"text":"報告重點：說明自己負責的功能、輸入輸出，以及會如何和其他模組串接。","textPreview":"報告重點：說明自己負責的功能、輸入輸出，以及會如何和其他模組串接。","textChars":33,"textLines":1,"bbox":[76,560,1040,34]}
+{"kind":"notes","id":"nt/4dmx78","slide":12,"text":""}
+{"kind":"slide","id":"sl/9r3doh","slide":13,"title":"前後端分離架構讓開發與展示更清楚","textShapes":16}
+{"kind":"textbox","id":"sh/butwnil0","slide":13,"text":"前後端分離架構讓開發與展示更清楚","textPreview":"前後端分離架構讓開發與展示更清楚","textChars":16,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/cv2xgn2l","slide":13,"text":"Vue 前端負責互動體驗，Spring Boot 後端負責商業邏輯與資料一致性。","textPreview":"Vue 前端負責互動體驗，Spring Boot 後端負責商業邏輯與資料一致性。","textChars":40,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/dwbeps36","slide":13,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/2p0vadkj","slide":13,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/3q9wjyl4","slide":13,"text":"13","textPreview":"13","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/4rixc32p","slide":13,"bbox":[70,245,170,150]}
+{"kind":"textbox","id":"sh/psbel83u","slide":13,"text":"User Browser","textPreview":"User Browser","textChars":12,"textLines":1,"bbox":[88,263,134,28]}
+{"kind":"textbox","id":"sh/ml4fmxkn","slide":13,"text":"買家 / 賣家操作","textPreview":"買家 / 賣家操作","textChars":9,"textLines":1,"bbox":[88,303,134,74]}
+{"kind":"shape","id":"sh/nmdwv218","slide":13,"bbox":[300,245,170,150]}
+{"kind":"textbox","id":"sh/vq5cj2xo","slide":13,"text":"Vue.js SPA","textPreview":"Vue.js SPA","textChars":10,"textLines":1,"bbox":[318,263,134,28]}
+{"kind":"textbox","id":"sh/upwvqhw3","slide":13,"text":"Pinia 狀態管理\nAxios 呼叫 API","textPreview":"Pinia 狀態管理 | Axios 呼叫 API","textChars":23,"textLines":2,"bbox":[318,303,134,74]}
+{"kind":"shape","id":"sh/hs7ulcfu","slide":13,"bbox":[535,245,170,150]}
+{"kind":"textbox","id":"sh/greds7e9","slide":13,"text":"Spring Security","textPreview":"Spring Security","textChars":15,"textLines":1,"bbox":[553,263,134,28]}
+{"kind":"textbox","id":"sh/3upwnmxk","slide":13,"text":"JWT 驗證\n角色權限控管","textPreview":"JWT 驗證 | 角色權限控管","textChars":13,"textLines":2,"bbox":[553,303,134,74]}
+{"kind":"shape","id":"sh/itgvuhwf","slide":13,"bbox":[770,245,170,150]}
+{"kind":"textbox","id":"sh/5w7epwfq","slide":13,"text":"Spring Boot API","textPreview":"Spring Boot API","textChars":15,"textLines":1,"bbox":[788,263,134,28]}
+{"kind":"textbox","id":"sh/4vydwre5","slide":13,"text":"Controller / Service\n交易邏輯","textPreview":"Controller / Service | 交易邏輯","textChars":25,"textLines":2,"bbox":[788,303,134,74]}
+{"kind":"shape","id":"sh/ripwrmxw","slide":13,"bbox":[1005,245,170,150]}
+{"kind":"textbox","id":"sh/qhgvy1wb","slide":13,"text":"SQL Server","textPreview":"SQL Server","textChars":10,"textLines":1,"bbox":[1023,263,134,28]}
+{"kind":"textbox","id":"sh/mp476pkv","slide":13,"text":"23 張資料表\nACID 交易","textPreview":"23 張資料表 | ACID 交易","textChars":15,"textLines":2,"bbox":[1023,303,134,74]}
+{"kind":"shape","id":"sh/nqdofulg","slide":13,"bbox":[240,320,60,0]}
+{"kind":"shape","id":"sh/ormp8z2l","slide":13,"bbox":[475,320,60,0]}
+{"kind":"shape","id":"sh/9sv6h436","slide":13,"bbox":[710,320,60,0]}
+{"kind":"shape","id":"sh/e1k725kj","slide":13,"bbox":[945,320,60,0]}
+{"kind":"shape","id":"sh/zmtobal4","slide":13,"bbox":[770,480,405,80]}
+{"kind":"textbox","id":"sh/0n2p4f2p","slide":13,"text":"Gemini API","textPreview":"Gemini API","textChars":10,"textLines":1,"bbox":[788,498,369,28]}
+{"kind":"textbox","id":"sh/1ov6dk3a","slide":13,"text":"由 AI Integration Service 呼叫，支援導購與商品問答。","textPreview":"由 AI Integration Service 呼叫，支援導購與商品問答。","textChars":38,"textLines":1,"bbox":[788,538,369,4]}
+{"kind":"shape","id":"sh/yxo7e9k3","slide":13,"bbox":[855,395,60,85]}
+{"kind":"notes","id":"nt/9r3doh","slide":13,"text":""}
+{"kind":"slide","id":"sl/rv0zq2","slide":14,"title":"資料庫以交易一致性與模組分工為核心","textShapes":15}
+{"kind":"textbox","id":"sh/9gvuhwb6","slide":14,"text":"資料庫以交易一致性與模組分工為核心","textPreview":"資料庫以交易一致性與模組分工為核心","textChars":17,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/md4vmhcf","slide":14,"text":"23 張資料表可分成會員、商品、交易、營運與互動五個資料區塊。","textPreview":"23 張資料表可分成會員、商品、交易、營運與互動五個資料區塊。","textChars":31,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/nedcvmt0","slide":14,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/w3mdsrux","slide":14,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/x4fulwbi","slide":14,"text":"14","textPreview":"14","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/a14vq1cr","slide":14,"bbox":[70,192,210,200]}
+{"kind":"shape","id":"sh/v2dcj6tc","slide":14,"bbox":[70,192,7,200]}
+{"kind":"textbox","id":"sh/k76dwbut","slide":14,"text":"會員","textPreview":"會員","textChars":2,"textLines":1,"bbox":[92,212,166,32]}
+{"kind":"textbox","id":"sh/58fupgbe","slide":14,"text":"Member\nAddress\nRole\nMemberRole","textPreview":"Member | Address | Role | MemberRole","textChars":30,"textLines":4,"bbox":[92,258,166,116]}
+{"kind":"shape","id":"sh/lgni90nm","slide":14,"bbox":[305,192,210,200]}
+{"kind":"shape","id":"sh/kfe10vm1","slide":14,"bbox":[305,192,7,200]}
+{"kind":"textbox","id":"sh/jel07q5g","slide":14,"text":"商品","textPreview":"商品","textChars":2,"textLines":1,"bbox":[327,212,166,32]}
+{"kind":"textbox","id":"sh/ydczyl4v","slide":14,"text":"Product\nCategory\nBrand\nProductSku\nProductImage","textPreview":"Product | Category | Brand | ProductSku | ProductImage","textChars":46,"textLines":5,"bbox":[327,258,166,116]}
+{"kind":"shape","id":"sh/t4nid0ni","slide":14,"bbox":[540,192,210,200]}
+{"kind":"shape","id":"sh/83e14vmd","slide":14,"bbox":[540,192,7,200]}
+{"kind":"textbox","id":"sh/7250bq5s","slide":14,"text":"交易","textPreview":"交易","textChars":2,"textLines":1,"bbox":[562,212,166,32]}
+{"kind":"textbox","id":"sh/6hwj2547","slide":14,"text":"Cart / CartItem\nOrder / OrderItem\nPayment / Shipment","textPreview":"Cart / CartItem | Order / OrderItem | Payment / Shipment","textChars":52,"textLines":3,"bbox":[562,258,166,116]}
+{"kind":"shape","id":"sh/983i1gne","slide":14,"bbox":[775,192,210,200]}
+{"kind":"shape","id":"sh/o7ahsbmt","slide":14,"bbox":[775,192,7,200]}
+{"kind":"textbox","id":"sh/0re18bup","slide":14,"text":"營運","textPreview":"營運","textChars":2,"textLines":1,"bbox":[797,212,166,32]}
+{"kind":"textbox","id":"sh/1snihgva","slide":14,"text":"Seller\nCoupon\nCouponMember","textPreview":"Seller | Coupon | CouponMember","textChars":26,"textLines":3,"bbox":[797,258,166,116]}
+{"kind":"shape","id":"sh/epwj61cj","slide":14,"bbox":[1010,192,210,200]}
+{"kind":"shape","id":"sh/fq50f6d4","slide":14,"bbox":[1010,192,7,200]}
+{"kind":"textbox","id":"sh/ovy1cbu1","slide":14,"text":"互動","textPreview":"互動","textChars":2,"textLines":1,"bbox":[1032,212,166,32]}
+{"kind":"textbox","id":"sh/pw7ilgv6","slide":14,"text":"Review\nNotification\nChatRoom\nMessage","textPreview":"Review | Notification | ChatRoom | Message","textChars":36,"textLines":4,"bbox":[1032,258,166,116]}
+{"kind":"textbox","id":"sh/2tgjalcv","slide":14,"text":"設計原則：訂單、付款與出貨資料保留歷史紀錄；商品下架採狀態欄位軟刪除，避免破壞交易資料。","textPreview":"設計原則：訂單、付款與出貨資料保留歷史紀錄；商品下架採狀態欄位軟刪除，避免破壞交易資料。","textChars":44,"textLines":1,"bbox":[82,468,1050,58]}
+{"kind":"notes","id":"nt/rv0zq2","slide":14,"text":""}
+{"kind":"slide","id":"sl/pxo576","slide":15,"title":"AI 導購把模糊需求轉成可點擊的商品推薦","textShapes":16}
+{"kind":"textbox","id":"sh/xgvu1ori","slide":15,"text":"AI 導購把模糊需求轉成可點擊的商品推薦","textPreview":"AI 導購把模糊需求轉成可點擊的商品推薦","textChars":20,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/adkb69s7","slide":15,"text":"AI 功能不單獨存在，而是串接商品搜尋、聊天室與訊息資料表。","textPreview":"AI 功能不單獨存在，而是串接商品搜尋、聊天室與訊息資料表。","textChars":30,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/vetcze9s","slide":15,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/8r2t4ja1","slide":15,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/9cbuxorm","slide":15,"text":"15","textPreview":"15","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/mpkb29sv","slide":15,"bbox":[74,230,230,220]}
+{"kind":"textbox","id":"sh/nqtcve9g","slide":15,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[92,250,42,42]}
+{"kind":"textbox","id":"sh/0n2t0za5","slide":15,"text":"買家輸入需求","textPreview":"買家輸入需求","textChars":6,"textLines":1,"bbox":[144,256,135,32]}
+{"kind":"textbox","id":"sh/lobut4ra","slide":15,"text":"例如：想買送爸爸的運動鞋，預算 3000。","textPreview":"例如：想買送爸爸的運動鞋，預算 3000。","textChars":21,"textLines":1,"bbox":[96,322,182,84]}
+{"kind":"shape","id":"sh/5gr2dwrq","slide":15,"bbox":[304,340,60,0]}
+{"kind":"shape","id":"sh/4fi1krq5","slide":15,"bbox":[364,230,230,220]}
+{"kind":"textbox","id":"sh/je9kbm9k","slide":15,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[382,250,42,42]}
+{"kind":"textbox","id":"sh/id0jihsz","slide":15,"text":"本地商品篩選","textPreview":"本地商品篩選","textChars":6,"textLines":1,"bbox":[434,256,135,32]}
+{"kind":"textbox","id":"sh/hcr29cre","slide":15,"text":"先呼叫 Product Search API 找出符合品牌、類別與價格的商品。","textPreview":"先呼叫 Product Search API 找出符合品牌、類別與價格的商品。","textChars":39,"textLines":1,"bbox":[386,322,182,84]}
+{"kind":"shape","id":"sh/wby1grat","slide":15,"bbox":[594,340,60,0]}
+{"kind":"shape","id":"sh/vapk7m98","slide":15,"bbox":[654,230,230,220]}
+{"kind":"textbox","id":"sh/u9gjehs3","slide":15,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[672,250,42,42]}
+{"kind":"textbox","id":"sh/987i5cri","slide":15,"text":"Gemini 生成回覆","textPreview":"Gemini 生成回覆","textChars":11,"textLines":1,"bbox":[724,256,135,32]}
+{"kind":"textbox","id":"sh/87y1c7ax","slide":15,"text":"把商品清單與買家問題包成 Context Prompt。","textPreview":"把商品清單與買家問題包成 Context Prompt。","textChars":28,"textLines":1,"bbox":[676,322,182,84]}
+{"kind":"shape","id":"sh/k3mt8bmp","slide":15,"bbox":[884,340,60,0]}
+{"kind":"shape","id":"sh/l4vahg3a","slide":15,"bbox":[944,230,230,220]}
+{"kind":"textbox","id":"sh/y1kb614z","slide":15,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[962,250,42,42]}
+{"kind":"textbox","id":"sh/z2dsf6lk","slide":15,"text":"寫入聊天室","textPreview":"寫入聊天室","textChars":5,"textLines":1,"bbox":[1014,256,135,32]}
+{"kind":"textbox","id":"sh/cz2t4rmt","slide":15,"text":"回覆存入 Message，前端顯示推薦文字與商品連結。","textPreview":"回覆存入 Message，前端顯示推薦文字與商品連結。","textChars":27,"textLines":1,"bbox":[966,322,182,84]}
+{"kind":"notes","id":"nt/pxo576","slide":15,"text":""}
+{"kind":"slide","id":"sl/e72o6n","slide":16,"title":"技術選型都對應明確系統需求","textShapes":16}
+{"kind":"textbox","id":"sh/rap4f2lk","slide":16,"text":"技術選型都對應明確系統需求","textPreview":"技術選型都對應明確系統需求","textChars":13,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/sby5o725","slide":16,"text":"避免為了使用技術而使用技術，每個技術都服務於功能、整合或展示。","textPreview":"避免為了使用技術而使用技術，每個技術都服務於功能、整合或展示。","textChars":31,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/dc7mhc3q","slide":16,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/i5w3ixk3","slide":16,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/3654bilo","slide":16,"text":"16","textPreview":"16","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"textbox","id":"sh/47elkn29","slide":16,"text":"Spring Boot 3 / Java 17","textPreview":"Spring Boot 3 / Java 17","textChars":23,"textLines":1,"bbox":[86,188,320,32]}
+{"kind":"textbox","id":"sh/587mds3e","slide":16,"text":"會員、商品、訂單、商家中心核心 API","textPreview":"會員、商品、訂單、商家中心核心 API","textChars":19,"textLines":1,"bbox":[440,188,700,32]}
+{"kind":"shape","id":"sh/210nuhk7","slide":16,"bbox":[82,232,1070,0]}
+{"kind":"textbox","id":"sh/n294nmls","slide":16,"text":"Spring Security + JWT","textPreview":"Spring Security + JWT","textChars":21,"textLines":1,"bbox":[86,254,320,32]}
+{"kind":"textbox","id":"sh/7edgfit8","slide":16,"text":"登入狀態、角色權限與前後端分離認證","textPreview":"登入狀態、角色權限與前後端分離認證","textChars":17,"textLines":1,"bbox":[440,254,700,32]}
+{"kind":"shape","id":"sh/md4z6dcn","slide":16,"bbox":[82,298,1070,0]}
+{"kind":"textbox","id":"sh/9gvyhsbe","slide":16,"text":"Hibernate / JPA","textPreview":"Hibernate / JPA","textChars":15,"textLines":1,"bbox":[86,320,320,32]}
+{"kind":"textbox","id":"sh/8fmh8nat","slide":16,"text":"23 張資料表 CRUD 與交易控制","textPreview":"23 張資料表 CRUD 與交易控制","textChars":18,"textLines":1,"bbox":[440,320,700,32]}
+{"kind":"shape","id":"sh/v2xgjitk","slide":16,"bbox":[82,364,1070,0]}
+{"kind":"textbox","id":"sh/uhozaxsz","slide":16,"text":"Vue.js 3 + Axios","textPreview":"Vue.js 3 + Axios","textChars":16,"textLines":1,"bbox":[86,386,320,32]}
+{"kind":"textbox","id":"sh/h4fylsba","slide":16,"text":"前台購物 SPA 與商家 Dashboard","textPreview":"前台購物 SPA 與商家 Dashboard","textChars":22,"textLines":1,"bbox":[440,386,700,32]}
+{"kind":"shape","id":"sh/w36hcnap","slide":16,"bbox":[82,430,1070,0]}
+{"kind":"textbox","id":"sh/j6xgn2tg","slide":16,"text":"SQL Server","textPreview":"SQL Server","textChars":10,"textLines":1,"bbox":[86,452,320,32]}
+{"kind":"textbox","id":"sh/i5ozexsv","slide":16,"text":"訂單、付款、庫存等關聯交易資料","textPreview":"訂單、付款、庫存等關聯交易資料","textChars":15,"textLines":1,"bbox":[440,452,700,32]}
+{"kind":"shape","id":"sh/e1sj61c3","slide":16,"bbox":[82,496,1070,0]}
+{"kind":"textbox","id":"sh/f21kf6do","slide":16,"text":"Docker / Jenkins","textPreview":"Docker / Jenkins","textChars":16,"textLines":1,"bbox":[86,518,320,32]}
+{"kind":"textbox","id":"sh/03a18bu9","slide":16,"text":"一致開發環境與自動化部署概念","textPreview":"一致開發環境與自動化部署概念","textChars":14,"textLines":1,"bbox":[440,518,700,32]}
+{"kind":"shape","id":"sh/14j2hgvu","slide":16,"bbox":[82,562,1070,0]}
+{"kind":"notes","id":"nt/e72o6n","slide":16,"text":""}
+{"kind":"slide","id":"sl/9kap75","slide":17,"title":"四週開發節奏以整合展示為終點","textShapes":12}
+{"kind":"textbox","id":"sh/psjqd0ze","slide":17,"text":"四週開發節奏以整合展示為終點","textPreview":"四週開發節奏以整合展示為終點","textChars":14,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/258rilg3","slide":17,"text":"從資料表與 API 骨架開始，第三週完成跨模組串接，第四週集中測試與部署。","textPreview":"從資料表與 API 骨架開始，第三週完成跨模組串接，第四週集中測試與部署。","textChars":37,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/n618bqho","slide":17,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/wva98vy5","slide":17,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/xwjqh0zq","slide":17,"text":"17","textPreview":"17","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/atsr6lgz","slide":17,"bbox":[84,230,220,230]}
+{"kind":"textbox","id":"sh/bu18fqhk","slide":17,"text":"第一週","textPreview":"第一週","textChars":3,"textLines":1,"bbox":[108,254,160,38]}
+{"kind":"textbox","id":"sh/szqpcby1","slide":17,"text":"架構設計\n資料表設計\n環境建置","textPreview":"架構設計 | 資料表設計 | 環境建置","textChars":15,"textLines":3,"bbox":[108,324,160,96]}
+{"kind":"shape","id":"sh/d0zq5gz6","slide":17,"bbox":[304,344,66,0]}
+{"kind":"shape","id":"sh/18bix4r2","slide":17,"bbox":[370,230,220,230]}
+{"kind":"textbox","id":"sh/g72hozax","slide":17,"text":"第二週","textPreview":"第二週","textChars":3,"textLines":1,"bbox":[394,254,160,38]}
+{"kind":"textbox","id":"sh/f6t0vu9c","slide":17,"text":"核心 API\n主要前端頁面\n基本 CRUD","textPreview":"核心 API | 主要前端頁面 | 基本 CRUD","textChars":21,"textLines":3,"bbox":[394,324,160,96]}
+{"kind":"shape","id":"sh/e5kzmpsr","slide":17,"bbox":[590,344,66,0]}
+{"kind":"shape","id":"sh/pwvi1ore","slide":17,"bbox":[656,230,220,230]}
+{"kind":"textbox","id":"sh/ovmhsjqt","slide":17,"text":"第三週","textPreview":"第三週","textChars":3,"textLines":1,"bbox":[680,254,160,38]}
+{"kind":"textbox","id":"sh/3ud0ze98","slide":17,"text":"業務整合\nAI 聊天串接\n跨模組測試","textPreview":"業務整合 | AI 聊天串接 | 跨模組測試","textChars":18,"textLines":3,"bbox":[680,324,160,96]}
+{"kind":"shape","id":"sh/294zq98n","slide":17,"bbox":[876,344,66,0]}
+{"kind":"shape","id":"sh/d0fi5ora","slide":17,"bbox":[942,230,220,230]}
+{"kind":"textbox","id":"sh/czmhwjqp","slide":17,"text":"第四週","textPreview":"第四週","textChars":3,"textLines":1,"bbox":[966,254,160,38]}
+{"kind":"textbox","id":"sh/w3u1sny1","slide":17,"text":"整合測試\nBug 修正\nDocker 部署與 Demo","textPreview":"整合測試 | Bug 修正 | Docker 部署與 Demo","textChars":27,"textLines":3,"bbox":[966,324,160,96]}
+{"kind":"notes","id":"nt/9kap75","slide":17,"text":""}
+{"kind":"slide","id":"sl/z5zy40","slide":18,"title":"分工表讓每位成員的報告範圍清楚不重複","textShapes":22}
+{"kind":"textbox","id":"sh/qhwbe90j","slide":18,"text":"分工表讓每位成員的報告範圍清楚不重複","textPreview":"分工表讓每位成員的報告範圍清楚不重複","textChars":18,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/dk7upoza","slide":18,"text":"正式簡報可在各成員負責頁面註明姓名，並由組長整合成一份 PPT。","textPreview":"正式簡報可在各成員負責頁面註明姓名，並由組長整合成一份 PPT。","textChars":32,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/cjetgjip","slide":18,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/3u5cjeh8","slide":18,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/2twba90n","slide":18,"text":"18","textPreview":"18","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/pgnul4ze","slide":18,"bbox":[70,188,500,82]}
+{"kind":"textbox","id":"sh/4fetcjit","slide":18,"text":"A","textPreview":"A","textChars":1,"textLines":1,"bbox":[94,208,38,38]}
+{"kind":"textbox","id":"sh/fqlcfuhw","slide":18,"text":"會員與權限","textPreview":"會員與權限","textChars":5,"textLines":1,"bbox":[156,204,160,28]}
+{"kind":"textbox","id":"sh/upcb6p0r","slide":18,"text":"JWT、會員資料、地址","textPreview":"JWT、會員資料、地址","textChars":11,"textLines":1,"bbox":[156,236,350,24]}
+{"kind":"shape","id":"sh/4b6lk3yt","slide":18,"bbox":[640,188,500,82]}
+{"kind":"textbox","id":"sh/5cf2d8ze","slide":18,"text":"B","textPreview":"B","textChars":1,"textLines":1,"bbox":[664,208,38,38]}
+{"kind":"textbox","id":"sh/i9o3itgn","slide":18,"text":"商品與搜尋","textPreview":"商品與搜尋","textChars":5,"textLines":1,"bbox":[726,204,160,28]}
+{"kind":"textbox","id":"sh/3axkbyh8","slide":18,"text":"商品 CRUD、SKU、圖片","textPreview":"商品 CRUD、SKU、圖片","textChars":14,"textLines":1,"bbox":[726,236,350,24]}
+{"kind":"shape","id":"sh/w76lgjyx","slide":18,"bbox":[70,306,500,82]}
+{"kind":"textbox","id":"sh/h8f29oz2","slide":18,"text":"C","textPreview":"C","textChars":1,"textLines":1,"bbox":[94,326,38,38]}
+{"kind":"textbox","id":"sh/u543e9gr","slide":18,"text":"購物流程","textPreview":"購物流程","textChars":4,"textLines":1,"bbox":[156,322,160,28]}
+{"kind":"textbox","id":"sh/v6xk7ehc","slide":18,"text":"購物車、收藏、結帳","textPreview":"購物車、收藏、結帳","textChars":9,"textLines":1,"bbox":[156,354,350,24]}
+{"kind":"shape","id":"sh/03qlsny1","slide":18,"bbox":[640,306,500,82]}
+{"kind":"textbox","id":"sh/14zmlszm","slide":18,"text":"D","textPreview":"D","textChars":1,"textLines":1,"bbox":[664,326,38,38]}
+{"kind":"textbox","id":"sh/90f258rq","slide":18,"text":"訂單與付款","textPreview":"訂單與付款","textChars":5,"textLines":1,"bbox":[726,322,160,28]}
+{"kind":"textbox","id":"sh/ozmlcnq5","slide":18,"text":"訂單、付款、出貨","textPreview":"訂單、付款、出貨","textChars":8,"textLines":1,"bbox":[726,354,350,24]}
+{"kind":"shape","id":"sh/nydk3i9k","slide":18,"bbox":[70,424,500,82]}
+{"kind":"textbox","id":"sh/mx43ad8z","slide":18,"text":"E","textPreview":"E","textChars":1,"textLines":1,"bbox":[94,444,38,38]}
+{"kind":"textbox","id":"sh/1wv218re","slide":18,"text":"商家中心","textPreview":"商家中心","textChars":4,"textLines":1,"bbox":[156,440,160,28]}
+{"kind":"textbox","id":"sh/0vml83q9","slide":18,"text":"Dashboard、優惠券、出貨","textPreview":"Dashboard、優惠券、出貨","textChars":16,"textLines":1,"bbox":[156,472,350,24]}
+{"kind":"shape","id":"sh/zudkzy9o","slide":18,"bbox":[640,424,500,82]}
+{"kind":"textbox","id":"sh/et436t83","slide":18,"text":"F","textPreview":"F","textChars":1,"textLines":1,"bbox":[664,444,38,38]}
+{"kind":"textbox","id":"sh/dsb2xori","slide":18,"text":"評價通知 AI","textPreview":"評價通知 AI","textChars":7,"textLines":1,"bbox":[726,440,160,28]}
+{"kind":"textbox","id":"sh/cr214jqx","slide":18,"text":"評價、通知、聊天室、Gemini","textPreview":"評價、通知、聊天室、Gemini","textChars":16,"textLines":1,"bbox":[726,472,350,24]}
+{"kind":"notes","id":"nt/z5zy40","slide":18,"text":""}
+{"kind":"slide","id":"sl/6tfggc","slide":19,"title":"主要風險集中在資料一致性、庫存併發與 AI 穩定性","textShapes":10}
+{"kind":"textbox","id":"sh/nax8fidw","slide":19,"text":"主要風險集中在資料一致性、庫存併發與 AI 穩定性","textPreview":"主要風險集中在資料一致性、庫存併發與 AI 穩定性","textChars":25,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/8b698nuh","slide":19,"text":"每項風險都需對應可執行的替代方案，呼應評量中的可行性要求。","textPreview":"每項風險都需對應可執行的替代方案，呼應評量中的可行性要求。","textChars":29,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/9wzqhsv2","slide":19,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/y5or2tcf","slide":19,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/z6x8byd0","slide":19,"text":"19","textPreview":"19","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/076943ul","slide":19,"bbox":[70,210,340,250]}
+{"kind":"shape","id":"sh/l8fqd8v6","slide":19,"bbox":[70,210,7,250]}
+{"kind":"textbox","id":"sh/i18rexcj","slide":19,"text":"資料表關聯複雜","textPreview":"資料表關聯複雜","textChars":7,"textLines":1,"bbox":[92,230,296,32]}
+{"kind":"textbox","id":"sh/j2hsn2d4","slide":19,"text":"重要交易歷史不使用 CASCADE DELETE；商品以 Status 軟刪除，JPA 關聯明確設定。","textPreview":"重要交易歷史不使用 CASCADE DELETE；商品以 Status 軟刪除，JPA 關聯明確設定。","textChars":51,"textLines":1,"bbox":[92,276,296,166]}
+{"kind":"shape","id":"sh/769wv2xw","slide":19,"bbox":[470,210,340,250]}
+{"kind":"shape","id":"sh/m50v2xwb","slide":19,"bbox":[470,210,7,250]}
+{"kind":"textbox","id":"sh/98rexsf2","slide":19,"text":"結帳超賣問題","textPreview":"結帳超賣問題","textChars":6,"textLines":1,"bbox":[492,230,296,32]}
+{"kind":"textbox","id":"sh/87id47eh","slide":19,"text":"ProductSku 加入 Version 欄位搭配 JPA 樂觀鎖；SQL Server 設 Stock >= 0 約束。","textPreview":"ProductSku 加入 Version 欄位搭配 JPA 樂觀鎖；SQL Server 設 Stock >= 0 約束。","textChars":62,"textLines":1,"bbox":[492,276,296,166]}
+{"kind":"shape","id":"sh/vatwz2xs","slide":19,"bbox":[870,210,340,250]}
+{"kind":"shape","id":"sh/u9kv6xwn","slide":19,"bbox":[870,210,7,250]}
+{"kind":"textbox","id":"sh/hcbe1cfy","slide":19,"text":"AI API 限制","textPreview":"AI API 限制","textChars":9,"textLines":1,"bbox":[892,230,296,32]}
+{"kind":"textbox","id":"sh/wb2d87ed","slide":19,"text":"前端顯示 Loading，後端加入逾時與 Fallback；AI 失敗時改用本地關鍵字問答。","textPreview":"前端顯示 Loading，後端加入逾時與 Fallback；AI 失敗時改用本地關鍵字問答。","textChars":46,"textLines":1,"bbox":[892,276,296,166]}
+{"kind":"notes","id":"nt/6tfggc","slide":19,"text":""}
+{"kind":"slide","id":"sl/lmhsdp","slide":20,"title":"Demo 優先展示能串起來的核心流程","textShapes":16}
+{"kind":"textbox","id":"sh/kvux4r2x","slide":20,"text":"Demo 優先展示能串起來的核心流程","textPreview":"Demo 優先展示能串起來的核心流程","textChars":18,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/julwbm1c","slide":20,"text":"不追求功能數量，而是讓評審看見完整且可操作的 Java Web 系統。","textPreview":"不追求功能數量，而是讓評審看見完整且可操作的 Java Web 系統。","textChars":35,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/itcf2hkr","slide":20,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/xs3e9cj6","slide":20,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/wrax0r21","slide":20,"text":"20","textPreview":"20","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/vq1w7m1g","slide":20,"bbox":[90,250,104,104]}
+{"kind":"textbox","id":"sh/apsfyhkv","slide":20,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[124,273,34,28]}
+{"kind":"textbox","id":"sh/94je5cja","slide":20,"text":"會員登入","textPreview":"會員登入","textChars":4,"textLines":1,"bbox":[80,386,126,42]}
+{"kind":"shape","id":"sh/83adw72p","slide":20,"bbox":[194,302,76,0]}
+{"kind":"shape","id":"sh/uhovqd03","slide":20,"bbox":[270,250,104,104]}
+{"kind":"textbox","id":"sh/vixwzi1o","slide":20,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[304,273,34,28]}
+{"kind":"textbox","id":"sh/w36dsni9","slide":20,"text":"商品搜尋","textPreview":"商品搜尋","textChars":4,"textLines":1,"bbox":[260,386,126,42]}
+{"kind":"shape","id":"sh/h4fe1sje","slide":20,"bbox":[374,302,76,0]}
+{"kind":"shape","id":"sh/md4vmt0r","slide":20,"bbox":[450,250,104,104]}
+{"kind":"textbox","id":"sh/7edwvy1c","slide":20,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[484,273,34,28]}
+{"kind":"textbox","id":"sh/8fmdo3ix","slide":20,"text":"加入購物車","textPreview":"加入購物車","textChars":5,"textLines":1,"bbox":[440,386,126,42]}
+{"kind":"shape","id":"sh/9gfex8ji","slide":20,"bbox":[554,302,76,0]}
+{"kind":"shape","id":"sh/y94vit0v","slide":20,"bbox":[630,250,104,104]}
+{"kind":"textbox","id":"sh/zadwry1g","slide":20,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[664,273,34,28]}
+{"kind":"textbox","id":"sh/3e9szuh8","slide":20,"text":"建立訂單","textPreview":"建立訂單","textChars":4,"textLines":1,"bbox":[620,386,126,42]}
+{"kind":"shape","id":"sh/2d0bqpgn","slide":20,"bbox":[734,302,76,0]}
+{"kind":"shape","id":"sh/pgra14ze","slide":20,"bbox":[810,250,104,104]}
+{"kind":"textbox","id":"sh/ofitszyt","slide":20,"text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[844,273,34,28]}
+{"kind":"textbox","id":"sh/bitc3uh4","slide":20,"text":"商家出貨","textPreview":"商家出貨","textChars":4,"textLines":1,"bbox":[800,386,126,42]}
+{"kind":"shape","id":"sh/qhkbupgj","slide":20,"bbox":[914,302,76,0]}
+{"kind":"shape","id":"sh/dkbu54za","slide":20,"bbox":[990,250,104,104]}
+{"kind":"textbox","id":"sh/cj2twzyp","slide":20,"text":"6","textPreview":"6","textChars":1,"textLines":1,"bbox":[1024,273,34,28]}
+{"kind":"textbox","id":"sh/rmpsrah0","slide":20,"text":"AI 導購問答","textPreview":"AI 導購問答","textChars":7,"textLines":1,"bbox":[980,386,126,42]}
+{"kind":"notes","id":"nt/lmhsdp","slide":20,"text":""}
+{"kind":"slide","id":"sl/10ozg1","slide":21,"title":"期末提案重點：規劃清楚、範圍合理、整合可展示","textShapes":8}
+{"kind":"textbox","id":"sh/axwrq1gb","slide":21,"text":"期末提案重點：規劃清楚、範圍合理、整合可展示","textPreview":"期末提案重點：規劃清楚、範圍合理、整合可展示","textChars":22,"textLines":1,"bbox":[54,38,890,54]}
+{"kind":"textbox","id":"sh/x07algzm","slide":21,"text":"這份簡報將專題規範中的完整性、可行性、清晰度、專業度與團隊合作都納入。","textPreview":"這份簡報將專題規範中的完整性、可行性、清晰度、專業度與團隊合作都納入。","textChars":35,"textLines":1,"bbox":[56,102,890,46]}
+{"kind":"shape","id":"sh/czy9sby1","slide":21,"bbox":[54,150,1120,0]}
+{"kind":"textbox","id":"sh/nu5sfmhk","slide":21,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/2twrmhgz","slide":21,"text":"21","textPreview":"21","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"shape","id":"sh/pwnahwzq","slide":21,"bbox":[80,226,10,10]}
+{"kind":"textbox","id":"sh/ove9ory5","slide":21,"text":"完整性：涵蓋動機、功能、架構、資料庫、技術、AI、分工與時程。","textPreview":"完整性：涵蓋動機、功能、架構、資料庫、技術、AI、分工與時程。","textChars":31,"textLines":1,"bbox":[104,218,1016,68]}
+{"kind":"shape","id":"sh/7q9srqxo","slide":21,"bbox":[80,298,10,10]}
+{"kind":"textbox","id":"sh/mp0bylgj","slide":21,"text":"可行性：核心流程優先，AI 作為加值，不讓專題範圍過度膨脹。","textPreview":"可行性：核心流程優先，AI 作為加值，不讓專題範圍過度膨脹。","textChars":30,"textLines":1,"bbox":[104,290,1016,68]}
+{"kind":"shape","id":"sh/wzu5sf2d","slide":21,"bbox":[80,370,10,10]}
+{"kind":"textbox","id":"sh/h0361kjy","slide":21,"text":"清晰度：用模組圖、流程圖、架構圖與時程圖取代大量文字。","textPreview":"清晰度：用模組圖、流程圖、架構圖與時程圖取代大量文字。","textChars":27,"textLines":1,"bbox":[104,362,1016,68]}
+{"kind":"shape","id":"sh/uxsnq5k7","slide":21,"bbox":[80,442,10,10]}
+{"kind":"textbox","id":"sh/vy1oza1s","slide":21,"text":"團隊合作：六位成員各自負責模組，也透過 API 串接形成完整系統。","textPreview":"團隊合作：六位成員各自負責模組，也透過 API 串接形成完整系統。","textChars":33,"textLines":1,"bbox":[104,434,1016,68]}
+{"kind":"notes","id":"nt/10ozg1","slide":21,"text":""}
+{"kind":"slide","id":"sl/ke8w1r","slide":22,"title":"結論","textShapes":5}
+{"kind":"textbox","id":"sh/s3qhk7qx","slide":22,"text":"結論","textPreview":"結論","textChars":2,"textLines":1,"bbox":[54,54,200,48]}
+{"kind":"textbox","id":"sh/72xgb2pc","slide":22,"text":"智慧電商管理平台能完整呈現 Java Web 全端開發、資料庫設計、API 串接與 AI 創新應用。","textPreview":"智慧電商管理平台能完整呈現 Java Web 全端開發、資料庫設計、API 串接與 AI 創新應用。","textChars":50,"textLines":1,"bbox":[54,208,940,150]}
+{"kind":"textbox","id":"sh/61ozix8r","slide":22,"text":"下一步：依成員姓名補上個人負責頁，並將系統架構圖、ERD 與時程表轉為正式視覺化圖表。","textPreview":"下一步：依成員姓名補上個人負責頁，並將系統架構圖、ERD 與時程表轉為正式視覺化圖表。","textChars":43,"textLines":1,"bbox":[58,506,860,60]}
+{"kind":"textbox","id":"sh/h8zyhc7e","slide":22,"text":"智慧電商管理平台提案","textPreview":"智慧電商管理平台提案","textChars":10,"textLines":1,"bbox":[54,664,340,24]}
+{"kind":"textbox","id":"sh/g7qho7qt","slide":22,"text":"22","textPreview":"22","textChars":2,"textLines":1,"bbox":[1184,664,42,24]}
+{"kind":"notes","id":"nt/ke8w1r","slide":22,"text":""}
