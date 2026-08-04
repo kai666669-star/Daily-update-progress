@@ -1,8 +1,6 @@
 # Secrets and local environment
 .env
 .env.*
-!.env.example
-*.secret
 *.key
 *.pem
 
@@ -20,28 +18,15 @@ __pycache__/
 .pytest_cache/
 .cache/
 
-# Office and temporary files
-*.inspect.ndjson
-~$*
-*.tmp
-*.log
-tmp/
-temp/
-
-# Presentation scratch output
-work/presentations/**/tmp/preview/
-work/presentations/**/tmp/*preview/
-work/presentations/**/tmp/layout/
-work/presentations/**/tmp/*layout/
-work/presentations/**/tmp/qa-deck.pptx
-
 # OS/editor noise
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-*.swp
-*.suo
 
-# Alternate Git metadata used when a Codex workspace blocks .git writes
+# Codex scratch space
+work/
+
+# Alternate Git metadata used when this Codex workspace blocks .git writes
 .codex-git/
+.git/

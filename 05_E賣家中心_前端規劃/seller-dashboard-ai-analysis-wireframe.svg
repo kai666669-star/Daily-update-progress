@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720" role="img" aria-labelledby="title desc">
+  <title id="title">DINO-GO seller dashboard wireframe with AI sales analysis</title>
+  <desc id="desc">A dashboard wireframe showing stat cards, revenue trend, top products, AI sales analysis, and store performance.</desc>
+  <rect width="1100" height="720" fill="#f7f4ec"/>
+  <rect x="0" y="0" width="1100" height="46" fill="#0f5c2e"/>
+  <text x="72" y="29" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="15" font-weight="700" fill="#ffffff">DINO-GO 都能購</text>
+  <text x="880" y="29" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="12" fill="#ffffff">客服服務　賣家中心　繁體中文</text>
+  <rect x="0" y="46" width="1100" height="58" fill="#ffffff" stroke="#d8d2c4"/>
+  <circle cx="84" cy="75" r="18" fill="#e3f3e5" stroke="#0f5c2e"/>
+  <text x="78" y="81" font-family="Arial" font-size="17" font-weight="700" fill="#0f5c2e">D</text>
+  <text x="113" y="81" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="22" font-weight="700" fill="#0f5c2e">DINO-GO 都能購</text>
+  <rect x="320" y="61" width="380" height="30" rx="6" fill="#ffffff" stroke="#cfc8b8"/>
+  <text x="338" y="81" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="12" fill="#8a8579">搜尋商品、品牌、型號...</text>
+  <text x="755" y="81" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="12" fill="#4d4a43">收藏　購物車　會員中心</text>
+  <rect x="0" y="104" width="180" height="546" fill="#ffffff" stroke="#d8d2c4"/>
+  <text x="36" y="145" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="13" font-weight="700" fill="#171a17">森林選物</text>
+  <text x="36" y="166" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="12" fill="#4f5b4f">商家狀態：營業中</text>
+  <rect x="36" y="204" width="118" height="30" rx="5" fill="#dff0df"/>
+  <text x="67" y="224" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="12" font-weight="700" fill="#0f5c2e">總覽</text>
+  <text x="62" y="262" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="12" fill="#1d241d">商家資料</text>
+  <text x="62" y="303" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="12" fill="#1d241d">商品管理</text>
+  <text x="62" y="344" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="12" fill="#1d241d">訂單管理</text>
+  <text x="62" y="385" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="12" fill="#1d241d">優惠券管理</text>
+  <text x="62" y="426" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="12" fill="#1d241d">銷售分析</text>
+  <text x="62" y="467" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="12" fill="#1d241d">客服 / 評價</text>
+  <text x="205" y="143" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="25" font-weight="700" fill="#0f5c2e">Dashboard</text>
+  <text x="205" y="170" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="20" font-weight="700" fill="#111111">歡迎回來，森林選物！</text>
+  <g font-family="Microsoft JhengHei, Noto Sans TC, Arial">
+    <rect x="205" y="198" width="140" height="72" rx="8" fill="#ffffff" stroke="#ccc6b7"/>
+    <text x="225" y="225" font-size="12" fill="#666">今日營收</text>
+    <text x="225" y="254" font-size="22" font-weight="700" fill="#0f5c2e">NT$28,560</text>
+    <rect x="365" y="198" width="140" height="72" rx="8" fill="#ffffff" stroke="#ccc6b7"/>
+    <text x="385" y="225" font-size="12" fill="#666">訂單數</text>
+    <text x="385" y="254" font-size="22" font-weight="700" fill="#0f5c2e">86</text>
+    <rect x="525" y="198" width="140" height="72" rx="8" fill="#ffffff" stroke="#ccc6b7"/>
+    <text x="545" y="225" font-size="12" fill="#666">商品數</text>
+    <text x="545" y="254" font-size="22" font-weight="700" fill="#0f5c2e">126</text>
+    <rect x="685" y="198" width="140" height="72" rx="8" fill="#ffffff" stroke="#ccc6b7"/>
+    <text x="705" y="225" font-size="12" fill="#666">待出貨</text>
+    <text x="705" y="254" font-size="22" font-weight="700" fill="#0f5c2e">15</text>
+    <rect x="845" y="198" width="140" height="72" rx="8" fill="#ffffff" stroke="#ccc6b7"/>
+    <text x="865" y="225" font-size="12" fill="#666">優惠券使用數</text>
+    <text x="865" y="254" font-size="22" font-weight="700" fill="#0f5c2e">32</text>
+  </g>
+  <rect x="205" y="300" width="520" height="210" rx="8" fill="#ffffff" stroke="#ccc6b7"/>
+  <text x="230" y="336" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="18" font-weight="700" fill="#111">營收趨勢</text>
+  <line x1="245" y1="386" x2="675" y2="386" stroke="#d6d0c2"/>
+  <line x1="245" y1="420" x2="675" y2="420" stroke="#d6d0c2"/>
+  <line x1="245" y1="454" x2="675" y2="454" stroke="#d6d0c2"/>
+  <polyline points="250,463 330,438 410,448 490,405 570,390 665,365" fill="none" stroke="#0f5c2e" stroke-width="3"/>
+  <polyline points="250,474 330,455 410,462 490,432 570,418 665,402" fill="none" stroke="#b6a36a" stroke-width="3"/>
+  <text x="375" y="483" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="13" fill="#777">本週營收 vs 上週營收</text>
+  <rect x="755" y="300" width="280" height="210" rx="8" fill="#ffffff" stroke="#ccc6b7"/>
+  <text x="780" y="336" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="18" font-weight="700" fill="#111">熱銷商品 TOP 5</text>
+  <text x="785" y="372" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="13" fill="#222">1　真皮斜背包　已售出 36</text>
+  <text x="785" y="395" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="13" fill="#222">2　輕量後背包　已售出 28</text>
+  <text x="785" y="418" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="13" fill="#222">3　多功能托特包　已售出 24</text>
+  <text x="785" y="441" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="13" fill="#222">4　簡約長夾　已售出 19</text>
+  <text x="785" y="464" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="13" fill="#222">5　真皮零錢包　已售出 17</text>
+  <rect x="205" y="540" width="520" height="130" rx="8" fill="#ffffff" stroke="#ccc6b7"/>
+  <text x="230" y="575" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="18" font-weight="700" fill="#111">AI 銷售分析</text>
+  <rect x="585" y="554" width="100" height="28" rx="14" fill="#e3f3e5"/>
+  <text x="607" y="573" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="12" font-weight="700" fill="#0f5c2e">重新分析</text>
+  <text x="230" y="606" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="13" fill="#222">本週營收較上週成長 12%，主要來自真皮斜背包與輕量後背包。</text>
+  <text x="230" y="630" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="13" fill="#222">建議提高熱銷商品庫存，並針對低銷量商品搭配優惠券。</text>
+  <text x="230" y="654" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="12" fill="#777">最後分析時間：2026-08-04 14:30</text>
+  <rect x="755" y="540" width="280" height="130" rx="8" fill="#ffffff" stroke="#ccc6b7"/>
+  <text x="780" y="575" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="18" font-weight="700" fill="#111">商店表現總覽</text>
+  <text x="785" y="606" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="13" fill="#222">回購率　　　　　18.6%</text>
+  <text x="785" y="629" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="13" fill="#222">平均出貨天數　　1.8 天</text>
+  <text x="785" y="652" font-family="Microsoft JhengHei, Noto Sans TC, Arial" font-size="13" fill="#222">商品評價　　　　4.8 / 5</text>
+</svg>

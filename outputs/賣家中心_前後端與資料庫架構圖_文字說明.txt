@@ -1,9 +1,0 @@
-左邊是前端畫面，包含五個主要功能：商家資料維護、商品管理、訂單出貨、優惠券管理，以及銷售分析。賣家在這些畫面操作後，會透過 RESTful API 將請求送到後端。
-
-中間是後端架構，分成 API Controller、Service 和 Repository 三層。API Controller 負責接收前端請求，例如 SellerAPI、ProductAPI、SellerOrderAPI、CouponAPI 和 DashboardAPI。Service 負責處理商業邏輯，例如驗證賣家身份、更新商品資料、確認付款狀態、建立優惠券規則，以及統計銷售資料。Repository 則負責和資料庫溝通。
-
-右邊是資料庫資料表。商家資料會對應到 Seller，商品管理會對應到 Product、ProductSku 和 ProductImage，訂單出貨會使用 Order、OrderItem、Payment 和 Shipment，優惠券管理則會使用 Coupon 和 CouponMember，銷售分析會從 Order、OrderItem 和 ProductSku 取資料進行統計。
-
-圖中橘色底色的區塊是我特別強調的優惠券功能。賣家在 CouponManagePage 建立或修改優惠券後，前端會呼叫 CouponAPI，後端由 CouponService 處理優惠券規則，例如折扣金額、使用期限、低消門檻和使用狀態，最後透過 CouponRepository 寫入 Coupon 和 CouponMember 資料表。
-
-整體來說，這個架構把賣家中心拆成清楚的前端畫面、後端邏輯和資料庫資料表，每個功能都有對應的 API 和資料表，方便後續開發、測試，也能和整個電商平台的商品、訂單與結帳流程整合。

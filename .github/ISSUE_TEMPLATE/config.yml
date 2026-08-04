@@ -1,6 +1,0 @@
-blank_issues_enabled: false
-contact_links:
-  - name: Git 操作手冊
-    url: https://github.com/kai666669-star/Proj-JK/blob/main/docs/GIT_WORKFLOW.md
-    about: 建立 Issue 前先確認分支、Commit 與 PR 流程。
-

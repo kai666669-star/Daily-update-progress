@@ -1,0 +1,58 @@
+﻿1. 將所有識別碼統一為 int
+原因：
+- 避免使用過大的容量型別，符合本專題需求
+- 資料量較小時 `int` 已足夠，避免不必要的資源浪費
+- 讓資料表欄位型別簡潔一致，便於後續維護與閱讀
+
+2. 統一命名格式
+原因：
+- 表名使用單數、小寫 snake_case
+- 欄位使用小寫 snake_case
+- 主鍵、外鍵、唯一、索引名稱皆統一以 pk_、fk_、uq_、ix_ 開頭
+- 讓後端 JPA、資料庫、API 的命名可直接對應
+
+3. 精簡掉重複快照欄位
+修改：
+- Orders 不再重複保存 receiver_name、receiver_phone、shipping_address
+- OrderItem 不再重複保存 product_name、sku_name、sku_code
+原因：
+- 這些欄位屬於從 Product、ProductSku、Address 轉出的衍生資料
+- 若保留於訂單或訂單明細中，會造成 3NF 的傳遞依賴
+- 只保留關聯鍵與必要的訂單金額資訊即可
+
+4. 將 product_sku 的規格欄位精簡為明確欄位
+修改：
+- spec1_name/spec1_value/spec2_name/spec2_value
+→ color_name、color_value、size_name、size_value
+原因：
+- 原設計是動態擴充型欄位，後續規格增加時會造成資料表擴張
+- 改成明確欄位後更符合正規化與可維護性
+
+5. 合併重複訊息表
+修改：
+- sysmesg_customer_mesg、sysmesg_supplyer_mesg
+→ notification_template + notification
+原因：
+- 原本兩張表欄位幾乎相同
+- 這種重複型別表容易出現資料一致性問題
+- 透過一張樣板表與一張通知實體表，可更符合 3NF
+
+6. 增加必要的 UNIQUE 與 CHECK 約束
+原因：
+- 避免同一會員重複收藏同一商品
+- 避免同一商家重複優惠券代碼
+- 避免訂單數量小於 1
+- 避免 coupon 的結束時間早於開始時間
+
+7. 新增重要索引
+原因：
+- 提升查詢效能
+- 例如 order、payment、coupon、member_coupon、notification 查詢會更穩定
+- 讓 SQL Server 在分頁與聯集查詢時較有優勢
+
+8. 統一時間欄位命名
+修改：
+- created_at、updated_at、paid_at、sent_at、received_at、used_at
+原因：
+- 依規範統一以 _at 表示時間點
+- 哪些是建立、更新、付款、通知、領取、使用時間一目了然
