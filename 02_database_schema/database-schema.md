@@ -2,10 +2,10 @@
 
 > 模組責任分配
 > A：會員與帳號模組
-> B：商家與商品目錄模組
+> B：商品目錄模組
 > C：購物車與收藏模組
 > D：訂單、付款與物流模組
-> E：優惠券模組
+> E：賣家中心模組（優惠券與 AI 銷售分析）
 > F：通知、評價與客服模組
 > AI：對話對照模組（全體組員暫定負責）
 
@@ -95,7 +95,7 @@ Table member_oauth_account {
   }
 }
 
-// B：商家與商品目錄模組
+// E：賣家中心模組 - 商家資料
 Table seller {
   seller_id int [pk, increment]
   member_id int [not null, unique, ref: - member.member_id]
@@ -107,13 +107,13 @@ Table seller {
   updated_at datetime2 [not null, default: `SYSDATETIME()`]
 }
 
-// B：商家與商品目錄模組
+// B：商品目錄模組
 Table category {
   category_id int [pk, increment]
   category_name nvarchar(100) [not null, unique]
 }
 
-// B：商家與商品目錄模組
+// B：商品目錄模組
 Table subcategory {
   subcategory_id int [pk, increment]
   category_id int [not null, ref: > category.category_id]
@@ -124,13 +124,13 @@ Table subcategory {
   }
 }
 
-// B：商家與商品目錄模組
+// B：商品目錄模組
 Table brand {
   brand_id int [pk, increment]
   brand_name nvarchar(100) [not null]
 }
 
-// B：商家與商品目錄模組
+// B：商品目錄模組
 Table product {
   product_id int [pk, increment]
   seller_id int [not null, ref: > seller.seller_id]
@@ -146,7 +146,7 @@ Table product {
   updated_at datetime2 [not null, default: `SYSDATETIME()`]
 }
 
-// B：商家與商品目錄模組
+// B：商品目錄模組
 Table product_sku {
   sku_id int [pk, increment]
   product_id int [not null, ref: > product.product_id]
@@ -159,7 +159,7 @@ Table product_sku {
   status tinyint [not null, default: 1]
 }
 
-// B：商家與商品目錄模組
+// B：商品目錄模組
 Table product_image {
   image_id int [pk, increment]
   product_id int [not null, ref: > product.product_id]
@@ -665,23 +665,23 @@ Table member_record {
   }
 }
 
-// E：優惠券模組
+// E：賣家中心模組 - 優惠券
 Table coupon {
   coupon_id int [pk, increment]
   seller_id int [not null, ref: > seller.seller_id]
   coupon_code varchar(100) [not null]
   coupon_name varchar(100) [not null]
-  discount_type varchar(30) [not null]
-  discount_value decimal(18,2) [not null]
+  discount_type varchar(30) [not null, note: 'PERCENT, AMOUNT']
+  discount_value decimal(18,2) [not null, note: '> 0']
   min_purchase_amount decimal(18,2)
   start_at datetime2 [not null]
   end_at datetime2 [not null]
-  limit_count int
+  limit_count int [note: 'NULL or > 0']
   used_count int [not null, default: 0]
-  scope_type varchar(30) [not null]
+  scope_type varchar(30) [not null, note: 'ALL, CATEGORY, PRODUCT']
   category_id int [ref: > category.category_id]
   product_id int [ref: > product.product_id]
-  status varchar(30) [not null]
+  status varchar(30) [not null, note: 'DRAFT, ACTIVE, DISABLED, EXPIRED']
   created_at datetime2 [not null, default: `SYSDATETIME()`]
   updated_at datetime2 [not null, default: `SYSDATETIME()`]
 
@@ -690,7 +690,8 @@ Table coupon {
   }
 }
 
-// E：優惠券模組
+// E：賣家中心模組 - 會員優惠券領取紀錄
+// 透過 coupon.coupon_id 串接 coupon，再由 coupon.seller_id 對應 seller。
 Table member_coupon {
   member_coupon_id int [pk, increment]
   coupon_id int [not null, ref: > coupon.coupon_id]
@@ -701,6 +702,31 @@ Table member_coupon {
 
   indexes {
     (coupon_id, member_id) [unique]
+  }
+}
+
+// E：賣家中心模組 - AI 銷售分析
+Table seller_ai_sales_analysis {
+  analysis_id int [pk, increment]
+  seller_id int [not null, ref: > seller.seller_id]
+  analysis_period_start date [not null]
+  analysis_period_end date [not null]
+  revenue_amount decimal(12,2) [not null, default: 0, note: '>= 0']
+  order_count int [not null, default: 0, note: '>= 0']
+  product_count int [not null, default: 0, note: '>= 0']
+  used_coupon_count int [not null, default: 0, note: '>= 0']
+  top_product_summary nvarchar(500)
+  coupon_summary nvarchar(500)
+  risk_summary nvarchar(500)
+  ai_summary nvarchar(1000) [not null]
+  ai_recommendation nvarchar(1000)
+  model_name varchar(100)
+  generated_at datetime2 [not null, default: `SYSDATETIME()`]
+  created_at datetime2 [not null, default: `SYSDATETIME()`]
+
+  indexes {
+    (seller_id, generated_at) [name: 'ix_seller_ai_sales_analysis_seller_generated']
+    (seller_id, analysis_period_start, analysis_period_end) [name: 'ix_seller_ai_sales_analysis_period']
   }
 }
 
@@ -807,10 +833,10 @@ Table service.reply {
 | 組員             | 負責資料表                                                                                                                                                                      | 說明                                                                            |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | A                | `member`, `address`, `role`, `member_role`, `member_oauth_account`                                                                                                              | 會員與帳號模組，負責會員資料、地址、角色、權限關聯與第三方登入對照              |
-| B                | `seller`, `category`, `subcategory`, `brand`, `product`, `product_sku`, `product_image`                                                                                         | 商家與商品目錄模組，負責店家資訊、商品分類與商品 SKU 管理                       |
+| B                | `category`, `subcategory`, `brand`, `product`, `product_sku`, `product_image`                                                                                                   | 商品目錄模組，負責商品分類、品牌、商品與商品 SKU 管理                           |
 | C                | `cart`, `cart_item`, `favorite`                                                                                                                                                 | 購物車與收藏模組，負責購物車內容與會員收藏清單                                  |
 | D                | `orders`, `order_item`, `payment_method`, `payment`, `shipment`                                                                                                                 | 訂單、付款與物流模組，負責訂單流轉、付款紀錄與物流狀態                          |
-| E                | `coupon`, `member_coupon`                                                                                                                                                       | 優惠券模組，負責優惠券發放與會員領取使用紀錄                                    |
+| E                | `seller`, `coupon`, `member_coupon`, `seller_ai_sales_analysis`                                                                                                                  | 賣家中心後台模組，負責商家資料、賣家優惠券、會員領券紀錄與 AI 銷售分析           |
 | F                | `msg_template`, `msg_sample`, `msg`, `msg_recipient`, `product_record`, `member_record`, `service.role`, `service.topic`, `service.subtheme`, `service.demand`, `service.reply` | 通知、評價與客服模組，負責正式訊息、收件狀態、商品/會員評價、客服分類與系統回覆 |
 | 全體組員（暫定） | `ai_conversation`                                                                                                                                                               | AI 對話對照模組，暫定由全體組員共同負責                                         |
 
@@ -823,7 +849,7 @@ Table service.reply {
 04_create_product_tables.sql
 05_create_cart_tables.sql
 06_create_order_tables.sql
-07_create_coupon_tables.sql
+07_create_seller_center_tables.sql
 08_create_review_tables.sql
 09_create_msg_tables.sql
 10_create_ai_tables.sql
@@ -839,11 +865,13 @@ Table service.reply {
 4. 再建立 `product`、`product_sku`、`product_image`
 5. 再建立 `cart`、`cart_item`、`favorite`
 6. 再建立 `orders`、`order_item`、`payment_method`、`payment`、`shipment`
-7. 再建立 `coupon`、`member_coupon`
+7. 再建立 `coupon`、`member_coupon`、`seller_ai_sales_analysis`
 8. 建立 `product_record`、`member_record`
 9. 建立 `msg_template`、`msg_sample`、`msg`、`msg_recipient`
 10. 建立 `ai_conversation`
 11. 最後建立 `service.role`、`service.topic`、`service.subtheme`、`service.demand`、`service.reply`
+
+> `seller` 歸 E 賣家中心後台負責，但因為 B 商品、D 訂單、E 優惠券與 AI 銷售分析都會參照 `seller.seller_id`，所以建表時需先在第 2 步建立。
 
 ## Seed Data（範例資料）
 
@@ -852,9 +880,9 @@ Table service.reply {
 > 責任對應：
 >
 > - A：會員、角色與身分資料
-> - B：商家、分類、品牌、商品與 SKU 資料
+> - B：分類、品牌、商品與 SKU 資料
 > - D：付款方式與訂單相關資料
-> - E：優惠券資料
+> - E：賣家中心資料，包含商家資料、優惠券、會員領券紀錄與賣家 AI 銷售分析
 > - F：通知範本、評價與客服資料
 > - 全體組員：AI 對話資料需搭配實際功能再補
 
@@ -896,7 +924,7 @@ VALUES
     (2, 2, SYSDATETIME()),
     (3, 3, SYSDATETIME());
 
--- B：商家資料
+-- E：賣家中心資料 - 商家資料
 SET IDENTITY_INSERT dbo.seller ON;
 INSERT INTO dbo.seller (
     seller_id,
@@ -990,7 +1018,7 @@ VALUES
     (2, 'LINE_PAY', 'LINE Pay', SYSDATETIME(), SYSDATETIME());
 SET IDENTITY_INSERT dbo.payment_method OFF;
 
--- E：優惠券資料
+-- E：賣家中心資料 - 優惠券資料
 SET IDENTITY_INSERT dbo.coupon ON;
 INSERT INTO dbo.coupon (
     coupon_id,
@@ -1026,6 +1054,8 @@ SET IDENTITY_INSERT dbo.coupon OFF;
 - 新增評價模組 `product_record`、`member_record`，歸類到 F 組員；`review` 僅作為模組名稱，不建立 SQL Schema。
 - 新增 `member_oauth_account` 保存 Google 等第三方登入帳號對照。
 - 新增 `ai_conversation` 保存雲端對話 ID、本地會員與聊天文字檔路徑的對照，暫定由全體組員共同負責。
+- `seller` 商家資料歸類到 E 賣家中心後台模組，B 商品目錄透過 `product.seller_id` 串接賣家。
+- 新增 `seller_ai_sales_analysis` 保存賣家 AI 銷售分析結果，歸類到 E 賣家中心模組，並透過 `seller_id` 串接 `seller`。
 - 客服模組歸類到 F 組員，並統一使用 `service` Schema 管理 `role`、`topic`、`subtheme`、`demand`、`reply`。
 - 補上建表順序，讓建立資料表時可以依順序執行，避免外鍵錯誤。
 - 補上 seed data，方便開發測試與驗證資料關聯。
@@ -1034,9 +1064,10 @@ SET IDENTITY_INSERT dbo.coupon OFF;
 
 完成 0801 ERD 修改後，建議用以下文字標準檢查：
 
-- DBML 貼到 dbdiagram.io 後，應產生 34 張資料表。
+- DBML 貼到 dbdiagram.io 後，應產生 35 張資料表。
 - DBML 不額外設定 ERD 表頭顏色，表頭維持 dbdiagram 預設樣式。
 - Review 與 Service 不再作為獨立組員列入責任分配，應歸類到 F 組員。
+- E 賣家中心模組包含 `seller`、`coupon`、`member_coupon`、`seller_ai_sales_analysis`；其中 `coupon` 與 `seller_ai_sales_analysis` 直接以 `seller_id` 串接 `seller`，`member_coupon` 透過 `coupon` 串接賣家。
 - AI 模組 `ai_conversation` 暫定由全體組員共同負責。
 - 資料表命名應統一為單數、小寫 snake_case；客服模組使用 `service` Schema，例如 `service.role`。
 - 不應保留舊訊息表名 `notification_template`、`notification`；訊息相關表應為 `msg_template`、`msg_sample`、`msg`、`msg_recipient`。
@@ -1049,7 +1080,7 @@ SET IDENTITY_INSERT dbo.coupon OFF;
 - `orders` 應保留 `receiver_name`、`receiver_phone`、`shipping_postal_code`、`shipping_city`、`shipping_district`、`shipping_detail_address` 作為下單快照。
 - `order_item` 應保留 `product_name`、`sku_spec`、`product_image_url` 作為下單快照。
 - `review` 只作模組名稱，不建立 SQL Schema；正式表名為 `dbo.product_record`、`dbo.member_record`。
-- MSSQL 建表腳本在空資料庫執行時，應可建立 29 張 `dbo` 資料表與 5 張 `service` Schema 資料表，總計 34 張表。
+- MSSQL 建表腳本在空資料庫執行時，應可建立 30 張 `dbo` 資料表與 5 張 `service` Schema 資料表，總計 35 張表。
 - Seed Data 應在建表完成後執行，且至少能建立角色、會員、商家、分類、品牌、商品、SKU、付款方式與優惠券基本測試資料。
 
 ## 1NF / 2NF / 3NF 檢查結果
@@ -1349,7 +1380,12 @@ CREATE TABLE dbo.coupon (
     created_at datetime2 NOT NULL CONSTRAINT df_coupon_created_at DEFAULT SYSDATETIME(),
     updated_at datetime2 NOT NULL CONSTRAINT df_coupon_updated_at DEFAULT SYSDATETIME(),
     CONSTRAINT uq_coupon_seller_code UNIQUE (seller_id, coupon_code),
-    CONSTRAINT ck_coupon_valid_time CHECK (end_at > start_at)
+    CONSTRAINT ck_coupon_valid_time CHECK (end_at > start_at),
+    CONSTRAINT ck_coupon_discount_type CHECK (discount_type IN ('PERCENT', 'AMOUNT')),
+    CONSTRAINT ck_coupon_scope_type CHECK (scope_type IN ('ALL', 'CATEGORY', 'PRODUCT')),
+    CONSTRAINT ck_coupon_status CHECK (status IN ('DRAFT', 'ACTIVE', 'DISABLED', 'EXPIRED')),
+    CONSTRAINT ck_coupon_discount_value CHECK (discount_value > 0),
+    CONSTRAINT ck_coupon_limit_count CHECK (limit_count IS NULL OR limit_count > 0)
 );
 
 CREATE TABLE dbo.member_coupon (
@@ -1360,6 +1396,30 @@ CREATE TABLE dbo.member_coupon (
     used_at datetime2 NULL,
     received_at datetime2 NOT NULL CONSTRAINT df_member_coupon_received_at DEFAULT SYSDATETIME(),
     CONSTRAINT uq_member_coupon UNIQUE (coupon_id, member_id)
+);
+
+CREATE TABLE dbo.seller_ai_sales_analysis (
+    analysis_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_seller_ai_sales_analysis PRIMARY KEY,
+    seller_id int NOT NULL CONSTRAINT fk_seller_ai_sales_analysis_seller FOREIGN KEY REFERENCES dbo.seller(seller_id),
+    analysis_period_start date NOT NULL,
+    analysis_period_end date NOT NULL,
+    revenue_amount decimal(12,2) NOT NULL CONSTRAINT df_seller_ai_sales_analysis_revenue DEFAULT 0,
+    order_count int NOT NULL CONSTRAINT df_seller_ai_sales_analysis_order_count DEFAULT 0,
+    product_count int NOT NULL CONSTRAINT df_seller_ai_sales_analysis_product_count DEFAULT 0,
+    used_coupon_count int NOT NULL CONSTRAINT df_seller_ai_sales_analysis_used_coupon_count DEFAULT 0,
+    top_product_summary nvarchar(500) NULL,
+    coupon_summary nvarchar(500) NULL,
+    risk_summary nvarchar(500) NULL,
+    ai_summary nvarchar(1000) NOT NULL,
+    ai_recommendation nvarchar(1000) NULL,
+    model_name varchar(100) NULL,
+    generated_at datetime2 NOT NULL CONSTRAINT df_seller_ai_sales_analysis_generated_at DEFAULT SYSDATETIME(),
+    created_at datetime2 NOT NULL CONSTRAINT df_seller_ai_sales_analysis_created_at DEFAULT SYSDATETIME(),
+    CONSTRAINT ck_seller_ai_sales_analysis_period CHECK (analysis_period_end >= analysis_period_start),
+    CONSTRAINT ck_seller_ai_sales_analysis_revenue CHECK (revenue_amount >= 0),
+    CONSTRAINT ck_seller_ai_sales_analysis_order_count CHECK (order_count >= 0),
+    CONSTRAINT ck_seller_ai_sales_analysis_product_count CHECK (product_count >= 0),
+    CONSTRAINT ck_seller_ai_sales_analysis_used_coupon_count CHECK (used_coupon_count >= 0)
 );
 
 CREATE TABLE dbo.msg_template (
@@ -1493,19 +1553,21 @@ CREATE INDEX ix_msg_recipient_msg_id ON dbo.msg_recipient(msg_id);
 CREATE INDEX ix_msg_recipient_member_id ON dbo.msg_recipient(member_id);
 CREATE INDEX ix_member_oauth_account_member_id ON dbo.member_oauth_account(member_id);
 CREATE INDEX ix_ai_conversation_member_id ON dbo.ai_conversation(member_id);
+CREATE INDEX ix_seller_ai_sales_analysis_seller_generated ON dbo.seller_ai_sales_analysis(seller_id, generated_at DESC);
+CREATE INDEX ix_seller_ai_sales_analysis_period ON dbo.seller_ai_sales_analysis(seller_id, analysis_period_start, analysis_period_end);
 ```
 
 ## 表總數統計
 
-目前這份資料模型總共有 34 張表。A-F 組員負責 33 張，AI 模組 1 張暫定由全體組員共同負責。
+目前這份資料模型總共有 35 張表。A-F 組員負責 34 張，AI 模組 1 張暫定由全體組員共同負責。
 
 | 模組 / 組員                       | 資料表                                                                                                                                                                          | 小計 |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
 | A：會員與帳號模組                 | `member`, `address`, `role`, `member_role`, `member_oauth_account`                                                                                                              | 5    |
-| B：商家與商品目錄模組             | `seller`, `category`, `subcategory`, `brand`, `product`, `product_sku`, `product_image`                                                                                         | 7    |
+| B：商品目錄模組                   | `category`, `subcategory`, `brand`, `product`, `product_sku`, `product_image`                                                                                                   | 6    |
 | C：購物車與收藏模組               | `cart`, `cart_item`, `favorite`                                                                                                                                                 | 3    |
 | D：訂單、付款與物流模組           | `orders`, `order_item`, `payment_method`, `payment`, `shipment`                                                                                                                 | 5    |
-| E：優惠券模組                     | `coupon`, `member_coupon`                                                                                                                                                       | 2    |
+| E：賣家中心模組                   | `seller`, `coupon`, `member_coupon`, `seller_ai_sales_analysis`                                                                                                                  | 4    |
 | F：通知、評價與客服模組           | `msg_template`, `msg_sample`, `msg`, `msg_recipient`, `product_record`, `member_record`, `service.role`, `service.topic`, `service.subtheme`, `service.demand`, `service.reply` | 11   |
-| 全體組員（暫定）：AI 對話對照模組 | `ai_conversation`                                                                                                                                                               | 1    |
-| 總計                              | A-F 小計 33 張，AI 全體暫定負責 1 張                                                                                                                                            | 34   |
+| 全體組員（暫定）：AI 模組         | `ai_conversation`                                                                                                                                                               | 1    |
+| 總計                              | A-F 小計 34 張，AI 全體暫定負責 1 張                                                                                                                                            | 35   |
