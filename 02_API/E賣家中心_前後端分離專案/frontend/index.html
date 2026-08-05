@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E 賣家中心</title>
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <aside class="sidebar">
+        <h1>賣家中心</h1>
+        <nav>
+          <a href="#profile">商家資料</a>
+          <a href="#coupons">優惠券管理</a>
+          <a href="#member-coupons">會員優惠券</a>
+        </nav>
+      </aside>
+
+      <section class="content">
+        <section id="profile" class="panel">
+          <div class="section-title">
+            <h2>商家資料</h2>
+            <button id="loadProfileBtn">重新載入</button>
+          </div>
+          <form id="profileForm" class="form-grid">
+            <label>
+              商店名稱
+              <input name="shopName" placeholder="請輸入商店名稱" />
+            </label>
+            <label>
+              聯絡信箱
+              <input name="contactEmail" placeholder="seller@example.com" />
+            </label>
+            <label>
+              聯絡電話
+              <input name="contactPhone" placeholder="0912345678" />
+            </label>
+            <label class="full">
+              商店介紹
+              <textarea name="description" rows="4" placeholder="請輸入商店介紹"></textarea>
+            </label>
+            <div class="actions full">
+              <button type="submit">儲存商家資料</button>
+              <button type="button" id="applySellerBtn">申請成為商家</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="coupons" class="panel">
+          <div class="section-title">
+            <h2>優惠券管理</h2>
+            <button id="loadCouponsBtn">載入優惠券</button>
+          </div>
+          <form id="couponForm" class="form-grid">
+            <label>
+              名稱
+              <input name="name" placeholder="新客折扣" />
+            </label>
+            <label>
+              代碼
+              <input name="code" placeholder="WELCOME100" />
+            </label>
+            <label>
+              折扣金額
+              <input name="discountAmount" type="number" min="1" value="100" />
+            </label>
+            <label>
+              最低消費
+              <input name="minSpend" type="number" min="0" value="999" />
+            </label>
+            <label>
+              數量
+              <input name="quantity" type="number" min="1" value="50" />
+            </label>
+            <label>
+              開始時間
+              <input name="startAt" type="datetime-local" />
+            </label>
+            <label>
+              結束時間
+              <input name="endAt" type="datetime-local" />
+            </label>
+            <div class="actions full">
+              <button type="submit">新增優惠券</button>
+            </div>
+          </form>
+          <div id="couponList" class="list"></div>
+        </section>
+
+        <section id="member-coupons" class="panel">
+          <div class="section-title">
+            <h2>會員優惠券</h2>
+            <button id="loadMemberCouponsBtn">載入持有優惠券</button>
+          </div>
+          <div class="claim-row">
+            <input id="claimCouponIdInput" type="number" min="1" placeholder="couponId" />
+            <button id="claimCouponBtn">領取優惠券</button>
+          </div>
+          <div id="memberCouponList" class="list"></div>
+        </section>
+
+        <pre id="resultBox" class="result">{}</pre>
+      </section>
+    </main>
+
+    <script type="module" src="./src/pages/sellerCenter.js"></script>
+  </body>
+</html>
+

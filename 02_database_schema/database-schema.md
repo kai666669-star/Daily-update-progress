@@ -33,7 +33,7 @@ Project database_schema {
 }
 
 // A：會員與帳號模組
-Table member {
+Table member.Member {
   member_id int [pk, increment]
   email varchar(100) [not null, unique]
   password_hash varchar(255) [not null]
@@ -47,9 +47,9 @@ Table member {
 }
 
 // A：會員與帳號模組
-Table address {
+Table member.Address {
   address_id int [pk, increment]
-  member_id int [not null, ref: > member.member_id]
+  member_id int [not null, ref: > member.Member.member_id]
   receiver_name nvarchar(100) [not null]
   receiver_phone varchar(20) [not null]
   postal_code varchar(10)
@@ -62,16 +62,16 @@ Table address {
 }
 
 // A：會員與帳號模組
-Table role {
+Table member.Role {
   role_id int [pk, increment]
   role_name varchar(50) [not null, unique]
   description nvarchar(100)
 }
 
 // A：會員與帳號模組
-Table member_role {
-  member_id int [not null, ref: > member.member_id]
-  role_id int [not null, ref: > role.role_id]
+Table member.MemberRole {
+  member_id int [not null, ref: > member.Member.member_id]
+  role_id int [not null, ref: > member.Role.role_id]
   assigned_at datetime2 [not null, default: `SYSDATETIME()`]
 
   indexes {
@@ -80,9 +80,9 @@ Table member_role {
 }
 
 // A：會員與帳號模組
-Table member_oauth_account {
+Table member.MemberOAuthAccount {
   oauth_account_id int [pk, increment]
-  member_id int [not null, ref: > member.member_id]
+  member_id int [not null, ref: > member.Member.member_id]
   provider varchar(30) [not null]
   provider_user_id varchar(255) [not null]
   provider_email varchar(255)
@@ -96,9 +96,9 @@ Table member_oauth_account {
 }
 
 // E：賣家中心模組 - 商家資料
-Table seller {
+Table seller.Seller {
   seller_id int [pk, increment]
-  member_id int [not null, unique, ref: - member.member_id]
+  member_id int [not null, unique, ref: - member.Member.member_id]
   store_name varchar(100) [not null]
   store_description varchar(500)
   store_logo_url varchar(255)
@@ -108,15 +108,15 @@ Table seller {
 }
 
 // B：商品目錄模組
-Table category {
+Table catalog.Category {
   category_id int [pk, increment]
   category_name nvarchar(100) [not null, unique]
 }
 
 // B：商品目錄模組
-Table subcategory {
+Table catalog.Subcategory {
   subcategory_id int [pk, increment]
-  category_id int [not null, ref: > category.category_id]
+  category_id int [not null, ref: > catalog.Category.category_id]
   subcategory_name nvarchar(100) [not null]
 
   indexes {
@@ -125,17 +125,17 @@ Table subcategory {
 }
 
 // B：商品目錄模組
-Table brand {
+Table catalog.Brand {
   brand_id int [pk, increment]
   brand_name nvarchar(100) [not null]
 }
 
 // B：商品目錄模組
-Table product {
+Table catalog.Product {
   product_id int [pk, increment]
-  seller_id int [not null, ref: > seller.seller_id]
-  subcategory_id int [not null, ref: > subcategory.subcategory_id]
-  brand_id int [not null, ref: > brand.brand_id]
+  seller_id int [not null, ref: > seller.Seller.seller_id]
+  subcategory_id int [not null, ref: > catalog.Subcategory.subcategory_id]
+  brand_id int [not null, ref: > catalog.Brand.brand_id]
   product_name nvarchar(50) [not null]
   description nvarchar(3000)
   base_price decimal(10,2) [not null]
@@ -147,9 +147,9 @@ Table product {
 }
 
 // B：商品目錄模組
-Table product_sku {
+Table catalog.ProductSku {
   sku_id int [pk, increment]
-  product_id int [not null, ref: > product.product_id]
+  product_id int [not null, ref: > catalog.Product.product_id]
   spec1_name nvarchar(30)
   spec1_value nvarchar(50)
   spec2_name nvarchar(30)
@@ -160,25 +160,25 @@ Table product_sku {
 }
 
 // B：商品目錄模組
-Table product_image {
+Table catalog.ProductImage {
   image_id int [pk, increment]
-  product_id int [not null, ref: > product.product_id]
+  product_id int [not null, ref: > catalog.Product.product_id]
   image_url nvarchar(255) [not null]
   sort_order int [not null]
   is_main bit [not null, default: 0]
 }
 
 // C：購物車與收藏模組
-Table cart {
+Table cart.Cart {
   cart_id int [pk, increment]
-  member_id int [not null, unique, ref: - member.member_id]
+  member_id int [not null, unique, ref: - member.Member.member_id]
 }
 
 // C：購物車與收藏模組
-Table cart_item {
+Table cart.CartItem {
   cart_item_id int [pk, increment]
-  cart_id int [not null, ref: > cart.cart_id]
-  sku_id int [not null, ref: > product_sku.sku_id]
+  cart_id int [not null, ref: > cart.Cart.cart_id]
+  sku_id int [not null, ref: > catalog.ProductSku.sku_id]
   quantity int [not null]
 
   indexes {
@@ -187,10 +187,10 @@ Table cart_item {
 }
 
 // C：購物車與收藏模組
-Table favorite {
+Table cart.Favorite {
   favorite_id int [pk, increment]
-  member_id int [not null, ref: > member.member_id]
-  product_id int [not null, ref: > product.product_id]
+  member_id int [not null, ref: > member.Member.member_id]
+  product_id int [not null, ref: > catalog.Product.product_id]
 
   indexes {
     (member_id, product_id) [unique]
@@ -202,18 +202,18 @@ Table favorite {
 // 用途：貼至 dbdiagram.io 產生 ER Diagram
 //
 // 外部關聯資料表：
-// member
-// seller
-// address
-// product
-// product_sku
+// member.Member
+// seller.Seller
+// member.Address
+// catalog.Product
+// catalog.ProductSku
 // ======================================================
 
 
 // ------------------------------------------------------
 // 訂單主表
 // ------------------------------------------------------
-Table orders {
+Table sales.Orders {
   order_id int [pk, increment]
 
   order_no varchar(30) [
@@ -224,18 +224,18 @@ Table orders {
 
   buyer_id int [
     not null,
-    ref: > member.member_id,
+    ref: > member.Member.member_id,
     note: '下單會員 ID'
   ]
 
   seller_id int [
     not null,
-    ref: > seller.seller_id,
+    ref: > seller.Seller.seller_id,
     note: '此訂單所屬賣家；MVP 一張訂單只屬於一個賣家'
   ]
 
   address_id int [
-    ref: > address.address_id,
+    ref: > member.Address.address_id,
     note: '下單時選擇的地址 ID；歷史訂單顯示應以地址快照欄位為準'
   ]
 
@@ -360,24 +360,24 @@ Table orders {
 // ------------------------------------------------------
 // 訂單商品明細
 // ------------------------------------------------------
-Table order_item {
+Table sales.OrderItem {
   order_item_id int [pk, increment]
 
   order_id int [
     not null,
-    ref: > orders.order_id,
+    ref: > sales.Orders.order_id,
     note: '所屬訂單'
   ]
 
   product_id int [
     not null,
-    ref: > product.product_id,
+    ref: > catalog.Product.product_id,
     note: '原始商品 ID；商品顯示仍應使用快照'
   ]
 
   sku_id int [
     not null,
-    ref: > product_sku.sku_id,
+    ref: > catalog.ProductSku.sku_id,
     note: '原始 SKU ID；SKU 顯示仍應使用快照'
   ]
 
@@ -443,7 +443,7 @@ Table order_item {
 // ------------------------------------------------------
 // 付款方式
 // ------------------------------------------------------
-Table payment_method {
+Table sales.PaymentMethod {
   payment_method_id int [pk, increment]
 
   method_code varchar(30) [
@@ -478,7 +478,7 @@ Table payment_method {
 // ------------------------------------------------------
 // 付款紀錄
 // ------------------------------------------------------
-Table payment {
+Table sales.Payment {
   payment_id int [pk, increment]
 
   payment_no varchar(40) [
@@ -489,13 +489,13 @@ Table payment {
 
   order_id int [
     not null,
-    ref: > orders.order_id,
+    ref: > sales.Orders.order_id,
     note: '付款所屬訂單；不可設定 UNIQUE，一張訂單可有多次付款嘗試'
   ]
 
   payment_method_id int [
     not null,
-    ref: > payment_method.payment_method_id,
+    ref: > sales.PaymentMethod.payment_method_id,
     note: '付款方式'
   ]
 
@@ -562,13 +562,13 @@ Table payment {
 // ------------------------------------------------------
 // 物流資料
 // ------------------------------------------------------
-Table shipment {
+Table sales.Shipment {
   shipment_id int [pk, increment]
 
   order_id int [
     not null,
     unique,
-    ref: - orders.order_id,
+    ref: - sales.Orders.order_id,
     note: 'MVP 一張訂單只建立一筆物流資料'
   ]
 
@@ -632,10 +632,10 @@ Table shipment {
 }
 
 // F：評價模組
-Table product_record {
+Table review.ProductRecord {
   product_record_id int [pk, increment]
-  order_item_id int [not null, unique, ref: - order_item.order_item_id]
-  reviewer_id int [not null, ref: > member.member_id]
+  order_item_id int [not null, unique, ref: - sales.OrderItem.order_item_id]
+  reviewer_id int [not null, ref: > member.Member.member_id]
   rating tinyint [not null, note: '1-5']
   content nvarchar(1000)
   created_at datetime2 [not null, default: `SYSDATETIME()`]
@@ -647,11 +647,11 @@ Table product_record {
 }
 
 // F：評價模組
-Table member_record {
+Table review.MemberRecord {
   member_record_id int [pk, increment]
-  order_id int [not null, ref: > orders.order_id]
-  reviewer_id int [not null, ref: > member.member_id]
-  target_member_id int [not null, ref: > member.member_id]
+  order_id int [not null, ref: > sales.Orders.order_id]
+  reviewer_id int [not null, ref: > member.Member.member_id]
+  target_member_id int [not null, ref: > member.Member.member_id]
   rating tinyint [not null, note: '1-5']
   content nvarchar(1000)
   created_at datetime2 [not null, default: `SYSDATETIME()`]
@@ -666,9 +666,9 @@ Table member_record {
 }
 
 // E：賣家中心模組 - 優惠券
-Table coupon {
+Table seller.Coupon {
   coupon_id int [pk, increment]
-  seller_id int [not null, ref: > seller.seller_id]
+  seller_id int [not null, ref: > seller.Seller.seller_id]
   coupon_code varchar(100) [not null]
   coupon_name varchar(100) [not null]
   discount_type varchar(30) [not null, note: 'PERCENT, AMOUNT']
@@ -679,8 +679,8 @@ Table coupon {
   limit_count int [note: 'NULL or > 0']
   used_count int [not null, default: 0]
   scope_type varchar(30) [not null, note: 'ALL, CATEGORY, PRODUCT']
-  category_id int [ref: > category.category_id]
-  product_id int [ref: > product.product_id]
+  category_id int [ref: > catalog.Category.category_id]
+  product_id int [ref: > catalog.Product.product_id]
   status varchar(30) [not null, note: 'DRAFT, ACTIVE, DISABLED, EXPIRED']
   created_at datetime2 [not null, default: `SYSDATETIME()`]
   updated_at datetime2 [not null, default: `SYSDATETIME()`]
@@ -692,10 +692,10 @@ Table coupon {
 
 // E：賣家中心模組 - 會員優惠券領取紀錄
 // 透過 coupon.coupon_id 串接 coupon，再由 coupon.seller_id 對應 seller。
-Table member_coupon {
+Table seller.MemberCoupon {
   member_coupon_id int [pk, increment]
-  coupon_id int [not null, ref: > coupon.coupon_id]
-  member_id int [not null, ref: > member.member_id]
+  coupon_id int [not null, ref: > seller.Coupon.coupon_id]
+  member_id int [not null, ref: > member.Member.member_id]
   is_used bit [not null, default: 0]
   used_at datetime2
   received_at datetime2 [not null, default: `SYSDATETIME()`]
@@ -706,9 +706,9 @@ Table member_coupon {
 }
 
 // E：賣家中心模組 - AI 銷售分析
-Table seller_ai_sales_analysis {
+Table seller.SellerAiSalesAnalysis {
   analysis_id int [pk, increment]
-  seller_id int [not null, ref: > seller.seller_id]
+  seller_id int [not null, ref: > seller.Seller.seller_id]
   analysis_period_start date [not null]
   analysis_period_end date [not null]
   revenue_amount decimal(12,2) [not null, default: 0, note: '>= 0']
@@ -731,17 +731,17 @@ Table seller_ai_sales_analysis {
 }
 
 // F：通知模組
-Table msg_template {
+Table msg.MsgTemplate {
   template_id int [pk, increment]
   role_type char(2) [not null]
   msg_type varchar(50) [not null]
   title nvarchar(50) [not null]
   content nvarchar(500) [not null]
-  coupon_id int [ref: > coupon.coupon_id]
+  coupon_id int [ref: > seller.Coupon.coupon_id]
 }
 
 // F：通知模組
-Table msg_sample {
+Table msg.MsgSample {
   sample_id int [pk, increment]
   role_type char(2) [not null]
   msg_type varchar(50) [not null]
@@ -751,20 +751,20 @@ Table msg_sample {
 }
 
 // F：通知模組
-Table msg {
+Table msg.Msg {
   msg_id int [pk, increment]
-  template_id int [ref: > msg_template.template_id]
-  sender_id int [not null, ref: > member.member_id]
+  template_id int [ref: > msg.MsgTemplate.template_id]
+  sender_id int [not null, ref: > member.Member.member_id]
   title nvarchar(200) [not null]
   content nvarchar(5000) [not null]
   created_at datetime2 [not null, default: `SYSDATETIME()`]
 }
 
 // F：通知模組
-Table msg_recipient {
+Table msg.MsgRecipient {
   msg_recipient_id int [pk, increment]
-  msg_id int [not null, ref: > msg.msg_id]
-  member_id int [not null, ref: > member.member_id]
+  msg_id int [not null, ref: > msg.Msg.msg_id]
+  member_id int [not null, ref: > member.Member.member_id]
   is_read bit [not null, default: 0]
   read_at datetime2
   delivered_at datetime2 [not null, default: `SYSDATETIME()`]
@@ -775,10 +775,10 @@ Table msg_recipient {
 }
 
 // AI：對話對照模組
-Table ai_conversation {
+Table ai.AiConversation {
   conversation_id int [pk, increment]
   cloud_conversation_id varchar(255) [not null]
-  member_id int [not null, ref: > member.member_id]
+  member_id int [not null, ref: > member.Member.member_id]
   provider varchar(50) [not null]
   log_file_path nvarchar(500) [not null]
   created_at datetime2 [not null, default: `SYSDATETIME()`]
@@ -790,19 +790,19 @@ Table ai_conversation {
 }
 
 // F：客服模組：service schema
-Table service.role {
+Table service.Role {
   service_role_id int [pk]
   role_name varchar(50) [not null, note: 'customer / seller']
 }
 
-Table service.topic {
+Table service.Topic {
   topic_id char(1) [pk]
   role_name varchar(50) [not null]
   topic nvarchar(50)
   topic_enter nvarchar(100)
 }
 
-Table service.subtheme {
+Table service.Subtheme {
   subtheme_id int [pk]
   role_name varchar(50) [not null]
   topic nvarchar(50)
@@ -810,7 +810,7 @@ Table service.subtheme {
   subtheme_enter nvarchar(100)
 }
 
-Table service.demand {
+Table service.Demand {
   demand_id int [pk]
   role_name varchar(50) [not null]
   subtheme nvarchar(50)
@@ -818,7 +818,7 @@ Table service.demand {
   demand_enter nvarchar(100)
 }
 
-Table service.reply {
+Table service.Reply {
   sys_reply_id int [pk]
   role_name varchar(50) [not null]
   demand nvarchar(50)
@@ -832,13 +832,13 @@ Table service.reply {
 
 | 組員             | 負責資料表                                                                                                                                                                      | 說明                                                                            |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| A                | `member`, `address`, `role`, `member_role`, `member_oauth_account`                                                                                                              | 會員與帳號模組，負責會員資料、地址、角色、權限關聯與第三方登入對照              |
-| B                | `category`, `subcategory`, `brand`, `product`, `product_sku`, `product_image`                                                                                                   | 商品目錄模組，負責商品分類、品牌、商品與商品 SKU 管理                           |
-| C                | `cart`, `cart_item`, `favorite`                                                                                                                                                 | 購物車與收藏模組，負責購物車內容與會員收藏清單                                  |
-| D                | `orders`, `order_item`, `payment_method`, `payment`, `shipment`                                                                                                                 | 訂單、付款與物流模組，負責訂單流轉、付款紀錄與物流狀態                          |
-| E                | `seller`, `coupon`, `member_coupon`, `seller_ai_sales_analysis`                                                                                                                  | 賣家中心後台模組，負責商家資料、賣家優惠券、會員領券紀錄與 AI 銷售分析           |
-| F                | `msg_template`, `msg_sample`, `msg`, `msg_recipient`, `product_record`, `member_record`, `service.role`, `service.topic`, `service.subtheme`, `service.demand`, `service.reply` | 通知、評價與客服模組，負責正式訊息、收件狀態、商品/會員評價、客服分類與系統回覆 |
-| 全體組員（暫定） | `ai_conversation`                                                                                                                                                               | AI 對話對照模組，暫定由全體組員共同負責                                         |
+| A                | `member.Member`, `member.Address`, `member.Role`, `member.MemberRole`, `member.MemberOAuthAccount`                                                                                                              | 會員與帳號模組，負責會員資料、地址、角色、權限關聯與第三方登入對照              |
+| B                | `catalog.Category`, `catalog.Subcategory`, `catalog.Brand`, `catalog.Product`, `catalog.ProductSku`, `catalog.ProductImage`                                                                                                   | 商品目錄模組，負責商品分類、品牌、商品與商品 SKU 管理                           |
+| C                | `cart.Cart`, `cart.CartItem`, `cart.Favorite`                                                                                                                                                 | 購物車與收藏模組，負責購物車內容與會員收藏清單                                  |
+| D                | `sales.Orders`, `sales.OrderItem`, `sales.PaymentMethod`, `sales.Payment`, `sales.Shipment`                                                                                                                 | 訂單、付款與物流模組，負責訂單流轉、付款紀錄與物流狀態                          |
+| E                | `seller.Seller`, `seller.Coupon`, `seller.MemberCoupon`, `seller.SellerAiSalesAnalysis`                                                                                                                  | 賣家中心後台模組，負責商家資料、賣家優惠券、會員領券紀錄與 AI 銷售分析           |
+| F                | `msg.MsgTemplate`, `msg.MsgSample`, `msg.Msg`, `msg.MsgRecipient`, `review.ProductRecord`, `review.MemberRecord`, `service.Role`, `service.Topic`, `service.Subtheme`, `service.Demand`, `service.Reply` | 通知、評價與客服模組，負責正式訊息、收件狀態、商品/會員評價、客服分類與系統回覆 |
+| 全體組員（暫定） | `ai.AiConversation`                                                                                                                                                               | AI 對話對照模組，暫定由全體組員共同負責                                         |
 
 ## 建表順序（MSSQL）
 
@@ -859,19 +859,19 @@ Table service.reply {
 
 ### 建表順序說明
 
-1. 先建立 `member`、`role`
-2. 再建立 `address`、`member_role`、`member_oauth_account`、`seller`
-3. 再建立 `category`、`subcategory`、`brand`
-4. 再建立 `product`、`product_sku`、`product_image`
-5. 再建立 `cart`、`cart_item`、`favorite`
-6. 再建立 `orders`、`order_item`、`payment_method`、`payment`、`shipment`
-7. 再建立 `coupon`、`member_coupon`、`seller_ai_sales_analysis`
-8. 建立 `product_record`、`member_record`
-9. 建立 `msg_template`、`msg_sample`、`msg`、`msg_recipient`
-10. 建立 `ai_conversation`
-11. 最後建立 `service.role`、`service.topic`、`service.subtheme`、`service.demand`、`service.reply`
+1. 先建立 `member.Member`、`member.Role`
+2. 再建立 `member.Address`、`member.MemberRole`、`member.MemberOAuthAccount`、`seller.Seller`
+3. 再建立 `catalog.Category`、`catalog.Subcategory`、`catalog.Brand`
+4. 再建立 `catalog.Product`、`catalog.ProductSku`、`catalog.ProductImage`
+5. 再建立 `cart.Cart`、`cart.CartItem`、`cart.Favorite`
+6. 再建立 `sales.Orders`、`sales.OrderItem`、`sales.PaymentMethod`、`sales.Payment`、`sales.Shipment`
+7. 再建立 `seller.Coupon`、`seller.MemberCoupon`、`seller.SellerAiSalesAnalysis`
+8. 建立 `review.ProductRecord`、`review.MemberRecord`
+9. 建立 `msg.MsgTemplate`、`msg.MsgSample`、`msg.Msg`、`msg.MsgRecipient`
+10. 建立 `ai.AiConversation`
+11. 最後建立 `service.Role`、`service.Topic`、`service.Subtheme`、`service.Demand`、`service.Reply`
 
-> `seller` 歸 E 賣家中心後台負責，但因為 B 商品、D 訂單、E 優惠券與 AI 銷售分析都會參照 `seller.seller_id`，所以建表時需先在第 2 步建立。
+> `seller.Seller` 歸 E 賣家中心後台負責，但因為 B 商品、D 訂單、E 優惠券與 AI 銷售分析都會參照 `seller.Seller.seller_id`，所以建表時需先在第 2 步建立。
 
 ## Seed Data（範例資料）
 
@@ -891,15 +891,15 @@ Table service.reply {
 -- 用途：建表完成後執行，用來建立開發測試資料。
 
 -- A：角色資料
-INSERT INTO dbo.role (role_id, role_name, description)
+INSERT INTO member.Role (role_id, role_name, description)
 VALUES
     (1, 'buyer', '一般會員'),
     (2, 'seller', '商家會員'),
     (3, 'admin', '管理員');
 
 -- A：會員資料
-SET IDENTITY_INSERT dbo.member ON;
-INSERT INTO dbo.member (
+SET IDENTITY_INSERT member.Member ON;
+INSERT INTO member.Member (
     member_id,
     email,
     password_hash,
@@ -915,18 +915,18 @@ VALUES
     (1, 'buyer01@example.com', 'hash_buyer_01', '王', '小明', '1998-03-15', '0912345678', 'ACTIVE', SYSDATETIME(), SYSDATETIME()),
     (2, 'seller01@example.com', 'hash_seller_01', '李', '小華', '1990-07-22', '0923456789', 'ACTIVE', SYSDATETIME(), SYSDATETIME()),
     (3, 'admin01@example.com', 'hash_admin_01', '張', '管理', '1988-11-05', '0934567890', 'ACTIVE', SYSDATETIME(), SYSDATETIME());
-SET IDENTITY_INSERT dbo.member OFF;
+SET IDENTITY_INSERT member.Member OFF;
 
 -- A：會員角色資料
-INSERT INTO dbo.member_role (member_id, role_id, assigned_at)
+INSERT INTO member.MemberRole (member_id, role_id, assigned_at)
 VALUES
     (1, 1, SYSDATETIME()),
     (2, 2, SYSDATETIME()),
     (3, 3, SYSDATETIME());
 
 -- E：賣家中心資料 - 商家資料
-SET IDENTITY_INSERT dbo.seller ON;
-INSERT INTO dbo.seller (
+SET IDENTITY_INSERT seller.Seller ON;
+INSERT INTO seller.Seller (
     seller_id,
     member_id,
     store_name,
@@ -938,36 +938,36 @@ INSERT INTO dbo.seller (
 )
 VALUES
     (1, 2, '小華生活館', '生活用品與日常商品', 'https://example.com/logo1.png', 'ACTIVE', SYSDATETIME(), SYSDATETIME());
-SET IDENTITY_INSERT dbo.seller OFF;
+SET IDENTITY_INSERT seller.Seller OFF;
 
 -- B：分類資料
-SET IDENTITY_INSERT dbo.category ON;
-INSERT INTO dbo.category (category_id, category_name)
+SET IDENTITY_INSERT catalog.Category ON;
+INSERT INTO catalog.Category (category_id, category_name)
 VALUES
     (1, '家電'),
     (2, '服飾'),
     (3, '食品');
-SET IDENTITY_INSERT dbo.category OFF;
+SET IDENTITY_INSERT catalog.Category OFF;
 
-SET IDENTITY_INSERT dbo.subcategory ON;
-INSERT INTO dbo.subcategory (subcategory_id, category_id, subcategory_name)
+SET IDENTITY_INSERT catalog.Subcategory ON;
+INSERT INTO catalog.Subcategory (subcategory_id, category_id, subcategory_name)
 VALUES
     (1, 1, '電器'),
     (2, 2, '男裝'),
     (3, 3, '零食');
-SET IDENTITY_INSERT dbo.subcategory OFF;
+SET IDENTITY_INSERT catalog.Subcategory OFF;
 
-SET IDENTITY_INSERT dbo.brand ON;
-INSERT INTO dbo.brand (brand_id, brand_name)
+SET IDENTITY_INSERT catalog.Brand ON;
+INSERT INTO catalog.Brand (brand_id, brand_name)
 VALUES
     (1, 'A品牌'),
     (2, 'B品牌'),
     (3, 'C品牌');
-SET IDENTITY_INSERT dbo.brand OFF;
+SET IDENTITY_INSERT catalog.Brand OFF;
 
 -- B：商品資料
-SET IDENTITY_INSERT dbo.product ON;
-INSERT INTO dbo.product (
+SET IDENTITY_INSERT catalog.Product ON;
+INSERT INTO catalog.Product (
     product_id,
     seller_id,
     subcategory_id,
@@ -984,11 +984,11 @@ INSERT INTO dbo.product (
 VALUES
     (1, 1, 1, 1, '吹風機', '高效能吹風機', 799.00, 1, 120, 25, SYSDATETIME(), SYSDATETIME()),
     (2, 1, 2, 2, '休閒T恤', '舒適透氣休閒T恤', 299.00, 1, 55, 10, SYSDATETIME(), SYSDATETIME());
-SET IDENTITY_INSERT dbo.product OFF;
+SET IDENTITY_INSERT catalog.Product OFF;
 
 -- B：SKU 資料
-SET IDENTITY_INSERT dbo.product_sku ON;
-INSERT INTO dbo.product_sku (
+SET IDENTITY_INSERT catalog.ProductSku ON;
+INSERT INTO catalog.ProductSku (
     sku_id,
     product_id,
     spec1_name,
@@ -1002,11 +1002,11 @@ INSERT INTO dbo.product_sku (
 VALUES
     (1, 1, '顏色', '白色', NULL, NULL, 799.00, 50, 1),
     (2, 2, '顏色', '黑色', '尺寸', 'M', 299.00, 30, 1);
-SET IDENTITY_INSERT dbo.product_sku OFF;
+SET IDENTITY_INSERT catalog.ProductSku OFF;
 
 -- D：付款方式資料
-SET IDENTITY_INSERT dbo.payment_method ON;
-INSERT INTO dbo.payment_method (
+SET IDENTITY_INSERT sales.PaymentMethod ON;
+INSERT INTO sales.PaymentMethod (
     payment_method_id,
     method_code,
     method_name,
@@ -1016,11 +1016,11 @@ INSERT INTO dbo.payment_method (
 VALUES
     (1, 'CREDIT_CARD', '信用卡', SYSDATETIME(), SYSDATETIME()),
     (2, 'LINE_PAY', 'LINE Pay', SYSDATETIME(), SYSDATETIME());
-SET IDENTITY_INSERT dbo.payment_method OFF;
+SET IDENTITY_INSERT sales.PaymentMethod OFF;
 
 -- E：賣家中心資料 - 優惠券資料
-SET IDENTITY_INSERT dbo.coupon ON;
-INSERT INTO dbo.coupon (
+SET IDENTITY_INSERT seller.Coupon ON;
+INSERT INTO seller.Coupon (
     coupon_id,
     seller_id,
     coupon_code,
@@ -1041,22 +1041,22 @@ INSERT INTO dbo.coupon (
 )
 VALUES
     (1, 1, 'SAVE10', '新會員9折券', 'PERCENT', 10.00, 500.00, SYSDATETIME(), DATEADD(day, 30, SYSDATETIME()), 100, 0, 'ALL', NULL, NULL, 'ACTIVE', SYSDATETIME(), SYSDATETIME());
-SET IDENTITY_INSERT dbo.coupon OFF;
+SET IDENTITY_INSERT seller.Coupon OFF;
 ```
 
 ## 修改重點整理
 
-- 將資料表命名統一為單數、小寫 snake_case。
+- 將資料庫物件命名調整為 SQL Server Schema 架構：schema 使用小寫模組名，資料表使用 PascalCase，欄位維持小寫 snake_case。
 - 將識別碼統一改為 `int`，符合 MSSQL 與後端 JPA 的使用習慣。
-- 將 `product_sku` 使用通用規格欄位 `spec1_name`、`spec1_value`、`spec2_name`、`spec2_value`。
-- D 模組改為保留必要快照欄位，`orders` 保存收件資料快照，`order_item` 保存商品、SKU 與主圖快照。
-- 將原本重複型態的訊息結構整理成 `msg_template`、`msg_sample`、`msg` 與 `msg_recipient`，讓訊息樣本、模板與實際收件狀態分離。
-- 新增評價模組 `product_record`、`member_record`，歸類到 F 組員；`review` 僅作為模組名稱，不建立 SQL Schema。
-- 新增 `member_oauth_account` 保存 Google 等第三方登入帳號對照。
-- 新增 `ai_conversation` 保存雲端對話 ID、本地會員與聊天文字檔路徑的對照，暫定由全體組員共同負責。
-- `seller` 商家資料歸類到 E 賣家中心後台模組，B 商品目錄透過 `product.seller_id` 串接賣家。
-- 新增 `seller_ai_sales_analysis` 保存賣家 AI 銷售分析結果，歸類到 E 賣家中心模組，並透過 `seller_id` 串接 `seller`。
-- 客服模組歸類到 F 組員，並統一使用 `service` Schema 管理 `role`、`topic`、`subtheme`、`demand`、`reply`。
+- 將 `catalog.ProductSku` 使用通用規格欄位 `spec1_name`、`spec1_value`、`spec2_name`、`spec2_value`。
+- D 模組改為保留必要快照欄位，`sales.Orders` 保存收件資料快照，`sales.OrderItem` 保存商品、SKU 與主圖快照。
+- 將原本重複型態的訊息結構整理成 `msg.MsgTemplate`、`msg.MsgSample`、`msg.Msg` 與 `msg.MsgRecipient`，讓訊息樣本、模板與實際收件狀態分離。
+- 新增評價模組 `review.ProductRecord`、`review.MemberRecord`，歸類到 F 組員；`review` 作為正式 SQL Server Schema，不使用 `public` 或縮寫 `rev`。
+- 新增 `member.MemberOAuthAccount` 保存 Google 等第三方登入帳號對照。
+- 新增 `ai.AiConversation` 保存雲端對話 ID、本地會員與聊天文字檔路徑的對照，暫定由全體組員共同負責。
+- `seller.Seller` 商家資料歸類到 E 賣家中心後台模組，B 商品目錄透過 `catalog.Product.seller_id` 串接賣家。
+- 新增 `seller.SellerAiSalesAnalysis` 保存賣家 AI 銷售分析結果，歸類到 E 賣家中心模組，並透過 `seller_id` 串接 `seller.Seller`。
+- 客服模組歸類到 F 組員，並統一使用 `service` Schema 管理 `service.Role`、`service.Topic`、`service.Subtheme`、`service.Demand`、`service.Reply`。
 - 補上建表順序，讓建立資料表時可以依順序執行，避免外鍵錯誤。
 - 補上 seed data，方便開發測試與驗證資料關聯。
 
@@ -1067,20 +1067,22 @@ SET IDENTITY_INSERT dbo.coupon OFF;
 - DBML 貼到 dbdiagram.io 後，應產生 35 張資料表。
 - DBML 不額外設定 ERD 表頭顏色，表頭維持 dbdiagram 預設樣式。
 - Review 與 Service 不再作為獨立組員列入責任分配，應歸類到 F 組員。
-- E 賣家中心模組包含 `seller`、`coupon`、`member_coupon`、`seller_ai_sales_analysis`；其中 `coupon` 與 `seller_ai_sales_analysis` 直接以 `seller_id` 串接 `seller`，`member_coupon` 透過 `coupon` 串接賣家。
-- AI 模組 `ai_conversation` 暫定由全體組員共同負責。
-- 資料表命名應統一為單數、小寫 snake_case；客服模組使用 `service` Schema，例如 `service.role`。
-- 不應保留舊訊息表名 `notification_template`、`notification`；訊息相關表應為 `msg_template`、`msg_sample`、`msg`、`msg_recipient`。
+- E 賣家中心模組包含 `seller.Seller`、`seller.Coupon`、`seller.MemberCoupon`、`seller.SellerAiSalesAnalysis`；其中 `seller.Coupon` 與 `seller.SellerAiSalesAnalysis` 直接以 `seller_id` 串接 `seller.Seller`，`seller.MemberCoupon` 透過 `seller.Coupon` 串接賣家。
+- AI 模組 `ai.AiConversation` 暫定由全體組員共同負責。
+- 資料庫命名應使用 SQL Server Schema 架構；不得使用 PostgreSQL 預設 Schema `public`。
+- Schema 使用小寫模組名，資料表使用 PascalCase，例如 member.Member、member.Address、
+eview.ProductRecord。
+- 不應保留舊訊息表名 `notification_template`、`notification`；訊息相關表應為 `msg.MsgTemplate`、`msg.MsgSample`、`msg.Msg`、`msg.MsgRecipient`。
 - 訊息型別欄位統一使用 `msg_type`，不再混用 `mesg_type` 或 `message_type`。
-- `member` 與 `cart` 應為一對一，`cart.member_id` 必須唯一。
-- `cart_item` 只保留 `sku_id`，不保留 `product_id`，並有 `UNIQUE(cart_id, sku_id)`。
-- `category.category_name` 必須為 `NOT NULL + UNIQUE`。
-- `subcategory` 必須有 `UNIQUE(category_id, subcategory_name)`。
-- `product.seller_id` 必須為 `NOT NULL`。
-- `orders` 應保留 `receiver_name`、`receiver_phone`、`shipping_postal_code`、`shipping_city`、`shipping_district`、`shipping_detail_address` 作為下單快照。
-- `order_item` 應保留 `product_name`、`sku_spec`、`product_image_url` 作為下單快照。
-- `review` 只作模組名稱，不建立 SQL Schema；正式表名為 `dbo.product_record`、`dbo.member_record`。
-- MSSQL 建表腳本在空資料庫執行時，應可建立 30 張 `dbo` 資料表與 5 張 `service` Schema 資料表，總計 35 張表。
+- `member.Member` 與 `cart.Cart` 應為一對一，`cart.Cart.member_id` 必須唯一。
+- `cart.CartItem` 只保留 `sku_id`，不保留 `product_id`，並有 `UNIQUE(cart_id, sku_id)`。
+- `catalog.Category.category_name` 必須為 `NOT NULL + UNIQUE`。
+- `catalog.Subcategory` 必須有 `UNIQUE(category_id, subcategory_name)`。
+- `catalog.Product.seller_id` 必須為 `NOT NULL`。
+- `sales.Orders` 應保留 `receiver_name`、`receiver_phone`、`shipping_postal_code`、`shipping_city`、`shipping_district`、`shipping_detail_address` 作為下單快照。
+- `sales.OrderItem` 應保留 `product_name`、`sku_spec`、`product_image_url` 作為下單快照。
+- `review` 作為正式 SQL Server Schema；正式表名為 `review.ProductRecord`、`review.MemberRecord`，不縮寫為 `rev`。
+- MSSQL 建表腳本在空資料庫執行時，應可建立 9 個 Schema 與 35 張資料表。
 - Seed Data 應在建表完成後執行，且至少能建立角色、會員、商家、分類、品牌、商品、SKU、付款方式與優惠券基本測試資料。
 
 ## 1NF / 2NF / 3NF 檢查結果
@@ -1089,22 +1091,22 @@ SET IDENTITY_INSERT dbo.coupon OFF;
 
 - 已符合 1NF。
 - 每一欄位都是單一原子值，不包含多值欄位或巢狀資料。
-- `product_sku` 的規格欄位已改成明確欄位，避免後續因新增規格而頻繁擴增欄位。
+- `catalog.ProductSku` 的規格欄位已改成明確欄位，避免後續因新增規格而頻繁擴增欄位。
 
 ### 2NF（第二正規化）
 
 - 已符合 2NF。
 - 所有非主鍵欄位皆完全相依於整個主鍵。
-- 例如 `member_role` 的 `assigned_at` 完全依賴 `(member_id, role_id)`，沒有部份相依。
+- 例如 `member.MemberRole` 的 `assigned_at` 完全依賴 `(member_id, role_id)`，沒有部份相依。
 
 ### 3NF（第三正規化）
 
 - 已大幅接近並符合 3NF 的核心精神。
 - D 模組保留訂單快照欄位，確保商品或地址資料異動後，歷史訂單仍能顯示下單當下內容。
 - 目前資料關聯皆透過外鍵連結，資料只保留本表應有的屬性。
-- `msg_template`、`msg_sample`、`msg` 與 `msg_recipient` 取代原本重複型別訊息表，避免相同資訊分散在多張表，並保留會員收件狀態。
-- `product_record` 以 `order_item_id` 對應商品評價來源，避免重複保存可由訂單明細取得的商品資料。
-- `member_record` 以 `order_id`、`reviewer_id`、`target_member_id` 描述會員互評來源與對象。
+- `msg.MsgTemplate`、`msg.MsgSample`、`msg.Msg` 與 `msg.MsgRecipient` 取代原本重複型別訊息表，避免相同資訊分散在多張表，並保留會員收件狀態。
+- `review.ProductRecord` 以 `order_item_id` 對應商品評價來源，避免重複保存可由訂單明細取得的商品資料。
+- `review.MemberRecord` 以 `order_id`、`reviewer_id`、`target_member_id` 描述會員互評來源與對象。
 
 ### 最終判斷
 
@@ -1121,7 +1123,25 @@ SET IDENTITY_INSERT dbo.coupon OFF;
 -- 用途：建立 MSSQL 資料表、Schema、PK、FK、UNIQUE、CHECK、DEFAULT 與索引。
 -- 建議：在空資料庫執行；若已有同名資料表，CREATE TABLE 會失敗。
 
-CREATE TABLE dbo.member (
+CREATE SCHEMA member;
+GO
+CREATE SCHEMA seller;
+GO
+CREATE SCHEMA catalog;
+GO
+CREATE SCHEMA cart;
+GO
+CREATE SCHEMA sales;
+GO
+CREATE SCHEMA review;
+GO
+CREATE SCHEMA msg;
+GO
+CREATE SCHEMA ai;
+GO
+CREATE SCHEMA service;
+GO
+CREATE TABLE member.Member (
     member_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_member PRIMARY KEY,
     email varchar(100) NOT NULL CONSTRAINT uq_member_email UNIQUE,
     password_hash varchar(255) NOT NULL,
@@ -1134,9 +1154,9 @@ CREATE TABLE dbo.member (
     updated_at datetime2 NOT NULL CONSTRAINT df_member_updated_at DEFAULT SYSDATETIME()
 );
 
-CREATE TABLE dbo.address (
+CREATE TABLE member.Address (
     address_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_address PRIMARY KEY,
-    member_id int NOT NULL CONSTRAINT fk_address_member FOREIGN KEY REFERENCES dbo.member(member_id),
+    member_id int NOT NULL CONSTRAINT fk_address_member FOREIGN KEY REFERENCES member.Member(member_id),
     receiver_name nvarchar(100) NOT NULL,
     receiver_phone varchar(20) NOT NULL,
     postal_code varchar(10) NULL,
@@ -1148,22 +1168,22 @@ CREATE TABLE dbo.address (
     updated_at datetime2 NOT NULL CONSTRAINT df_address_updated_at DEFAULT SYSDATETIME()
 );
 
-CREATE TABLE dbo.role (
+CREATE TABLE member.Role (
     role_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_role PRIMARY KEY,
     role_name varchar(50) NOT NULL CONSTRAINT uq_role_role_name UNIQUE,
     description nvarchar(100) NULL
 );
 
-CREATE TABLE dbo.member_role (
-    member_id int NOT NULL CONSTRAINT fk_member_role_member FOREIGN KEY REFERENCES dbo.member(member_id),
-    role_id int NOT NULL CONSTRAINT fk_member_role_role FOREIGN KEY REFERENCES dbo.role(role_id),
+CREATE TABLE member.MemberRole (
+    member_id int NOT NULL CONSTRAINT fk_member_role_member FOREIGN KEY REFERENCES member.Member(member_id),
+    role_id int NOT NULL CONSTRAINT fk_member_role_role FOREIGN KEY REFERENCES member.Role(role_id),
     assigned_at datetime2 NOT NULL CONSTRAINT df_member_role_assigned_at DEFAULT SYSDATETIME(),
     CONSTRAINT pk_member_role PRIMARY KEY (member_id, role_id)
 );
 
-CREATE TABLE dbo.member_oauth_account (
+CREATE TABLE member.MemberOAuthAccount (
     oauth_account_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_member_oauth_account PRIMARY KEY,
-    member_id int NOT NULL CONSTRAINT fk_member_oauth_account_member FOREIGN KEY REFERENCES dbo.member(member_id),
+    member_id int NOT NULL CONSTRAINT fk_member_oauth_account_member FOREIGN KEY REFERENCES member.Member(member_id),
     provider varchar(30) NOT NULL,
     provider_user_id varchar(255) NOT NULL,
     provider_email varchar(255) NULL,
@@ -1173,9 +1193,9 @@ CREATE TABLE dbo.member_oauth_account (
     CONSTRAINT uq_member_oauth_member_provider UNIQUE (member_id, provider)
 );
 
-CREATE TABLE dbo.seller (
+CREATE TABLE seller.Seller (
     seller_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_seller PRIMARY KEY,
-    member_id int NOT NULL CONSTRAINT uq_seller_member UNIQUE CONSTRAINT fk_seller_member FOREIGN KEY REFERENCES dbo.member(member_id),
+    member_id int NOT NULL CONSTRAINT uq_seller_member UNIQUE CONSTRAINT fk_seller_member FOREIGN KEY REFERENCES member.Member(member_id),
     store_name varchar(100) NOT NULL,
     store_description varchar(500) NULL,
     store_logo_url varchar(255) NULL,
@@ -1184,28 +1204,28 @@ CREATE TABLE dbo.seller (
     updated_at datetime2 NOT NULL CONSTRAINT df_seller_updated_at DEFAULT SYSDATETIME()
 );
 
-CREATE TABLE dbo.category (
+CREATE TABLE catalog.Category (
     category_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_category PRIMARY KEY,
     category_name nvarchar(100) NOT NULL CONSTRAINT uq_category_name UNIQUE
 );
 
-CREATE TABLE dbo.subcategory (
+CREATE TABLE catalog.Subcategory (
     subcategory_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_subcategory PRIMARY KEY,
-    category_id int NOT NULL CONSTRAINT fk_subcategory_category FOREIGN KEY REFERENCES dbo.category(category_id),
+    category_id int NOT NULL CONSTRAINT fk_subcategory_category FOREIGN KEY REFERENCES catalog.Category(category_id),
     subcategory_name nvarchar(100) NOT NULL,
     CONSTRAINT uq_subcategory_category_name UNIQUE (category_id, subcategory_name)
 );
 
-CREATE TABLE dbo.brand (
+CREATE TABLE catalog.Brand (
     brand_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_brand PRIMARY KEY,
     brand_name nvarchar(100) NOT NULL
 );
 
-CREATE TABLE dbo.product (
+CREATE TABLE catalog.Product (
     product_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_product PRIMARY KEY,
-    seller_id int NOT NULL CONSTRAINT fk_product_seller FOREIGN KEY REFERENCES dbo.seller(seller_id),
-    subcategory_id int NOT NULL CONSTRAINT fk_product_subcategory FOREIGN KEY REFERENCES dbo.subcategory(subcategory_id),
-    brand_id int NOT NULL CONSTRAINT fk_product_brand FOREIGN KEY REFERENCES dbo.brand(brand_id),
+    seller_id int NOT NULL CONSTRAINT fk_product_seller FOREIGN KEY REFERENCES seller.Seller(seller_id),
+    subcategory_id int NOT NULL CONSTRAINT fk_product_subcategory FOREIGN KEY REFERENCES catalog.Subcategory(subcategory_id),
+    brand_id int NOT NULL CONSTRAINT fk_product_brand FOREIGN KEY REFERENCES catalog.Brand(brand_id),
     product_name nvarchar(50) NOT NULL,
     description nvarchar(3000) NULL,
     base_price decimal(10,2) NOT NULL,
@@ -1216,9 +1236,9 @@ CREATE TABLE dbo.product (
     updated_at datetime2 NOT NULL CONSTRAINT df_product_updated_at DEFAULT SYSDATETIME()
 );
 
-CREATE TABLE dbo.product_sku (
+CREATE TABLE catalog.ProductSku (
     sku_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_product_sku PRIMARY KEY,
-    product_id int NOT NULL CONSTRAINT fk_product_sku_product FOREIGN KEY REFERENCES dbo.product(product_id),
+    product_id int NOT NULL CONSTRAINT fk_product_sku_product FOREIGN KEY REFERENCES catalog.Product(product_id),
     spec1_name nvarchar(30) NULL,
     spec1_value nvarchar(50) NULL,
     spec2_name nvarchar(30) NULL,
@@ -1228,40 +1248,40 @@ CREATE TABLE dbo.product_sku (
     status tinyint NOT NULL CONSTRAINT df_product_sku_status DEFAULT 1
 );
 
-CREATE TABLE dbo.product_image (
+CREATE TABLE catalog.ProductImage (
     image_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_product_image PRIMARY KEY,
-    product_id int NOT NULL CONSTRAINT fk_product_image_product FOREIGN KEY REFERENCES dbo.product(product_id),
+    product_id int NOT NULL CONSTRAINT fk_product_image_product FOREIGN KEY REFERENCES catalog.Product(product_id),
     image_url nvarchar(255) NOT NULL,
     sort_order int NOT NULL,
     is_main bit NOT NULL CONSTRAINT df_product_image_is_main DEFAULT 0
 );
 
-CREATE TABLE dbo.cart (
+CREATE TABLE cart.Cart (
     cart_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_cart PRIMARY KEY,
-    member_id int NOT NULL CONSTRAINT uq_cart_member UNIQUE CONSTRAINT fk_cart_member FOREIGN KEY REFERENCES dbo.member(member_id)
+    member_id int NOT NULL CONSTRAINT uq_cart_member UNIQUE CONSTRAINT fk_cart_member FOREIGN KEY REFERENCES member.Member(member_id)
 );
 
-CREATE TABLE dbo.cart_item (
+CREATE TABLE cart.CartItem (
     cart_item_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_cart_item PRIMARY KEY,
-    cart_id int NOT NULL CONSTRAINT fk_cart_item_cart FOREIGN KEY REFERENCES dbo.cart(cart_id),
-    sku_id int NOT NULL CONSTRAINT fk_cart_item_sku FOREIGN KEY REFERENCES dbo.product_sku(sku_id),
+    cart_id int NOT NULL CONSTRAINT fk_cart_item_cart FOREIGN KEY REFERENCES cart.Cart(cart_id),
+    sku_id int NOT NULL CONSTRAINT fk_cart_item_sku FOREIGN KEY REFERENCES catalog.ProductSku(sku_id),
     quantity int NOT NULL CONSTRAINT ck_cart_item_quantity CHECK (quantity > 0),
     CONSTRAINT uq_cart_item_cart_sku UNIQUE (cart_id, sku_id)
 );
 
-CREATE TABLE dbo.favorite (
+CREATE TABLE cart.Favorite (
     favorite_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_favorite PRIMARY KEY,
-    member_id int NOT NULL CONSTRAINT fk_favorite_member FOREIGN KEY REFERENCES dbo.member(member_id),
-    product_id int NOT NULL CONSTRAINT fk_favorite_product FOREIGN KEY REFERENCES dbo.product(product_id),
+    member_id int NOT NULL CONSTRAINT fk_favorite_member FOREIGN KEY REFERENCES member.Member(member_id),
+    product_id int NOT NULL CONSTRAINT fk_favorite_product FOREIGN KEY REFERENCES catalog.Product(product_id),
     CONSTRAINT uq_favorite_member_product UNIQUE (member_id, product_id)
 );
 
-CREATE TABLE dbo.orders (
+CREATE TABLE sales.Orders (
     order_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_orders PRIMARY KEY,
     order_no varchar(30) NOT NULL CONSTRAINT uq_orders_order_no UNIQUE,
-    buyer_id int NOT NULL CONSTRAINT fk_orders_buyer FOREIGN KEY REFERENCES dbo.member(member_id),
-    seller_id int NOT NULL CONSTRAINT fk_orders_seller FOREIGN KEY REFERENCES dbo.seller(seller_id),
-    address_id int NULL CONSTRAINT fk_orders_address FOREIGN KEY REFERENCES dbo.address(address_id),
+    buyer_id int NOT NULL CONSTRAINT fk_orders_buyer FOREIGN KEY REFERENCES member.Member(member_id),
+    seller_id int NOT NULL CONSTRAINT fk_orders_seller FOREIGN KEY REFERENCES seller.Seller(seller_id),
+    address_id int NULL CONSTRAINT fk_orders_address FOREIGN KEY REFERENCES member.Address(address_id),
     receiver_name nvarchar(100) NOT NULL,
     receiver_phone varchar(20) NOT NULL,
     shipping_postal_code varchar(10) NULL,
@@ -1282,11 +1302,11 @@ CREATE TABLE dbo.orders (
     updated_at datetime2 NOT NULL CONSTRAINT df_orders_updated_at DEFAULT SYSDATETIME()
 );
 
-CREATE TABLE dbo.order_item (
+CREATE TABLE sales.OrderItem (
     order_item_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_order_item PRIMARY KEY,
-    order_id int NOT NULL CONSTRAINT fk_order_item_orders FOREIGN KEY REFERENCES dbo.orders(order_id),
-    product_id int NOT NULL CONSTRAINT fk_order_item_product FOREIGN KEY REFERENCES dbo.product(product_id),
-    sku_id int NOT NULL CONSTRAINT fk_order_item_sku FOREIGN KEY REFERENCES dbo.product_sku(sku_id),
+    order_id int NOT NULL CONSTRAINT fk_order_item_orders FOREIGN KEY REFERENCES sales.Orders(order_id),
+    product_id int NOT NULL CONSTRAINT fk_order_item_product FOREIGN KEY REFERENCES catalog.Product(product_id),
+    sku_id int NOT NULL CONSTRAINT fk_order_item_sku FOREIGN KEY REFERENCES catalog.ProductSku(sku_id),
     product_name nvarchar(100) NOT NULL,
     sku_spec nvarchar(200) NULL,
     product_image_url nvarchar(500) NULL,
@@ -1297,7 +1317,7 @@ CREATE TABLE dbo.order_item (
     created_at datetime2 NOT NULL CONSTRAINT df_order_item_created_at DEFAULT SYSDATETIME()
 );
 
-CREATE TABLE dbo.payment_method (
+CREATE TABLE sales.PaymentMethod (
     payment_method_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_payment_method PRIMARY KEY,
     method_code varchar(30) NOT NULL CONSTRAINT uq_payment_method_method_code UNIQUE,
     method_name nvarchar(50) NOT NULL,
@@ -1305,11 +1325,11 @@ CREATE TABLE dbo.payment_method (
     updated_at datetime2 NOT NULL CONSTRAINT df_payment_method_updated_at DEFAULT SYSDATETIME()
 );
 
-CREATE TABLE dbo.payment (
+CREATE TABLE sales.Payment (
     payment_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_payment PRIMARY KEY,
     payment_no varchar(40) NOT NULL CONSTRAINT uq_payment_payment_no UNIQUE,
-    order_id int NOT NULL CONSTRAINT fk_payment_orders FOREIGN KEY REFERENCES dbo.orders(order_id),
-    payment_method_id int NOT NULL CONSTRAINT fk_payment_payment_method FOREIGN KEY REFERENCES dbo.payment_method(payment_method_id),
+    order_id int NOT NULL CONSTRAINT fk_payment_orders FOREIGN KEY REFERENCES sales.Orders(order_id),
+    payment_method_id int NOT NULL CONSTRAINT fk_payment_payment_method FOREIGN KEY REFERENCES sales.PaymentMethod(payment_method_id),
     amount decimal(12,2) NOT NULL,
     status varchar(20) NOT NULL CONSTRAINT df_payment_status DEFAULT 'PENDING',
     transaction_no varchar(100) NULL,
@@ -1319,9 +1339,9 @@ CREATE TABLE dbo.payment (
     updated_at datetime2 NOT NULL CONSTRAINT df_payment_updated_at DEFAULT SYSDATETIME()
 );
 
-CREATE TABLE dbo.shipment (
+CREATE TABLE sales.Shipment (
     shipment_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_shipment PRIMARY KEY,
-    order_id int NOT NULL CONSTRAINT uq_shipment_order UNIQUE CONSTRAINT fk_shipment_orders FOREIGN KEY REFERENCES dbo.orders(order_id),
+    order_id int NOT NULL CONSTRAINT uq_shipment_order UNIQUE CONSTRAINT fk_shipment_orders FOREIGN KEY REFERENCES sales.Orders(order_id),
     carrier_name nvarchar(100) NULL,
     tracking_no varchar(100) NULL,
     status varchar(30) NOT NULL CONSTRAINT df_shipment_status DEFAULT 'PREPARING',
@@ -1333,7 +1353,7 @@ CREATE TABLE dbo.shipment (
     updated_at datetime2 NOT NULL CONSTRAINT df_shipment_updated_at DEFAULT SYSDATETIME()
 );
 
-CREATE TABLE dbo.product_record (
+CREATE TABLE review.ProductRecord (
     product_record_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_product_record PRIMARY KEY,
     order_item_id int NOT NULL,
     reviewer_id int NOT NULL,
@@ -1342,11 +1362,11 @@ CREATE TABLE dbo.product_record (
     created_at datetime2 NOT NULL CONSTRAINT df_product_record_created_at DEFAULT SYSDATETIME(),
     updated_at datetime2 NOT NULL CONSTRAINT df_product_record_updated_at DEFAULT SYSDATETIME(),
     CONSTRAINT uq_product_record_order_item UNIQUE (order_item_id),
-    CONSTRAINT fk_product_record_order_item FOREIGN KEY (order_item_id) REFERENCES dbo.order_item(order_item_id),
-    CONSTRAINT fk_product_record_reviewer FOREIGN KEY (reviewer_id) REFERENCES dbo.member(member_id)
+    CONSTRAINT fk_product_record_order_item FOREIGN KEY (order_item_id) REFERENCES sales.OrderItem(order_item_id),
+    CONSTRAINT fk_product_record_reviewer FOREIGN KEY (reviewer_id) REFERENCES member.Member(member_id)
 );
 
-CREATE TABLE dbo.member_record (
+CREATE TABLE review.MemberRecord (
     member_record_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_member_record PRIMARY KEY,
     order_id int NOT NULL,
     reviewer_id int NOT NULL,
@@ -1356,14 +1376,14 @@ CREATE TABLE dbo.member_record (
     created_at datetime2 NOT NULL CONSTRAINT df_member_record_created_at DEFAULT SYSDATETIME(),
     updated_at datetime2 NOT NULL CONSTRAINT df_member_record_updated_at DEFAULT SYSDATETIME(),
     CONSTRAINT uq_member_record_order_members UNIQUE (order_id, reviewer_id, target_member_id),
-    CONSTRAINT fk_member_record_orders FOREIGN KEY (order_id) REFERENCES dbo.orders(order_id),
-    CONSTRAINT fk_member_record_reviewer FOREIGN KEY (reviewer_id) REFERENCES dbo.member(member_id),
-    CONSTRAINT fk_member_record_target_member FOREIGN KEY (target_member_id) REFERENCES dbo.member(member_id)
+    CONSTRAINT fk_member_record_orders FOREIGN KEY (order_id) REFERENCES sales.Orders(order_id),
+    CONSTRAINT fk_member_record_reviewer FOREIGN KEY (reviewer_id) REFERENCES member.Member(member_id),
+    CONSTRAINT fk_member_record_target_member FOREIGN KEY (target_member_id) REFERENCES member.Member(member_id)
 );
 
-CREATE TABLE dbo.coupon (
+CREATE TABLE seller.Coupon (
     coupon_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_coupon PRIMARY KEY,
-    seller_id int NOT NULL CONSTRAINT fk_coupon_seller FOREIGN KEY REFERENCES dbo.seller(seller_id),
+    seller_id int NOT NULL CONSTRAINT fk_coupon_seller FOREIGN KEY REFERENCES seller.Seller(seller_id),
     coupon_code varchar(100) NOT NULL,
     coupon_name varchar(100) NOT NULL,
     discount_type varchar(30) NOT NULL,
@@ -1374,8 +1394,8 @@ CREATE TABLE dbo.coupon (
     limit_count int NULL,
     used_count int NOT NULL CONSTRAINT df_coupon_used_count DEFAULT 0,
     scope_type varchar(30) NOT NULL,
-    category_id int NULL CONSTRAINT fk_coupon_category FOREIGN KEY REFERENCES dbo.category(category_id),
-    product_id int NULL CONSTRAINT fk_coupon_product FOREIGN KEY REFERENCES dbo.product(product_id),
+    category_id int NULL CONSTRAINT fk_coupon_category FOREIGN KEY REFERENCES catalog.Category(category_id),
+    product_id int NULL CONSTRAINT fk_coupon_product FOREIGN KEY REFERENCES catalog.Product(product_id),
     status varchar(30) NOT NULL,
     created_at datetime2 NOT NULL CONSTRAINT df_coupon_created_at DEFAULT SYSDATETIME(),
     updated_at datetime2 NOT NULL CONSTRAINT df_coupon_updated_at DEFAULT SYSDATETIME(),
@@ -1388,19 +1408,19 @@ CREATE TABLE dbo.coupon (
     CONSTRAINT ck_coupon_limit_count CHECK (limit_count IS NULL OR limit_count > 0)
 );
 
-CREATE TABLE dbo.member_coupon (
+CREATE TABLE seller.MemberCoupon (
     member_coupon_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_member_coupon PRIMARY KEY,
-    coupon_id int NOT NULL CONSTRAINT fk_member_coupon_coupon FOREIGN KEY REFERENCES dbo.coupon(coupon_id),
-    member_id int NOT NULL CONSTRAINT fk_member_coupon_member FOREIGN KEY REFERENCES dbo.member(member_id),
+    coupon_id int NOT NULL CONSTRAINT fk_member_coupon_coupon FOREIGN KEY REFERENCES seller.Coupon(coupon_id),
+    member_id int NOT NULL CONSTRAINT fk_member_coupon_member FOREIGN KEY REFERENCES member.Member(member_id),
     is_used bit NOT NULL CONSTRAINT df_member_coupon_is_used DEFAULT 0,
     used_at datetime2 NULL,
     received_at datetime2 NOT NULL CONSTRAINT df_member_coupon_received_at DEFAULT SYSDATETIME(),
     CONSTRAINT uq_member_coupon UNIQUE (coupon_id, member_id)
 );
 
-CREATE TABLE dbo.seller_ai_sales_analysis (
+CREATE TABLE seller.SellerAiSalesAnalysis (
     analysis_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_seller_ai_sales_analysis PRIMARY KEY,
-    seller_id int NOT NULL CONSTRAINT fk_seller_ai_sales_analysis_seller FOREIGN KEY REFERENCES dbo.seller(seller_id),
+    seller_id int NOT NULL CONSTRAINT fk_seller_ai_sales_analysis_seller FOREIGN KEY REFERENCES seller.Seller(seller_id),
     analysis_period_start date NOT NULL,
     analysis_period_end date NOT NULL,
     revenue_amount decimal(12,2) NOT NULL CONSTRAINT df_seller_ai_sales_analysis_revenue DEFAULT 0,
@@ -1422,16 +1442,16 @@ CREATE TABLE dbo.seller_ai_sales_analysis (
     CONSTRAINT ck_seller_ai_sales_analysis_used_coupon_count CHECK (used_coupon_count >= 0)
 );
 
-CREATE TABLE dbo.msg_template (
+CREATE TABLE msg.MsgTemplate (
     template_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_msg_template PRIMARY KEY,
     role_type char(2) NOT NULL,
     msg_type varchar(50) NOT NULL,
     title nvarchar(50) NOT NULL,
     content nvarchar(500) NOT NULL,
-    coupon_id int NULL CONSTRAINT fk_msg_template_coupon FOREIGN KEY REFERENCES dbo.coupon(coupon_id)
+    coupon_id int NULL CONSTRAINT fk_msg_template_coupon FOREIGN KEY REFERENCES seller.Coupon(coupon_id)
 );
 
-CREATE TABLE dbo.msg_sample (
+CREATE TABLE msg.MsgSample (
     sample_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_msg_sample PRIMARY KEY,
     role_type char(2) NOT NULL,
     msg_type varchar(50) NOT NULL,
@@ -1440,29 +1460,29 @@ CREATE TABLE dbo.msg_sample (
     sample_at datetime2 NOT NULL CONSTRAINT df_msg_sample_sample_at DEFAULT SYSDATETIME()
 );
 
-CREATE TABLE dbo.msg (
+CREATE TABLE msg.Msg (
     msg_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_msg PRIMARY KEY,
-    template_id int NULL CONSTRAINT fk_msg_template FOREIGN KEY REFERENCES dbo.msg_template(template_id),
-    sender_id int NOT NULL CONSTRAINT fk_msg_sender FOREIGN KEY REFERENCES dbo.member(member_id),
+    template_id int NULL CONSTRAINT fk_msg_template FOREIGN KEY REFERENCES msg.MsgTemplate(template_id),
+    sender_id int NOT NULL CONSTRAINT fk_msg_sender FOREIGN KEY REFERENCES member.Member(member_id),
     title nvarchar(200) NOT NULL,
     content nvarchar(5000) NOT NULL,
     created_at datetime2 NOT NULL CONSTRAINT df_msg_created_at DEFAULT SYSDATETIME()
 );
 
-CREATE TABLE dbo.msg_recipient (
+CREATE TABLE msg.MsgRecipient (
     msg_recipient_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_msg_recipient PRIMARY KEY,
-    msg_id int NOT NULL CONSTRAINT fk_msg_recipient_msg FOREIGN KEY REFERENCES dbo.msg(msg_id),
-    member_id int NOT NULL CONSTRAINT fk_msg_recipient_member FOREIGN KEY REFERENCES dbo.member(member_id),
+    msg_id int NOT NULL CONSTRAINT fk_msg_recipient_msg FOREIGN KEY REFERENCES msg.Msg(msg_id),
+    member_id int NOT NULL CONSTRAINT fk_msg_recipient_member FOREIGN KEY REFERENCES member.Member(member_id),
     is_read bit NOT NULL CONSTRAINT df_msg_recipient_is_read DEFAULT 0,
     read_at datetime2 NULL,
     delivered_at datetime2 NOT NULL CONSTRAINT df_msg_recipient_delivered_at DEFAULT SYSDATETIME(),
     CONSTRAINT uq_msg_recipient UNIQUE (msg_id, member_id)
 );
 
-CREATE TABLE dbo.ai_conversation (
+CREATE TABLE ai.AiConversation (
     conversation_id int IDENTITY(1,1) NOT NULL CONSTRAINT pk_ai_conversation PRIMARY KEY,
     cloud_conversation_id varchar(255) NOT NULL,
-    member_id int NOT NULL CONSTRAINT fk_ai_conversation_member FOREIGN KEY REFERENCES dbo.member(member_id),
+    member_id int NOT NULL CONSTRAINT fk_ai_conversation_member FOREIGN KEY REFERENCES member.Member(member_id),
     provider varchar(50) NOT NULL,
     log_file_path nvarchar(500) NOT NULL,
     created_at datetime2 NOT NULL CONSTRAINT df_ai_conversation_created_at DEFAULT SYSDATETIME(),
@@ -1470,22 +1490,19 @@ CREATE TABLE dbo.ai_conversation (
     CONSTRAINT uq_ai_conversation_cloud_id UNIQUE (provider, cloud_conversation_id)
 );
 
-CREATE SCHEMA service;
-GO
-
-CREATE TABLE service.role (
+CREATE TABLE service.Role (
     service_role_id int NOT NULL CONSTRAINT pk_service_role PRIMARY KEY,
     role_name varchar(50) NOT NULL CHECK (role_name IN ('customer', 'seller'))
 );
 
-CREATE TABLE service.topic (
+CREATE TABLE service.Topic (
     topic_id char(1) NOT NULL CONSTRAINT pk_service_topic PRIMARY KEY,
     role_name varchar(50) NOT NULL CHECK (role_name IN ('customer', 'seller')),
     topic nvarchar(50) NULL,
     topic_enter nvarchar(100) NULL
 );
 
-CREATE TABLE service.subtheme (
+CREATE TABLE service.Subtheme (
     subtheme_id int NOT NULL CONSTRAINT pk_service_subtheme PRIMARY KEY,
     role_name varchar(50) NOT NULL CHECK (role_name IN ('customer', 'seller')),
     topic nvarchar(50) NULL,
@@ -1493,7 +1510,7 @@ CREATE TABLE service.subtheme (
     subtheme_enter nvarchar(100) NULL
 );
 
-CREATE TABLE service.demand (
+CREATE TABLE service.Demand (
     demand_id int NOT NULL CONSTRAINT pk_service_demand PRIMARY KEY,
     role_name varchar(50) NOT NULL CHECK (role_name IN ('customer', 'seller')),
     subtheme nvarchar(50) NULL,
@@ -1501,7 +1518,7 @@ CREATE TABLE service.demand (
     demand_enter nvarchar(100) NULL
 );
 
-CREATE TABLE service.reply (
+CREATE TABLE service.Reply (
     sys_reply_id int NOT NULL CONSTRAINT pk_service_reply PRIMARY KEY,
     role_name varchar(50) NOT NULL CHECK (role_name IN ('customer', 'seller')),
     demand nvarchar(50) NULL,
@@ -1509,52 +1526,52 @@ CREATE TABLE service.reply (
     reply_enter nvarchar(100) NULL
 );
 
-CREATE INDEX ix_member_email ON dbo.member(email);
-CREATE INDEX ix_address_member_id ON dbo.address(member_id);
-CREATE INDEX ix_subcategory_category_id ON dbo.subcategory(category_id);
-CREATE INDEX ix_product_seller_id ON dbo.product(seller_id);
-CREATE INDEX ix_product_subcategory_id ON dbo.product(subcategory_id);
-CREATE INDEX ix_product_brand_id ON dbo.product(brand_id);
-CREATE INDEX ix_product_sku_product_id ON dbo.product_sku(product_id);
-CREATE INDEX ix_product_image_product_id ON dbo.product_image(product_id);
-CREATE INDEX ix_cart_item_cart_id ON dbo.cart_item(cart_id);
-CREATE INDEX ix_cart_item_sku_id ON dbo.cart_item(sku_id);
-CREATE INDEX ix_favorite_member_id ON dbo.favorite(member_id);
-CREATE INDEX ix_favorite_product_id ON dbo.favorite(product_id);
-CREATE INDEX ix_orders_buyer_id ON dbo.orders(buyer_id);
-CREATE INDEX ix_orders_seller_id ON dbo.orders(seller_id);
-CREATE INDEX ix_orders_status ON dbo.orders(status);
-CREATE INDEX ix_orders_buyer_created_at ON dbo.orders(buyer_id, created_at);
-CREATE INDEX ix_orders_seller_status_created_at ON dbo.orders(seller_id, status, created_at);
-CREATE INDEX ix_order_item_order_id ON dbo.order_item(order_id);
-CREATE INDEX ix_order_item_product_id ON dbo.order_item(product_id);
-CREATE INDEX ix_order_item_sku_id ON dbo.order_item(sku_id);
-CREATE INDEX ix_order_item_is_reviewed ON dbo.order_item(is_reviewed);
-CREATE INDEX ix_payment_order_id ON dbo.payment(order_id);
-CREATE INDEX ix_payment_payment_method_id ON dbo.payment(payment_method_id);
-CREATE INDEX ix_payment_status ON dbo.payment(status);
-CREATE INDEX ix_payment_order_status ON dbo.payment(order_id, status);
-CREATE INDEX ix_shipment_status ON dbo.shipment(status);
-CREATE INDEX ix_shipment_tracking_no ON dbo.shipment(tracking_no);
-CREATE INDEX ix_product_record_reviewer_id ON dbo.product_record(reviewer_id);
-CREATE INDEX ix_member_record_order_id ON dbo.member_record(order_id);
-CREATE INDEX ix_member_record_reviewer_id ON dbo.member_record(reviewer_id);
-CREATE INDEX ix_member_record_target_member_id ON dbo.member_record(target_member_id);
-CREATE INDEX ix_coupon_seller_id ON dbo.coupon(seller_id);
-CREATE INDEX ix_coupon_category_id ON dbo.coupon(category_id);
-CREATE INDEX ix_coupon_product_id ON dbo.coupon(product_id);
-CREATE INDEX ix_coupon_status ON dbo.coupon(status);
-CREATE INDEX ix_member_coupon_coupon_id ON dbo.member_coupon(coupon_id);
-CREATE INDEX ix_member_coupon_member_id ON dbo.member_coupon(member_id);
-CREATE INDEX ix_msg_template_coupon_id ON dbo.msg_template(coupon_id);
-CREATE INDEX ix_msg_member_id ON dbo.msg(sender_id);
-CREATE INDEX ix_msg_template_id ON dbo.msg(template_id);
-CREATE INDEX ix_msg_recipient_msg_id ON dbo.msg_recipient(msg_id);
-CREATE INDEX ix_msg_recipient_member_id ON dbo.msg_recipient(member_id);
-CREATE INDEX ix_member_oauth_account_member_id ON dbo.member_oauth_account(member_id);
-CREATE INDEX ix_ai_conversation_member_id ON dbo.ai_conversation(member_id);
-CREATE INDEX ix_seller_ai_sales_analysis_seller_generated ON dbo.seller_ai_sales_analysis(seller_id, generated_at DESC);
-CREATE INDEX ix_seller_ai_sales_analysis_period ON dbo.seller_ai_sales_analysis(seller_id, analysis_period_start, analysis_period_end);
+CREATE INDEX ix_member_email ON member.Member(email);
+CREATE INDEX ix_address_member_id ON member.Address(member_id);
+CREATE INDEX ix_subcategory_category_id ON catalog.Subcategory(category_id);
+CREATE INDEX ix_product_seller_id ON catalog.Product(seller_id);
+CREATE INDEX ix_product_subcategory_id ON catalog.Product(subcategory_id);
+CREATE INDEX ix_product_brand_id ON catalog.Product(brand_id);
+CREATE INDEX ix_product_sku_product_id ON catalog.ProductSku(product_id);
+CREATE INDEX ix_product_image_product_id ON catalog.ProductImage(product_id);
+CREATE INDEX ix_cart_item_cart_id ON cart.CartItem(cart_id);
+CREATE INDEX ix_cart_item_sku_id ON cart.CartItem(sku_id);
+CREATE INDEX ix_favorite_member_id ON cart.Favorite(member_id);
+CREATE INDEX ix_favorite_product_id ON cart.Favorite(product_id);
+CREATE INDEX ix_orders_buyer_id ON sales.Orders(buyer_id);
+CREATE INDEX ix_orders_seller_id ON sales.Orders(seller_id);
+CREATE INDEX ix_orders_status ON sales.Orders(status);
+CREATE INDEX ix_orders_buyer_created_at ON sales.Orders(buyer_id, created_at);
+CREATE INDEX ix_orders_seller_status_created_at ON sales.Orders(seller_id, status, created_at);
+CREATE INDEX ix_order_item_order_id ON sales.OrderItem(order_id);
+CREATE INDEX ix_order_item_product_id ON sales.OrderItem(product_id);
+CREATE INDEX ix_order_item_sku_id ON sales.OrderItem(sku_id);
+CREATE INDEX ix_order_item_is_reviewed ON sales.OrderItem(is_reviewed);
+CREATE INDEX ix_payment_order_id ON sales.Payment(order_id);
+CREATE INDEX ix_payment_payment_method_id ON sales.Payment(payment_method_id);
+CREATE INDEX ix_payment_status ON sales.Payment(status);
+CREATE INDEX ix_payment_order_status ON sales.Payment(order_id, status);
+CREATE INDEX ix_shipment_status ON sales.Shipment(status);
+CREATE INDEX ix_shipment_tracking_no ON sales.Shipment(tracking_no);
+CREATE INDEX ix_product_record_reviewer_id ON review.ProductRecord(reviewer_id);
+CREATE INDEX ix_member_record_order_id ON review.MemberRecord(order_id);
+CREATE INDEX ix_member_record_reviewer_id ON review.MemberRecord(reviewer_id);
+CREATE INDEX ix_member_record_target_member_id ON review.MemberRecord(target_member_id);
+CREATE INDEX ix_coupon_seller_id ON seller.Coupon(seller_id);
+CREATE INDEX ix_coupon_category_id ON seller.Coupon(category_id);
+CREATE INDEX ix_coupon_product_id ON seller.Coupon(product_id);
+CREATE INDEX ix_coupon_status ON seller.Coupon(status);
+CREATE INDEX ix_member_coupon_coupon_id ON seller.MemberCoupon(coupon_id);
+CREATE INDEX ix_member_coupon_member_id ON seller.MemberCoupon(member_id);
+CREATE INDEX ix_msg_template_coupon_id ON msg.MsgTemplate(coupon_id);
+CREATE INDEX ix_msg_member_id ON msg.Msg(sender_id);
+CREATE INDEX ix_msg_template_id ON msg.Msg(template_id);
+CREATE INDEX ix_msg_recipient_msg_id ON msg.MsgRecipient(msg_id);
+CREATE INDEX ix_msg_recipient_member_id ON msg.MsgRecipient(member_id);
+CREATE INDEX ix_member_oauth_account_member_id ON member.MemberOAuthAccount(member_id);
+CREATE INDEX ix_ai_conversation_member_id ON ai.AiConversation(member_id);
+CREATE INDEX ix_seller_ai_sales_analysis_seller_generated ON seller.SellerAiSalesAnalysis(seller_id, generated_at DESC);
+CREATE INDEX ix_seller_ai_sales_analysis_period ON seller.SellerAiSalesAnalysis(seller_id, analysis_period_start, analysis_period_end);
 ```
 
 ## 表總數統計
@@ -1563,11 +1580,11 @@ CREATE INDEX ix_seller_ai_sales_analysis_period ON dbo.seller_ai_sales_analysis(
 
 | 模組 / 組員                       | 資料表                                                                                                                                                                          | 小計 |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
-| A：會員與帳號模組                 | `member`, `address`, `role`, `member_role`, `member_oauth_account`                                                                                                              | 5    |
-| B：商品目錄模組                   | `category`, `subcategory`, `brand`, `product`, `product_sku`, `product_image`                                                                                                   | 6    |
-| C：購物車與收藏模組               | `cart`, `cart_item`, `favorite`                                                                                                                                                 | 3    |
-| D：訂單、付款與物流模組           | `orders`, `order_item`, `payment_method`, `payment`, `shipment`                                                                                                                 | 5    |
-| E：賣家中心模組                   | `seller`, `coupon`, `member_coupon`, `seller_ai_sales_analysis`                                                                                                                  | 4    |
-| F：通知、評價與客服模組           | `msg_template`, `msg_sample`, `msg`, `msg_recipient`, `product_record`, `member_record`, `service.role`, `service.topic`, `service.subtheme`, `service.demand`, `service.reply` | 11   |
-| 全體組員（暫定）：AI 模組         | `ai_conversation`                                                                                                                                                               | 1    |
+| A：會員與帳號模組                 | `member.Member`, `member.Address`, `member.Role`, `member.MemberRole`, `member.MemberOAuthAccount`                                                                                                              | 5    |
+| B：商品目錄模組                   | `catalog.Category`, `catalog.Subcategory`, `catalog.Brand`, `catalog.Product`, `catalog.ProductSku`, `catalog.ProductImage`                                                                                                   | 6    |
+| C：購物車與收藏模組               | `cart.Cart`, `cart.CartItem`, `cart.Favorite`                                                                                                                                                 | 3    |
+| D：訂單、付款與物流模組           | `sales.Orders`, `sales.OrderItem`, `sales.PaymentMethod`, `sales.Payment`, `sales.Shipment`                                                                                                                 | 5    |
+| E：賣家中心模組                   | `seller.Seller`, `seller.Coupon`, `seller.MemberCoupon`, `seller.SellerAiSalesAnalysis`                                                                                                                  | 4    |
+| F：通知、評價與客服模組           | `msg.MsgTemplate`, `msg.MsgSample`, `msg.Msg`, `msg.MsgRecipient`, `review.ProductRecord`, `review.MemberRecord`, `service.Role`, `service.Topic`, `service.Subtheme`, `service.Demand`, `service.Reply` | 11   |
+| 全體組員（暫定）：AI 模組         | `ai.AiConversation`                                                                                                                                                               | 1    |
 | 總計                              | A-F 小計 34 張，AI 全體暫定負責 1 張                                                                                                                                            | 35   |
