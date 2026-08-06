@@ -1198,3 +1198,679 @@ ROLLBACK TRANSACTION;
 10. 說明 `WHERE` 與 `HAVING`、`INNER JOIN` 與 `LEFT JOIN` 的差別。
 
 完成這 10 題，就已掌握本專題大部分會用到的 MSSQL 核心語法。
+
+---
+
+## 23. E賣家中心資料庫完整筆記
+
+> 這一章是給 E：賣家中心模組使用的專屬筆記。你的工作內容主要看 `seller` schema，核心表共有 4 張：`seller.Seller`、`seller.Coupon`、`seller.MemberCoupon`、`seller.SellerAiSalesAnalysis`。另外會大量讀取 B 模組商品表、D 模組訂單表，因為賣家中心要顯示商品、訂單、優惠券與 AI 銷售分析。
+
+### 23.1 先用一句話看懂 E賣家中心
+
+```text
+member.Member
+  └─ seller.Seller
+       ├─ catalog.Product
+       │    ├─ catalog.ProductSku
+       │    └─ catalog.ProductImage
+       ├─ sales.Orders
+       │    └─ sales.OrderItem
+       ├─ seller.Coupon
+       │    └─ seller.MemberCoupon
+       └─ seller.SellerAiSalesAnalysis
+```
+
+白話理解：
+
+- `member.Member` 是平台會員帳號。
+- `seller.Seller` 是「會員成為賣家後的商店資料」。
+- `catalog.Product` 是賣家上架的商品。
+- `sales.Orders` 是買家向這個賣家下的訂單。
+- `seller.Coupon` 是賣家建立的優惠券。
+- `seller.MemberCoupon` 是會員領取優惠券與是否使用的紀錄。
+- `seller.SellerAiSalesAnalysis` 是系統或 AI 幫賣家產生的銷售分析結果。
+
+所以你做 E賣家中心時，不是只看 E 模組自己的 4 張表；實際頁面會連到商品、訂單、會員資料一起查。
+
+### 23.2 E模組資料表總覽
+
+| 資料表 | 中文名稱 | 主要用途 | 你要記住的主鍵 |
+| ------ | -------- | -------- | -------------- |
+| `seller.Seller` | 商家資料表 | 記錄哪個會員是賣家、店名、商店狀態 | `seller_id` |
+| `seller.Coupon` | 優惠券表 | 賣家建立優惠券、折扣、期間、適用範圍 | `coupon_id` |
+| `seller.MemberCoupon` | 會員優惠券領取紀錄 | 哪個會員領了哪張優惠券、是否已使用 | `member_coupon_id` |
+| `seller.SellerAiSalesAnalysis` | AI 銷售分析表 | 儲存某賣家某段期間的營收、訂單、商品、優惠券與 AI 建議 | `analysis_id` |
+
+### 23.3 `seller.Seller` 商家資料表
+
+這張表代表「會員開店後的商家身份」。
+
+重要欄位：
+
+| 欄位 | 型別 | 意義 |
+| ---- | ---- | ---- |
+| `seller_id` | `int IDENTITY` | 商家流水號，主鍵。其他表要找商家都接這個欄位。 |
+| `member_id` | `int` | 對應 `member.Member.member_id`，表示這間店是哪個會員開的。 |
+| `store_name` | `varchar(100)` | 店名。 |
+| `store_description` | `varchar(500)` | 商店介紹。 |
+| `store_logo_url` | `varchar(255)` | 商店 Logo 圖片網址。 |
+| `status` | `varchar(30)` | 商家狀態，例如審核中、啟用、停用。 |
+| `created_at` | `datetime2` | 建立時間。 |
+| `updated_at` | `datetime2` | 更新時間。 |
+
+關鍵約束：
+
+```sql
+member_id int NOT NULL
+    CONSTRAINT uq_seller_member UNIQUE
+    CONSTRAINT fk_seller_member FOREIGN KEY REFERENCES member.Member(member_id)
+```
+
+白話：
+
+- 一個會員最多只能對應一個賣家資料，因為 `member_id` 有 `UNIQUE`。
+- 賣家一定要先是會員，因為 `member_id` 是外鍵。
+- 後台登入時通常會先拿目前登入者的 `member_id`，再查出他的 `seller_id`。
+
+常用查詢：
+
+```sql
+-- 用登入會員 ID 找賣家資料
+SELECT
+    seller_id,
+    member_id,
+    store_name,
+    store_description,
+    store_logo_url,
+    status,
+    created_at,
+    updated_at
+FROM seller.Seller
+WHERE member_id = @member_id;
+```
+
+### 23.4 `seller.Coupon` 優惠券表
+
+這張表代表「賣家建立的優惠券」。每一張優惠券都屬於某一個賣家。
+
+重要欄位：
+
+| 欄位 | 型別 | 意義 |
+| ---- | ---- | ---- |
+| `coupon_id` | `int IDENTITY` | 優惠券主鍵。 |
+| `seller_id` | `int` | 這張優惠券屬於哪個賣家，接 `seller.Seller.seller_id`。 |
+| `coupon_code` | `varchar(100)` | 優惠券代碼，例如 `NEW100`。 |
+| `coupon_name` | `varchar(100)` | 優惠券名稱，例如新會員折價券。 |
+| `discount_type` | `varchar(30)` | 折扣類型，只能是 `PERCENT` 或 `AMOUNT`。 |
+| `discount_value` | `decimal(18,2)` | 折扣數值。百分比可能是 10，金額可能是 100。 |
+| `min_purchase_amount` | `decimal(18,2)` | 最低消費門檻，可為 NULL。 |
+| `start_at` | `datetime2` | 優惠券開始時間。 |
+| `end_at` | `datetime2` | 優惠券結束時間。 |
+| `limit_count` | `int` | 可領取或可使用上限，NULL 表示不限制。 |
+| `used_count` | `int` | 已使用次數，預設 0。 |
+| `scope_type` | `varchar(30)` | 適用範圍，只能是 `ALL`、`CATEGORY`、`PRODUCT`。 |
+| `category_id` | `int` | 如果優惠券只適用某分類，接 `catalog.Category.category_id`。 |
+| `product_id` | `int` | 如果優惠券只適用某商品，接 `catalog.Product.product_id`。 |
+| `status` | `varchar(30)` | 優惠券狀態，只能是 `DRAFT`、`ACTIVE`、`DISABLED`、`EXPIRED`。 |
+| `created_at` | `datetime2` | 建立時間。 |
+| `updated_at` | `datetime2` | 更新時間。 |
+
+關鍵約束：
+
+```sql
+CONSTRAINT uq_coupon_seller_code UNIQUE (seller_id, coupon_code),
+CONSTRAINT ck_coupon_valid_time CHECK (end_at > start_at),
+CONSTRAINT ck_coupon_discount_type CHECK (discount_type IN ('PERCENT', 'AMOUNT')),
+CONSTRAINT ck_coupon_scope_type CHECK (scope_type IN ('ALL', 'CATEGORY', 'PRODUCT')),
+CONSTRAINT ck_coupon_status CHECK (status IN ('DRAFT', 'ACTIVE', 'DISABLED', 'EXPIRED')),
+CONSTRAINT ck_coupon_discount_value CHECK (discount_value > 0),
+CONSTRAINT ck_coupon_limit_count CHECK (limit_count IS NULL OR limit_count > 0)
+```
+
+白話：
+
+- 同一個賣家不能建立兩張相同代碼的優惠券，因為 `(seller_id, coupon_code)` 是唯一。
+- 結束時間一定要晚於開始時間。
+- 折扣值一定要大於 0。
+- 使用上限如果有填，就必須大於 0；如果不限制就填 NULL。
+- `scope_type = 'ALL'`：全館適用，通常 `category_id`、`product_id` 都是 NULL。
+- `scope_type = 'CATEGORY'`：指定分類適用，通常要填 `category_id`。
+- `scope_type = 'PRODUCT'`：指定商品適用，通常要填 `product_id`。
+
+常用查詢：
+
+```sql
+-- 查某賣家的優惠券列表
+SELECT
+    coupon_id,
+    coupon_code,
+    coupon_name,
+    discount_type,
+    discount_value,
+    min_purchase_amount,
+    start_at,
+    end_at,
+    limit_count,
+    used_count,
+    scope_type,
+    category_id,
+    product_id,
+    status
+FROM seller.Coupon
+WHERE seller_id = @seller_id
+ORDER BY created_at DESC;
+```
+
+```sql
+-- 查目前有效中的優惠券
+SELECT *
+FROM seller.Coupon
+WHERE seller_id = @seller_id
+  AND status = 'ACTIVE'
+  AND SYSDATETIME() >= start_at
+  AND SYSDATETIME() < end_at
+  AND (limit_count IS NULL OR used_count < limit_count);
+```
+
+### 23.5 `seller.MemberCoupon` 會員優惠券領取紀錄
+
+這張表代表「某會員領了某張優惠券」。優惠券本體在 `seller.Coupon`，領取紀錄在 `seller.MemberCoupon`。
+
+重要欄位：
+
+| 欄位 | 型別 | 意義 |
+| ---- | ---- | ---- |
+| `member_coupon_id` | `int IDENTITY` | 領券紀錄主鍵。 |
+| `coupon_id` | `int` | 領取哪張優惠券，接 `seller.Coupon.coupon_id`。 |
+| `member_id` | `int` | 哪個會員領取，接 `member.Member.member_id`。 |
+| `is_used` | `bit` | 是否已使用，0 是未使用，1 是已使用。 |
+| `used_at` | `datetime2` | 使用時間，未使用時通常是 NULL。 |
+| `received_at` | `datetime2` | 領取時間。 |
+
+關鍵約束：
+
+```sql
+CONSTRAINT uq_member_coupon UNIQUE (coupon_id, member_id)
+```
+
+白話：
+
+- 同一個會員不能重複領同一張優惠券。
+- 要查某會員可用優惠券時，要從 `MemberCoupon` 接回 `Coupon`。
+- 優惠券被使用時，通常要把 `is_used` 改成 1，並寫入 `used_at`。
+- `used_count` 在 `seller.Coupon`，是整張優惠券被使用的總次數；`is_used` 在 `seller.MemberCoupon`，是某一個會員這張券有沒有用掉。
+
+常用查詢：
+
+```sql
+-- 查會員已領且還沒使用的有效優惠券
+SELECT
+    mc.member_coupon_id,
+    mc.member_id,
+    mc.is_used,
+    mc.received_at,
+    c.coupon_id,
+    c.coupon_code,
+    c.coupon_name,
+    c.discount_type,
+    c.discount_value,
+    c.min_purchase_amount,
+    c.end_at
+FROM seller.MemberCoupon AS mc
+INNER JOIN seller.Coupon AS c
+    ON c.coupon_id = mc.coupon_id
+WHERE mc.member_id = @member_id
+  AND mc.is_used = 0
+  AND c.status = 'ACTIVE'
+  AND SYSDATETIME() >= c.start_at
+  AND SYSDATETIME() < c.end_at
+ORDER BY c.end_at ASC;
+```
+
+### 23.6 `seller.SellerAiSalesAnalysis` AI 銷售分析表
+
+這張表是你 E賣家中心最需要懂的資料表之一。它不是原始訂單資料，而是「把某段期間的銷售統計與 AI 文字結論存起來」。
+
+重要欄位：
+
+| 欄位 | 型別 | 意義 |
+| ---- | ---- | ---- |
+| `analysis_id` | `int IDENTITY` | AI 分析紀錄主鍵。 |
+| `seller_id` | `int` | 這份分析屬於哪個賣家。 |
+| `analysis_period_start` | `date` | 分析區間開始日。 |
+| `analysis_period_end` | `date` | 分析區間結束日。 |
+| `revenue_amount` | `decimal(12,2)` | 該期間營收金額，預設 0。 |
+| `order_count` | `int` | 該期間訂單數，預設 0。 |
+| `product_count` | `int` | 商品數量或分析範圍內商品數，預設 0。 |
+| `used_coupon_count` | `int` | 該期間使用優惠券次數，預設 0。 |
+| `top_product_summary` | `nvarchar(500)` | 熱銷商品摘要。 |
+| `coupon_summary` | `nvarchar(500)` | 優惠券使用摘要。 |
+| `risk_summary` | `nvarchar(500)` | 風險提醒，例如待出貨過多、庫存偏低。 |
+| `ai_summary` | `nvarchar(1000)` | AI 分析總結，必填。 |
+| `ai_recommendation` | `nvarchar(1000)` | AI 建議，可為 NULL。 |
+| `model_name` | `varchar(100)` | 使用的 AI 模型名稱，例如 `gpt-5`。 |
+| `generated_at` | `datetime2` | AI 分析產生時間。 |
+| `created_at` | `datetime2` | 資料列建立時間。 |
+
+關鍵約束：
+
+```sql
+CONSTRAINT ck_seller_ai_sales_analysis_period
+    CHECK (analysis_period_end >= analysis_period_start),
+CONSTRAINT ck_seller_ai_sales_analysis_revenue
+    CHECK (revenue_amount >= 0),
+CONSTRAINT ck_seller_ai_sales_analysis_order_count
+    CHECK (order_count >= 0),
+CONSTRAINT ck_seller_ai_sales_analysis_product_count
+    CHECK (product_count >= 0),
+CONSTRAINT ck_seller_ai_sales_analysis_used_coupon_count
+    CHECK (used_coupon_count >= 0)
+```
+
+白話：
+
+- 分析結束日不能早於開始日。
+- 營收、訂單數、商品數、優惠券使用數都不能是負數。
+- `ai_summary` 必填，因為這張表存在的目的就是保存 AI 分析結果。
+- Dashboard 如果要顯示最新分析，通常查同一賣家 `generated_at` 最大的那筆。
+
+常用查詢：
+
+```sql
+-- Dashboard 讀取某賣家的最新 AI 銷售分析
+SELECT TOP (1)
+    analysis_id,
+    seller_id,
+    analysis_period_start,
+    analysis_period_end,
+    revenue_amount,
+    order_count,
+    product_count,
+    used_coupon_count,
+    top_product_summary,
+    coupon_summary,
+    risk_summary,
+    ai_summary,
+    ai_recommendation,
+    model_name,
+    generated_at
+FROM seller.SellerAiSalesAnalysis
+WHERE seller_id = @seller_id
+ORDER BY generated_at DESC;
+```
+
+```sql
+-- 查某賣家某段期間的 AI 分析歷史
+SELECT
+    analysis_id,
+    analysis_period_start,
+    analysis_period_end,
+    revenue_amount,
+    order_count,
+    used_coupon_count,
+    generated_at
+FROM seller.SellerAiSalesAnalysis
+WHERE seller_id = @seller_id
+  AND analysis_period_start >= @start_date
+  AND analysis_period_end <= @end_date
+ORDER BY generated_at DESC;
+```
+
+### 23.7 AI 銷售分析資料從哪裡來
+
+`SellerAiSalesAnalysis` 是結果表；它的數字通常從這些表統計出來：
+
+| 分析欄位 | 來源表 | 計算概念 |
+| -------- | ------ | -------- |
+| `revenue_amount` | `sales.Orders` | 該賣家已付款、已出貨或已完成訂單的 `total_amount` 加總。 |
+| `order_count` | `sales.Orders` | 該賣家在分析期間內的訂單筆數。 |
+| `product_count` | `catalog.Product` | 該賣家的商品數量，或期間內有銷售的商品數。 |
+| `used_coupon_count` | `seller.MemberCoupon` + `seller.Coupon` | 該賣家的優惠券被使用次數。 |
+| `top_product_summary` | `sales.OrderItem` + `catalog.Product` | 統計賣得最多或營收最高的商品後整理成文字。 |
+| `coupon_summary` | `seller.Coupon` + `seller.MemberCoupon` | 統計優惠券使用狀況後整理成文字。 |
+| `risk_summary` | `sales.Orders` + `catalog.ProductSku` | 例如待出貨訂單過多、熱銷商品庫存不足。 |
+| `ai_summary` / `ai_recommendation` | 後端或 AI 服務 | 把統計數字與摘要交給 AI 產生文字後存入。 |
+
+範例：先算賣家期間營收與訂單數。
+
+```sql
+DECLARE @seller_id int = 1;
+DECLARE @start_date date = '2026-08-01';
+DECLARE @end_date date = '2026-08-07';
+
+SELECT
+    revenue_amount = COALESCE(SUM(o.total_amount), 0),
+    order_count = COUNT(*)
+FROM sales.Orders AS o
+WHERE o.seller_id = @seller_id
+  AND o.status IN ('PAID', 'SHIPPED', 'COMPLETED')
+  AND o.created_at >= @start_date
+  AND o.created_at < DATEADD(day, 1, @end_date);
+```
+
+範例：查熱銷商品。
+
+```sql
+SELECT TOP (5)
+    oi.product_id,
+    oi.product_name,
+    sold_quantity = SUM(oi.quantity),
+    revenue = SUM(oi.subtotal)
+FROM sales.Orders AS o
+INNER JOIN sales.OrderItem AS oi
+    ON oi.order_id = o.order_id
+WHERE o.seller_id = @seller_id
+  AND o.status IN ('PAID', 'SHIPPED', 'COMPLETED')
+  AND o.created_at >= @start_date
+  AND o.created_at < DATEADD(day, 1, @end_date)
+GROUP BY oi.product_id, oi.product_name
+ORDER BY sold_quantity DESC, revenue DESC;
+```
+
+範例：統計優惠券使用次數。
+
+```sql
+SELECT
+    used_coupon_count = COUNT(*)
+FROM seller.MemberCoupon AS mc
+INNER JOIN seller.Coupon AS c
+    ON c.coupon_id = mc.coupon_id
+WHERE c.seller_id = @seller_id
+  AND mc.is_used = 1
+  AND mc.used_at >= @start_date
+  AND mc.used_at < DATEADD(day, 1, @end_date);
+```
+
+### 23.8 E賣家中心常見頁面對應資料表
+
+| 頁面 | 主要資料表 | 說明 |
+| ---- | ---------- | ---- |
+| 賣家 Dashboard | `seller.Seller`, `sales.Orders`, `catalog.Product`, `seller.SellerAiSalesAnalysis` | 顯示店鋪資訊、營收、訂單數、AI 建議。 |
+| 商品管理 | `catalog.Product`, `catalog.ProductSku`, `catalog.ProductImage` | 雖然屬於 B 模組，但賣家中心會依 `seller_id` 管理自己的商品。 |
+| 訂單管理 | `sales.Orders`, `sales.OrderItem`, `sales.Shipment`, `sales.Payment` | 雖然屬於 D 模組，但賣家中心會依 `seller_id` 查詢與更新訂單狀態。 |
+| 優惠券管理 | `seller.Coupon`, `seller.MemberCoupon` | 建立優惠券、查領取紀錄、查使用狀況。 |
+| AI 銷售分析 | `seller.SellerAiSalesAnalysis` 加上訂單、商品、優惠券統計 | 保存 AI 產生的分析文字與建議。 |
+| 商店資料設定 | `seller.Seller` | 更新店名、介紹、Logo、狀態。 |
+
+### 23.9 E賣家中心資料庫關聯重點
+
+```text
+member.Member.member_id
+  = seller.Seller.member_id
+
+seller.Seller.seller_id
+  = catalog.Product.seller_id
+  = sales.Orders.seller_id
+  = seller.Coupon.seller_id
+  = seller.SellerAiSalesAnalysis.seller_id
+
+seller.Coupon.coupon_id
+  = seller.MemberCoupon.coupon_id
+  = msg.MsgTemplate.coupon_id
+
+seller.MemberCoupon.member_id
+  = member.Member.member_id
+```
+
+你要特別記住：
+
+- `seller_id` 是賣家中心最常用的篩選條件。
+- 後台不能讓賣家看到別人的商品、訂單、優惠券，所以查詢時幾乎都要加 `WHERE seller_id = @seller_id`。
+- 商品、訂單雖然不是 E 模組的表，但 E 的頁面一定會用到它們。
+- 優惠券通知會被 F 模組的 `msg.MsgTemplate.coupon_id` 參照，所以優惠券也可能和通知功能有關。
+
+### 23.10 建表順序與外鍵依賴
+
+E 模組不能最先建，因為它依賴其他表。
+
+建表順序概念：
+
+```text
+1. 先建 member.Member
+2. 再建 seller.Seller，因為 seller.Seller.member_id 參照 member.Member
+3. 再建 catalog.Category、catalog.Product，因為商品會參照 seller.Seller
+4. 再建 seller.Coupon，因為 Coupon 參照 seller.Seller、Category、Product
+5. 再建 seller.MemberCoupon，因為 MemberCoupon 參照 Coupon 與 Member
+6. 再建 seller.SellerAiSalesAnalysis，因為它參照 seller.Seller
+7. msg.MsgTemplate 如果要連優惠券，要在 seller.Coupon 之後建立
+```
+
+正式 `database-schema.md` 使用的是 `seller` schema，例如：
+
+```sql
+CREATE TABLE seller.Seller (...);
+CREATE TABLE seller.Coupon (...);
+CREATE TABLE seller.MemberCoupon (...);
+CREATE TABLE seller.SellerAiSalesAnalysis (...);
+```
+
+但 `E-敬凱/seller_ai_sales_analysis_建表指令.sql` 是獨立補充版，使用 `dbo.seller_ai_sales_analysis` 與 `dbo.seller`。如果目前專題正式建表已改成 `seller.Seller`，實作時要以正式版 `seller.SellerAiSalesAnalysis` 為準，避免 schema 名稱不一致造成 `Invalid object name`。
+
+### 23.11 E賣家中心常用 SQL 查詢
+
+查賣家商品清單：
+
+```sql
+SELECT
+    p.product_id,
+    p.product_name,
+    p.base_price,
+    p.status,
+    p.view_count,
+    p.sold_count,
+    p.created_at
+FROM catalog.Product AS p
+WHERE p.seller_id = @seller_id
+ORDER BY p.created_at DESC;
+```
+
+查賣家訂單列表：
+
+```sql
+SELECT
+    o.order_id,
+    o.order_no,
+    o.status,
+    o.subtotal_amount,
+    o.shipping_fee,
+    o.discount_amount,
+    o.total_amount,
+    o.created_at
+FROM sales.Orders AS o
+WHERE o.seller_id = @seller_id
+ORDER BY o.created_at DESC;
+```
+
+查賣家訂單明細：
+
+```sql
+SELECT
+    o.order_no,
+    o.status,
+    oi.product_name,
+    oi.sku_spec,
+    oi.unit_price,
+    oi.quantity,
+    oi.subtotal
+FROM sales.Orders AS o
+INNER JOIN sales.OrderItem AS oi
+    ON oi.order_id = o.order_id
+WHERE o.seller_id = @seller_id
+  AND o.order_id = @order_id;
+```
+
+新增優惠券：
+
+```sql
+INSERT INTO seller.Coupon (
+    seller_id,
+    coupon_code,
+    coupon_name,
+    discount_type,
+    discount_value,
+    min_purchase_amount,
+    start_at,
+    end_at,
+    limit_count,
+    scope_type,
+    category_id,
+    product_id,
+    status
+)
+VALUES (
+    @seller_id,
+    'NEW100',
+    N'新會員折價券',
+    'AMOUNT',
+    100,
+    999,
+    '2026-08-01',
+    '2026-08-31',
+    100,
+    'ALL',
+    NULL,
+    NULL,
+    'ACTIVE'
+);
+```
+
+會員領券：
+
+```sql
+INSERT INTO seller.MemberCoupon (coupon_id, member_id)
+VALUES (@coupon_id, @member_id);
+```
+
+使用優惠券時更新紀錄：
+
+```sql
+BEGIN TRANSACTION;
+
+UPDATE seller.MemberCoupon
+SET is_used = 1,
+    used_at = SYSDATETIME()
+WHERE coupon_id = @coupon_id
+  AND member_id = @member_id
+  AND is_used = 0;
+
+UPDATE seller.Coupon
+SET used_count = used_count + 1,
+    updated_at = SYSDATETIME()
+WHERE coupon_id = @coupon_id;
+
+COMMIT TRANSACTION;
+```
+
+新增 AI 銷售分析結果：
+
+```sql
+INSERT INTO seller.SellerAiSalesAnalysis (
+    seller_id,
+    analysis_period_start,
+    analysis_period_end,
+    revenue_amount,
+    order_count,
+    product_count,
+    used_coupon_count,
+    top_product_summary,
+    coupon_summary,
+    risk_summary,
+    ai_summary,
+    ai_recommendation,
+    model_name
+)
+VALUES (
+    @seller_id,
+    @start_date,
+    @end_date,
+    @revenue_amount,
+    @order_count,
+    @product_count,
+    @used_coupon_count,
+    @top_product_summary,
+    @coupon_summary,
+    @risk_summary,
+    @ai_summary,
+    @ai_recommendation,
+    @model_name
+);
+```
+
+### 23.12 E模組索引為什麼這樣設計
+
+正式 schema 有這些 E 模組索引：
+
+```sql
+CREATE INDEX ix_coupon_seller_id ON seller.Coupon(seller_id);
+CREATE INDEX ix_coupon_category_id ON seller.Coupon(category_id);
+CREATE INDEX ix_coupon_product_id ON seller.Coupon(product_id);
+CREATE INDEX ix_coupon_status ON seller.Coupon(status);
+CREATE INDEX ix_member_coupon_coupon_id ON seller.MemberCoupon(coupon_id);
+CREATE INDEX ix_member_coupon_member_id ON seller.MemberCoupon(member_id);
+CREATE INDEX ix_seller_ai_sales_analysis_seller_generated
+    ON seller.SellerAiSalesAnalysis(seller_id, generated_at DESC);
+CREATE INDEX ix_seller_ai_sales_analysis_period
+    ON seller.SellerAiSalesAnalysis(seller_id, analysis_period_start, analysis_period_end);
+```
+
+白話：
+
+- `ix_coupon_seller_id`：賣家後台查自己的優惠券會很常用。
+- `ix_coupon_status`：查有效、停用、過期優惠券會用到。
+- `ix_coupon_category_id` / `ix_coupon_product_id`：判斷優惠券適用分類或商品時會用到。
+- `ix_member_coupon_coupon_id`：查某張券被誰領取時會用到。
+- `ix_member_coupon_member_id`：查某會員有哪些券時會用到。
+- `ix_seller_ai_sales_analysis_seller_generated`：Dashboard 查最新 AI 分析時會用到，因為條件是 seller，排序是 generated_at DESC。
+- `ix_seller_ai_sales_analysis_period`：查某賣家某段期間的歷史分析時會用到。
+
+### 23.13 你最容易混淆的地方
+
+1. `seller.Seller` 和 `member.Member` 不一樣。
+   `Member` 是會員帳號，`Seller` 是這個會員開店後的商店身份。
+
+2. `seller.Coupon` 和 `seller.MemberCoupon` 不一樣。
+   `Coupon` 是優惠券本體，`MemberCoupon` 是會員領券紀錄。
+
+3. `used_count` 和 `is_used` 不一樣。
+   `used_count` 是某張優惠券總共被使用幾次；`is_used` 是某會員領到的那張券是否已使用。
+
+4. `analysis_period_start/end` 和 `generated_at` 不一樣。
+   前者是分析哪一段時間；後者是這份 AI 分析報告何時產生。
+
+5. `revenue_amount` 不是手動亂填。
+   它通常由 `sales.Orders.total_amount` 統計出來，再存成分析結果。
+
+6. 賣家後台查詢一定要注意 `seller_id`。
+   沒有加 `seller_id` 條件，可能會查到別的賣家的資料。
+
+7. 正式版表名是 `seller.SellerAiSalesAnalysis`。
+   如果看到舊補充檔的 `dbo.seller_ai_sales_analysis`，要知道那是早期或獨立版寫法，專題整合時應跟正式 schema 統一。
+
+### 23.14 E賣家中心資料流完整範例
+
+```text
+賣家登入
+→ 用 member_id 查 seller.Seller，取得 seller_id
+→ 用 seller_id 查商品 catalog.Product
+→ 用 seller_id 查訂單 sales.Orders
+→ 用 seller_id 查優惠券 seller.Coupon
+→ 統計訂單、商品、優惠券資料
+→ 呼叫 AI 產生分析文字
+→ 將結果寫入 seller.SellerAiSalesAnalysis
+→ Dashboard 讀取最新一筆 AI 分析顯示給賣家
+```
+
+用資料庫角度看，`seller_id` 就像 E賣家中心的主線。你只要抓住 `seller_id`，就能把商店、商品、訂單、優惠券、AI 分析全部串起來。
+
+### 23.15 自我檢查題
+
+1. 為什麼 `seller.Seller.member_id` 要設 `UNIQUE`？
+2. `seller.Coupon` 的 `scope_type` 有哪三種？各自代表什麼？
+3. `seller.MemberCoupon` 的 `is_used` 和 `seller.Coupon.used_count` 差在哪裡？
+4. Dashboard 要查最新 AI 分析，應該用哪個欄位排序？
+5. `SellerAiSalesAnalysis.revenue_amount` 通常從哪張表統計出來？
+6. 賣家後台查商品、訂單、優惠券時，為什麼一定要加 `seller_id`？
+7. `analysis_period_start`、`analysis_period_end`、`generated_at` 三個時間欄位差在哪裡？
+8. 如果 SQL 出現 `Invalid object name 'dbo.seller_ai_sales_analysis'`，你應該先檢查什麼？
+
+能回答這 8 題，就代表你已經掌握 E賣家中心資料庫的主幹。
