@@ -1,6 +1,6 @@
 # MSSQL 快速複習中文筆記
 
-> 適用專題：電商平台資料庫（23 張資料表）  
+> 適用專題：電商平台資料庫（35 張資料表）  
 > 參考資料：`database-schema.md`、`修改內容與原因.txt`  
 > 資料庫：Microsoft SQL Server（MSSQL）
 
@@ -67,16 +67,16 @@ CONSTRAINT fk_address_member
 
 ## 2. 專題常用資料型別
 
-| MSSQL 型別 | 中文意義 | 本專題範例 |
-|---|---|---|
-| `int` | 4 bytes 整數 | 各種 ID、庫存、數量、瀏覽數 |
-| `tinyint` | 0～255 的小整數 | SKU 狀態 |
-| `decimal(12,2)` | 精確小數，總長 12 位、小數 2 位 | 訂單金額、商品價格 |
-| `bit` | 0／1／NULL | 是否預設、是否已讀、是否啟用 |
-| `varchar(n)` | 非 Unicode 字串 | Email、狀態碼、訂單編號 |
-| `nvarchar(n)` | Unicode 字串 | 中文姓名、商品名稱、地址 |
-| `date` | 日期，不含時間 | 生日 |
-| `datetime2` | 日期與時間 | 建立、更新、付款、寄送時間 |
+| MSSQL 型別      | 中文意義                        | 本專題範例                   |
+| --------------- | ------------------------------- | ---------------------------- |
+| `int`           | 4 bytes 整數                    | 各種 ID、庫存、數量、瀏覽數  |
+| `tinyint`       | 0～255 的小整數                 | SKU 狀態                     |
+| `decimal(12,2)` | 精確小數，總長 12 位、小數 2 位 | 訂單金額、商品價格           |
+| `bit`           | 0／1／NULL                      | 是否預設、是否已讀、是否啟用 |
+| `varchar(n)`    | 非 Unicode 字串                 | Email、狀態碼、訂單編號      |
+| `nvarchar(n)`   | Unicode 字串                    | 中文姓名、商品名稱、地址     |
+| `date`          | 日期，不含時間                  | 生日                         |
+| `datetime2`     | 日期與時間                      | 建立、更新、付款、寄送時間   |
 
 ### 選型別口訣
 
@@ -284,10 +284,10 @@ SELECT @member_id AS new_member_id;
 
 CRUD 對應：
 
-| CRUD | SQL |
-|---|---|
+| CRUD   | SQL      |
+| ------ | -------- |
 | Create | `INSERT` |
-| Read | `SELECT` |
+| Read   | `SELECT` |
 | Update | `UPDATE` |
 | Delete | `DELETE` |
 

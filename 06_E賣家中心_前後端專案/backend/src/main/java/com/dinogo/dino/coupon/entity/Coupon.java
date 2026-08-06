@@ -10,7 +10,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "coupon")
+@Table(schema = "seller", name = "Coupon")
 public class Coupon {
 
     @Id

@@ -44,7 +44,7 @@ public class SellerSalesDataCollector {
     private BigDecimal queryRevenueAmount(Long sellerId, LocalDate start, LocalDate end) {
         String sql = """
                 SELECT COALESCE(SUM(o.total_amount), 0)
-                FROM orders o
+                FROM sales.Orders o
                 WHERE o.seller_id = ?
                   AND o.created_at >= ?
                   AND o.created_at < DATEADD(day, 1, ?)
@@ -56,7 +56,7 @@ public class SellerSalesDataCollector {
     private Integer queryOrderCount(Long sellerId, LocalDate start, LocalDate end) {
         String sql = """
                 SELECT COUNT(1)
-                FROM orders o
+                FROM sales.Orders o
                 WHERE o.seller_id = ?
                   AND o.created_at >= ?
                   AND o.created_at < DATEADD(day, 1, ?)
@@ -67,7 +67,7 @@ public class SellerSalesDataCollector {
     private Integer queryProductCount(Long sellerId) {
         String sql = """
                 SELECT COUNT(1)
-                FROM product p
+                FROM catalog.Product p
                 WHERE p.seller_id = ?
                 """;
         return queryForObjectOrDefault(sql, 0, sellerId);
@@ -76,8 +76,8 @@ public class SellerSalesDataCollector {
     private Integer queryUsedCouponCount(Long sellerId, LocalDate start, LocalDate end) {
         String sql = """
                 SELECT COUNT(1)
-                FROM member_coupon mc
-                JOIN coupon c ON c.coupon_id = mc.coupon_id
+                FROM seller.MemberCoupon mc
+                JOIN seller.Coupon c ON c.coupon_id = mc.coupon_id
                 WHERE c.seller_id = ?
                   AND mc.is_used = 1
                   AND mc.used_at >= ?
@@ -89,9 +89,9 @@ public class SellerSalesDataCollector {
     private String queryTopProductSummary(Long sellerId, LocalDate start, LocalDate end) {
         String sql = """
                 SELECT TOP 5 p.product_name, SUM(oi.quantity) AS sold_count
-                FROM order_item oi
-                JOIN orders o ON o.order_id = oi.order_id
-                JOIN product p ON p.product_id = oi.product_id
+                FROM sales.OrderItem oi
+                JOIN sales.Orders o ON o.order_id = oi.order_id
+                JOIN catalog.Product p ON p.product_id = oi.product_id
                 WHERE o.seller_id = ?
                   AND o.created_at >= ?
                   AND o.created_at < DATEADD(day, 1, ?)
@@ -103,21 +103,21 @@ public class SellerSalesDataCollector {
         try {
             List<String> rows = jdbcTemplate.query(sql, (rs, rowNum) ->
                     (rowNum + 1) + ". " + rs.getString("product_name")
-                            + "，售出 " + rs.getInt("sold_count") + " 件",
+                            + "，銷售 " + rs.getInt("sold_count") + " 件",
                     sellerId,
                     start,
                     end
             );
-            return rows.isEmpty() ? "近 30 天尚無熱銷商品資料" : String.join("；", rows);
+            return rows.isEmpty() ? "近 30 天尚無商品銷售資料。" : String.join("；", rows);
         } catch (DataAccessException exception) {
-            return "尚未能讀取熱銷商品資料，請確認 orders、order_item、product 表與欄位名稱";
+            return "尚未能讀取熱銷商品資料，請確認 sales.Orders、sales.OrderItem、catalog.Product 表與欄位名稱。";
         }
     }
 
     private String queryRiskSummary(Long sellerId, LocalDate start, LocalDate end) {
         String sql = """
                 SELECT COUNT(1)
-                FROM orders o
+                FROM sales.Orders o
                 WHERE o.seller_id = ?
                   AND o.created_at >= ?
                   AND o.created_at < DATEADD(day, 1, ?)
@@ -126,16 +126,16 @@ public class SellerSalesDataCollector {
         Integer riskOrderCount = queryForObjectOrDefault(sql, 0, sellerId, start, end);
 
         if (riskOrderCount == 0) {
-            return "近 30 天沒有明顯待出貨、延遲或退貨風險訂單";
+            return "近 30 天沒有待出貨、延遲或退貨申請等高風險訂單。";
         }
-        return "近 30 天有 " + riskOrderCount + " 筆待出貨、延遲或退貨風險訂單，建議優先檢查";
+        return "近 30 天有 " + riskOrderCount + " 筆待出貨、延遲或退貨申請訂單，建議優先追蹤。";
     }
 
     private String buildCouponSummary(Integer usedCouponCount) {
         if (usedCouponCount == 0) {
-            return "近 30 天尚無優惠券使用紀錄";
+            return "近 30 天尚無優惠券使用紀錄。";
         }
-        return "近 30 天優惠券已使用 " + usedCouponCount + " 次";
+        return "近 30 天優惠券已使用 " + usedCouponCount + " 次。";
     }
 
     private <T> T queryForObjectOrDefault(String sql, T defaultValue, Object... args) {

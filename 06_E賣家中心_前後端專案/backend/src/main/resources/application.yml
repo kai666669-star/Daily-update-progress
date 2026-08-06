@@ -5,9 +5,9 @@ spring:
   application:
     name: dino-seller-center
   datasource:
-    url: ${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=dinogo;encrypt=true;trustServerCertificate=true}
-    username: ${DB_USERNAME:sa}
-    password: ${DB_PASSWORD:your_password}
+    url: ${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=DinoGo;encrypt=true;trustServerCertificate=true}
+    username: ${DB_USERNAME:dinogo_team}
+    password: ${DB_PASSWORD:DinoGo@12345}
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
   jpa:
     hibernate:
@@ -19,7 +19,7 @@ spring:
     show-sql: true
   ai:
     openai:
-      api-key: ${OPENAI_API_KEY:}
+      api-key: ${OPENAI_API_KEY:sk-placeholder-for-local-dev}
       chat:
         options:
           model: ${OPENAI_MODEL:gpt-4o-mini}

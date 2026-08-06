@@ -11,7 +11,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "seller_ai_sales_analysis")
+@Table(schema = "seller", name = "SellerAiSalesAnalysis")
 public class SellerAiSalesAnalysis {
 
     @Id

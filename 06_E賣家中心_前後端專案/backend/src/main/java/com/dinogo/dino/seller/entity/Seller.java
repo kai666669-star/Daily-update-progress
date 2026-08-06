@@ -9,7 +9,7 @@ import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "seller")
+@Table(schema = "seller", name = "Seller")
 public class Seller {
 
     @Id
