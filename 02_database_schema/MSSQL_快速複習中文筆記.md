@@ -1,3 +1,511 @@
+# E 賣家中心資料庫完整資訊
+
+> 目的：讓 E 組清楚知道自己的資料表有哪些、資料從哪裡來、會用到哪些其他模組，以及在 SSMS 建置完成後如何確認資料關聯。
+
+## E 模組定位
+
+E 賣家中心不是只有管理 `seller` schema 裡的資料表，而是「賣家後台整合模組」。
+
+賣家後台會以 `seller.Seller` 作為核心，往外串接：
+
+```text
+member.Member                  賣家帳號來源
+catalog.Product                賣家商品
+catalog.ProductSku             商品規格、價格、庫存
+catalog.ProductImage           商品圖片
+catalog.Category/Subcategory   商品分類
+sales.Orders                   賣家訂單
+sales.OrderItem                訂單商品明細
+sales.Payment                  付款紀錄
+sales.Shipment                 物流資料
+seller.Coupon                  優惠券
+seller.MemberCoupon            會員領券紀錄
+seller.SellerAiSalesAnalysis   賣家 AI 銷售分析結果
+msg.MsgTemplate/Msg/Recipient  活動通知、優惠券訊息、系統訊息
+```
+
+簡單說：
+
+```text
+商家資料：E + A 會員
+商品管理：E + B 商品
+訂單管理：E + D 訂單 / 付款 / 物流
+優惠券管理：E + A 會員 + B 商品
+銷售分析：E + B 商品 + D 訂單 + E 優惠券
+訊息中心：E + F 訊息 + E 優惠券
+```
+
+## E 模組自己的資料表
+
+### 1. seller.Seller
+
+用途：保存賣家店鋪資料。
+
+重要欄位：
+
+```text
+seller_id           賣家 PK
+member_id           對應會員帳號
+store_name          店鋪名稱
+store_description   店鋪描述
+store_logo_url      店鋪 Logo
+status              店鋪狀態，例如 ACTIVE
+created_at          建立時間
+updated_at          更新時間
+```
+
+重要關聯：
+
+```text
+seller.Seller.member_id -> member.Member.member_id
+```
+
+意思是：賣家店鋪背後一定要有一個會員帳號。例如「小華生活館」是 `seller.Seller` 的店鋪資料，但它的 `member_id = 2` 會連到 `member.Member` 裡的會員「李小華」。
+
+### 2. seller.Coupon
+
+用途：保存賣家建立的優惠券。
+
+重要欄位：
+
+```text
+coupon_id             優惠券 PK
+seller_id             哪一個賣家建立
+coupon_code           優惠碼
+coupon_name           優惠券名稱
+discount_type         PERCENT 或 AMOUNT
+discount_value        折扣數值
+min_purchase_amount   最低消費金額
+start_at              開始時間
+end_at                結束時間
+limit_count           可領取或可使用上限
+used_count            已使用數
+scope_type            ALL / CATEGORY / PRODUCT
+category_id           指定分類券時使用
+product_id            指定商品券時使用
+status                DRAFT / ACTIVE / DISABLED / EXPIRED
+created_at            建立時間
+updated_at            更新時間
+```
+
+重要關聯：
+
+```text
+seller.Coupon.seller_id   -> seller.Seller.seller_id
+seller.Coupon.category_id -> catalog.Category.category_id
+seller.Coupon.product_id  -> catalog.Product.product_id
+```
+
+優惠券有三種範圍：
+
+```text
+ALL       全館券，不綁 category_id / product_id
+CATEGORY  分類券，會用到 catalog.Category
+PRODUCT   商品券，會用到 catalog.Product
+```
+
+### 3. seller.MemberCoupon
+
+用途：保存會員領取優惠券的紀錄。
+
+重要欄位：
+
+```text
+member_coupon_id 會員領券 PK
+coupon_id        哪一張優惠券
+member_id        哪一位會員領取
+is_used          是否已使用
+used_at          使用時間
+received_at      領取時間
+```
+
+重要關聯：
+
+```text
+seller.MemberCoupon.coupon_id -> seller.Coupon.coupon_id
+seller.MemberCoupon.member_id -> member.Member.member_id
+```
+
+意思是：優惠券是賣家建立，但領券者是會員，所以這張表會同時連到 E 的優惠券與 A 的會員。
+
+### 4. seller.SellerAiSalesAnalysis
+
+用途：保存賣家銷售分析與 AI 建議結果。
+
+重要欄位：
+
+```text
+analysis_id            分析資料 PK
+seller_id              分析哪一個賣家
+analysis_period_start  分析區間開始
+analysis_period_end    分析區間結束
+revenue_amount         營收金額
+order_count            訂單數
+product_count          商品數
+used_coupon_count      優惠券使用數
+top_product_summary    熱銷商品摘要
+coupon_summary         優惠券摘要
+risk_summary           風險摘要，例如庫存不足
+ai_summary             AI 分析摘要
+ai_recommendation      AI 建議
+model_name             分析模型名稱
+generated_at           產生時間
+created_at             建立時間
+```
+
+重要關聯：
+
+```text
+seller.SellerAiSalesAnalysis.seller_id -> seller.Seller.seller_id
+```
+
+這張表主要保存「分析結果」。真正的原始資料會從商品、訂單、付款、優惠券等資料計算而來。
+
+## E 模組會用到其他模組的哪些資料
+
+### A 會員模組 member
+
+會用到：
+
+```text
+member.Member
+```
+
+使用情境：
+
+```text
+建立賣家帳號
+顯示商家負責人資料
+會員領取優惠券
+查詢哪個會員使用優惠券
+```
+
+關聯：
+
+```text
+seller.Seller.member_id -> member.Member.member_id
+seller.MemberCoupon.member_id -> member.Member.member_id
+```
+
+### B 商品模組 catalog
+
+會用到：
+
+```text
+catalog.Product
+catalog.ProductSku
+catalog.ProductImage
+catalog.Category
+catalog.Subcategory
+catalog.Brand
+```
+
+使用情境：
+
+```text
+商品管理頁面
+商品上下架
+價格與庫存管理
+指定商品優惠券
+指定分類優惠券
+銷售分析的商品統計
+```
+
+關聯：
+
+```text
+catalog.Product.seller_id -> seller.Seller.seller_id
+catalog.ProductSku.product_id -> catalog.Product.product_id
+catalog.ProductImage.product_id -> catalog.Product.product_id
+seller.Coupon.category_id -> catalog.Category.category_id
+seller.Coupon.product_id -> catalog.Product.product_id
+```
+
+### D 訂單、付款、物流模組 sales
+
+會用到：
+
+```text
+sales.Orders
+sales.OrderItem
+sales.Payment
+sales.PaymentMethod
+sales.Shipment
+```
+
+使用情境：
+
+```text
+訂單管理頁面
+查看買家訂單
+查看訂單明細
+查看付款狀態
+查看物流狀態
+銷售分析計算營收與訂單數
+```
+
+關聯：
+
+```text
+sales.Orders.seller_id -> seller.Seller.seller_id
+sales.OrderItem.order_id -> sales.Orders.order_id
+sales.Payment.order_id -> sales.Orders.order_id
+sales.Shipment.order_id -> sales.Orders.order_id
+```
+
+### F 訊息模組 msg
+
+會用到：
+
+```text
+msg.MsgTemplate
+msg.Msg
+msg.MsgRecipient
+msg.MsgSample
+```
+
+使用情境：
+
+```text
+賣家活動通知
+優惠券通知
+訂單狀態通知
+系統訊息中心
+```
+
+關聯：
+
+```text
+msg.MsgTemplate.coupon_id -> seller.Coupon.coupon_id
+```
+
+意思是：當賣家建立優惠券活動時，訊息模板可以綁定優惠券，後續再寄送或顯示給會員。
+
+## E 模組常用查詢
+
+查賣家與會員帳號：
+
+```sql
+SELECT
+    s.seller_id,
+    s.store_name,
+    s.status AS seller_status,
+    m.member_id,
+    m.email,
+    m.last_name,
+    m.first_name,
+    m.phone,
+    m.status AS member_status
+FROM seller.Seller s
+JOIN member.Member m
+    ON s.member_id = m.member_id;
+```
+
+查賣家的商品：
+
+```sql
+SELECT
+    s.store_name,
+    p.product_id,
+    p.product_name,
+    p.base_price,
+    p.status,
+    p.view_count,
+    p.sold_count
+FROM seller.Seller s
+JOIN catalog.Product p
+    ON p.seller_id = s.seller_id
+ORDER BY s.seller_id, p.product_id;
+```
+
+查賣家的訂單：
+
+```sql
+SELECT
+    s.store_name,
+    o.order_id,
+    o.order_no,
+    o.buyer_id,
+    o.total_amount,
+    o.status,
+    o.created_at
+FROM seller.Seller s
+JOIN sales.Orders o
+    ON o.seller_id = s.seller_id
+ORDER BY o.created_at DESC;
+```
+
+查優惠券與範圍：
+
+```sql
+SELECT
+    s.store_name,
+    c.coupon_code,
+    c.coupon_name,
+    c.discount_type,
+    c.discount_value,
+    c.scope_type,
+    ca.category_name,
+    p.product_name,
+    c.status
+FROM seller.Coupon c
+JOIN seller.Seller s
+    ON c.seller_id = s.seller_id
+LEFT JOIN catalog.Category ca
+    ON c.category_id = ca.category_id
+LEFT JOIN catalog.Product p
+    ON c.product_id = p.product_id
+ORDER BY c.coupon_id;
+```
+
+查會員領券紀錄：
+
+```sql
+SELECT
+    c.coupon_code,
+    c.coupon_name,
+    m.email,
+    mc.is_used,
+    mc.received_at,
+    mc.used_at
+FROM seller.MemberCoupon mc
+JOIN seller.Coupon c
+    ON mc.coupon_id = c.coupon_id
+JOIN member.Member m
+    ON mc.member_id = m.member_id
+ORDER BY mc.received_at DESC;
+```
+
+查 AI 銷售分析：
+
+```sql
+SELECT
+    s.store_name,
+    a.analysis_period_start,
+    a.analysis_period_end,
+    a.revenue_amount,
+    a.order_count,
+    a.product_count,
+    a.used_coupon_count,
+    a.ai_summary,
+    a.ai_recommendation,
+    a.generated_at
+FROM seller.SellerAiSalesAnalysis a
+JOIN seller.Seller s
+    ON a.seller_id = s.seller_id
+ORDER BY a.generated_at DESC;
+```
+
+## 如何查 E 模組依賴了哪些 PK / FK
+
+查 E 模組主動參照哪些資料表：
+
+```sql
+SELECT
+    fk.name AS foreign_key_name,
+    OBJECT_SCHEMA_NAME(fk.parent_object_id) AS from_schema,
+    OBJECT_NAME(fk.parent_object_id) AS from_table,
+    COL_NAME(fkc.parent_object_id, fkc.parent_column_id) AS from_column,
+    OBJECT_SCHEMA_NAME(fk.referenced_object_id) AS to_schema,
+    OBJECT_NAME(fk.referenced_object_id) AS to_table,
+    COL_NAME(fkc.referenced_object_id, fkc.referenced_column_id) AS to_column
+FROM sys.foreign_keys fk
+JOIN sys.foreign_key_columns fkc
+    ON fk.object_id = fkc.constraint_object_id
+WHERE OBJECT_SCHEMA_NAME(fk.parent_object_id) = 'seller'
+ORDER BY from_table, foreign_key_name;
+```
+
+查哪些其他模組反過來依賴 E：
+
+```sql
+SELECT
+    fk.name AS foreign_key_name,
+    OBJECT_SCHEMA_NAME(fk.parent_object_id) AS from_schema,
+    OBJECT_NAME(fk.parent_object_id) AS from_table,
+    COL_NAME(fkc.parent_object_id, fkc.parent_column_id) AS from_column,
+    OBJECT_SCHEMA_NAME(fk.referenced_object_id) AS to_schema,
+    OBJECT_NAME(fk.referenced_object_id) AS to_table,
+    COL_NAME(fkc.referenced_object_id, fkc.referenced_column_id) AS to_column
+FROM sys.foreign_keys fk
+JOIN sys.foreign_key_columns fkc
+    ON fk.object_id = fkc.constraint_object_id
+WHERE OBJECT_SCHEMA_NAME(fk.referenced_object_id) = 'seller'
+ORDER BY from_schema, from_table, foreign_key_name;
+```
+
+## 資料從哪裡來
+
+E 模組資料來源可以分成四種：
+
+```text
+1. 使用者輸入
+   例如賣家建立店鋪、編輯商家資料、建立優惠券。
+
+2. 其他模組提供
+   例如會員資料來自 member，商品資料來自 catalog，訂單資料來自 sales，訊息資料來自 msg。
+
+3. 系統操作產生
+   例如會員領券紀錄、優惠券 used_count、訂單狀態變更。
+
+4. 分析計算產生
+   例如 SellerAiSalesAnalysis 由訂單、商品、優惠券使用資料統計後產生。
+```
+
+## 是否需要做資料清洗
+
+需要，但目前 SSMS 階段不用做到完整 ETL 系統，只要先做到「資料品質檢查與修正規則」即可。
+
+E 模組建議做以下資料清洗：
+
+```text
+商家資料：
+- store_name 不可空白
+- status 統一使用 ACTIVE / DISABLED / PENDING 等固定值
+- phone、email 主要以 member.Member 為準，避免重複存放
+
+優惠券資料：
+- coupon_code 不可重複，同一賣家同一 code 只能有一筆
+- discount_type 只能是 PERCENT 或 AMOUNT
+- scope_type 只能是 ALL / CATEGORY / PRODUCT
+- end_at 必須大於 start_at
+- discount_value 必須大於 0
+- limit_count 必須為 NULL 或大於 0
+- CATEGORY 券應有 category_id
+- PRODUCT 券應有 product_id
+
+會員領券資料：
+- 同一會員不可重複領同一張優惠券
+- is_used = 1 時，used_at 應該要有值
+- is_used = 0 時，used_at 建議保持 NULL
+
+銷售分析資料：
+- revenue_amount 不可小於 0
+- order_count 不可小於 0
+- product_count 不可小於 0
+- analysis_period_end 不可早於 analysis_period_start
+- 分析資料應該依 seller_id 與分析期間區分，避免同一期間重複產生太多筆
+```
+
+目前你的資料表已經有部分 CHECK / UNIQUE / FK 可以幫你控管資料品質，例如：
+
+```text
+seller.Coupon 有 discount_type、scope_type、status、時間、折扣數值檢查
+seller.MemberCoupon 有 coupon_id + member_id 唯一限制
+seller.Seller 透過 member_id 連到會員
+seller.Coupon 可透過 category_id / product_id 連到分類或商品
+```
+
+如果是專題報告，可以這樣說：
+
+```text
+本系統在資料庫層透過 PK、FK、UNIQUE、CHECK 約束維持資料一致性；
+E 賣家中心的資料來源包含賣家輸入、會員模組、商品模組、訂單模組、訊息模組，以及銷售分析計算結果。
+目前資料清洗重點放在欄位格式、狀態值、時間區間、折扣數值、重複領券與跨表關聯完整性檢查。
+```
+
+---
+
 # MSSQL 快速複習中文筆記
 
 > 適用專題：電商平台資料庫（35 張資料表）  
